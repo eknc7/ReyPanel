@@ -5,7 +5,6 @@
 #include <QGuiApplication>
 #include <QJsonDocument>
 #include <QJsonObject>
-#include <QLocale>
 #include <QPixmapCache>
 #include <QProcess>
 #include <QQmlApplicationEngine>
@@ -14,7 +13,6 @@
 #include <QSGRendererInterface>
 #include <QSurfaceFormat>
 #include <QTimer>
-#include <QTranslator>
 #include <QUrl>
 #include <cstdio>
 #include <cstdlib>
@@ -123,7 +121,7 @@ int main(int argc, char *argv[])
     QCommandLineOption optPill(QStringLiteral("pill"), QStringLiteral("Show optional top-center trigger pill."));
     QCommandLineOption optDiagnostics(QStringLiteral("diagnostics"), QStringLiteral("Print system, Wayland, and D-Bus diagnostics as JSON and exit."));
     QCommandLineOption optCheckStartup(QStringLiteral("check-startup"), QStringLiteral("Verify offline startup, QML compilation, and backend health, then exit."));
-    QCommandLineOption optLang(QStringLiteral("lang"), QStringLiteral("Override UI language (en, tr)."), QStringLiteral("code"));
+    QCommandLineOption optLang(QStringLiteral("lang"), QStringLiteral("Override UI language (auto, en, tr, de, fr, es, pt, it, ru, ja, ko, zh)."), QStringLiteral("code"));
     parser.addOption(optDemo);
     parser.addOption(optPill);
     parser.addOption(optDiagnostics);
@@ -174,24 +172,7 @@ int main(int argc, char *argv[])
         return runBackendOneshot(args, demoMode);
     }
 
-    // 3. Load Qt Linguist translator (English default, Turkish built-in)
-    QTranslator translator;
-    QString lang = parser.value(optLang).trimmed().toLower();
-    if (lang.isEmpty()) {
-        lang = QLocale::system().name().left(2).toLower();
-    }
-    const QString trDir = BackendBridge::resolveTranslationsDir();
-    if (lang == QStringLiteral("tr")) {
-        if (translator.load(QStringLiteral("reypanel_tr"), trDir)) {
-            app.installTranslator(&translator);
-        }
-    } else {
-        if (translator.load(QStringLiteral("reypanel_en"), trDir)) {
-            app.installTranslator(&translator);
-        }
-    }
-
-    // 4. Single-instance IPC server
+    // 3. Single-instance IPC server
     IpcServer ipc;
     if (!parser.isSet(optCheckStartup) && !ipc.listen()) {
         // Already running: toggle existing instance
@@ -203,7 +184,9 @@ int main(int argc, char *argv[])
     WaylandBridge waylandBridge;
     waylandBridge.probeGlobals();
 
+    // 4. Backend & dynamic Qt Linguist system-language translator (live retranslate capable)
     BackendBridge backend(demoMode, pillMode);
+    backend.initTranslator(parser.value(optLang));
     if (!backend.start()) {
         std::fprintf(stderr, "reypanel: failed to start Python async backend\n");
         return 1;

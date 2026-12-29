@@ -60,9 +60,18 @@ Window {
 
     property real panelOpacity: 0.94
     property bool blurEnabled: true
+    property string seekbarStyle: "vernier"
     property bool showDateInPill: true
     property bool showBrightnessInPill: true
     property int unloadTabsAfterSec: 20
+
+    // Live UI Language & System Locale State
+    property string configuredLanguage: (typeof backendBridge !== "undefined") ? backendBridge.configuredLanguage : "auto"
+    property string activeLanguage: (typeof backendBridge !== "undefined") ? backendBridge.activeLanguage : "en"
+    property string systemLanguage: (typeof backendBridge !== "undefined") ? backendBridge.systemLanguage : "en"
+    readonly property var uiLocale: (configuredLanguage === "auto" || !activeLanguage) ? Qt.locale() : Qt.locale(activeLanguage)
+    property var clipboardTranslations: ({})
+    property string clipboardTranslatingKey: ""
 
     // Live Reminder Notification Banner state
     property bool reminderBannerActive: false
@@ -78,7 +87,8 @@ Window {
     property bool onlineLyricsEnabled: false
     property bool onlineLyricsTranslationEnabled: false
     property bool onlineTrackDurationEnabled: false
-    property string lyricsTargetLang: Qt.locale().name.substring(0, 2).toLowerCase()
+    property string lyricsTargetLang: (typeof backendBridge !== "undefined" && backendBridge.systemLanguage) ? backendBridge.systemLanguage : Qt.locale().name.substring(0, 2).toLowerCase()
+    property string lyricsTargetConfig: "auto"
     property var aiServices: []
 
     // HUD toast state
@@ -94,7 +104,7 @@ Window {
 
     function updateClock() {
         const now = new Date();
-        const loc = Qt.locale();
+        const loc = uiLocale;
         currentTimeText = loc.toString(now, "HH:mm");
         currentDateShort = loc.toString(now, "ddd d MMM");
         currentDayNumber = "" + now.getDate();
@@ -357,6 +367,11 @@ Window {
 
         readOnlyConfig = !!payload.readOnlyConfig;
 
+        if (gen.language && typeof backendBridge !== "undefined") {
+            const cfgLang = String(gen.language).trim().toLowerCase();
+            if (cfgLang !== configuredLanguage)
+                backendBridge.applyLanguage(cfgLang);
+        }
         if (gen.default_tab && !dialogVisible)
             activeTab = gen.default_tab;
         if (!backendBridge.pillMode && gen.show_idle_pill !== undefined)
@@ -371,14 +386,21 @@ Window {
 
         panelOpacity = Number(appCfg.opacity) || 0.94;
         blurEnabled = appCfg.enable_blur !== false;
+        if (appCfg.seekbar_style)
+            seekbarStyle = String(appCfg.seekbar_style);
 
         onlineWeatherEnabled = !!onl.weather_enabled;
         onlineAutoIpEnabled = !!onl.auto_ip_location;
         onlineLyricsEnabled = !!onl.lyrics_enabled;
         onlineLyricsTranslationEnabled = !!onl.lyrics_translation_enabled;
         onlineTrackDurationEnabled = !!onl.track_duration_lookup;
-        if (onl.lyrics_translation_target && onl.lyrics_translation_target !== "auto")
-            lyricsTargetLang = onl.lyrics_translation_target;
+        lyricsTargetConfig = (onl.lyrics_translation_target && String(onl.lyrics_translation_target).trim().length > 0)
+            ? String(onl.lyrics_translation_target).trim().toLowerCase()
+            : "auto";
+        if (lyricsTargetConfig !== "auto")
+            lyricsTargetLang = lyricsTargetConfig;
+        else
+            lyricsTargetLang = activeLanguage || systemLanguage || Qt.locale().name.substring(0, 2).toLowerCase();
 
         aiServices = aiCfg.services || [];
         notificationsOptInSetting = !!notifCfg.act_as_daemon;
@@ -387,6 +409,23 @@ Window {
 
     Connections {
         target: backendBridge
+
+        function onLanguageChanged() {
+            root.configuredLanguage = backendBridge.configuredLanguage;
+            root.activeLanguage = backendBridge.activeLanguage;
+            if (root.lyricsTargetConfig === "auto") {
+                const nextTarget = root.activeLanguage || root.systemLanguage;
+                if (nextTarget !== root.lyricsTargetLang) {
+                    root.lyricsTargetLang = nextTarget;
+                    root.lyricsTranslations = [];
+                    root.lyricsAlreadyTargetLang = false;
+                    root.clipboardTranslations = ({});
+                    if (root.lyricsTranslateEnabled && root.lyricsFound && !root.lyricsInstrumental)
+                        root.translateCurrentLyrics();
+                }
+            }
+            root.updateClock();
+        }
 
         function onResponseReceived(reqId, method, res) {
             const cb = root.pendingCallbacks[reqId];
@@ -614,8 +653,19 @@ Window {
         reminderBannerTimer.stop();
     }
 
+    function setLanguage(code) {
+        const clean = String(code || "auto").trim().toLowerCase();
+        if (typeof backendBridge !== "undefined")
+            backendBridge.applyLanguage(clean);
+        rpc("config.set_setting", { section: "general", key: "language", value: clean }, null);
+    }
+
     function setSetting(section, key, val) {
         if (section === "general") {
+            if (key === "language") {
+                setLanguage(val);
+                return;
+            }
             if (key === "show_idle_pill") showIdlePill = !!val;
             else if (key === "hover_to_open") hoverToOpen = !!val;
             else if (key === "over_maximized") { overMaximizedMode = String(val); pillModeOverride = ""; }
@@ -623,6 +673,7 @@ Window {
             else if (key === "unload_tabs_after_sec") unloadTabsAfterSec = Math.max(5, Number(val) || 20);
         } else if (section === "appearance") {
             if (key === "opacity") panelOpacity = Number(val) || 0.94;
+            else if (key === "seekbar_style") seekbarStyle = String(val) || "vernier";
             else if (key === "enable_blur") {
                 blurEnabled = !!val;
                 if (typeof waylandBridge !== "undefined")
@@ -631,6 +682,11 @@ Window {
         } else if (section === "online") {
             if (key === "weather_enabled") onlineWeatherEnabled = !!val;
             else if (key === "lyrics_enabled") onlineLyricsEnabled = !!val;
+            else if (key === "lyrics_translation_enabled") {
+                onlineLyricsTranslationEnabled = !!val;
+                if (!val)
+                    lyricsTranslateEnabled = false;
+            }
         } else if (section === "notifications") {
             if (key === "act_as_daemon") notificationsOptInSetting = !!val;
         }
@@ -1042,11 +1098,15 @@ Window {
         if (effectiveMediaLength <= 0) return;
         const targetUs = Math.round(effectiveMediaLength * Math.max(0, Math.min(1, f)));
         mediaPosition = targetUs;
+        lastAnchorPosUs = targetUs;
+        lastAnchorWallMs = Date.now();
         rpc("media.control", { action: "seek_us", value: targetUs }, applyMediaState);
     }
     function mediaSeekTimeMs(ms) {
         const targetUs = Math.max(0, Math.round(Number(ms) * 1000));
         mediaPosition = targetUs;
+        lastAnchorPosUs = targetUs;
+        lastAnchorWallMs = Date.now();
         rpc("media.control", { action: "seek_us", value: targetUs }, applyMediaState);
     }
 
@@ -1059,6 +1119,7 @@ Window {
         lyricsFound = false;
         lyricsLines = [];
         lyricsTranslations = [];
+        lyricsAlreadyTargetLang = false;
         const durSec = effectiveMediaLength > 10000000 ? Math.round(effectiveMediaLength / 1000000) : 0;
         rpc("lyrics.get", { title: mediaTitle, artist: mediaArtist, album: mediaAlbum, durationSec: durSec }, function(r) {
             if (lyricsTrackKey !== key) return;
@@ -1069,19 +1130,82 @@ Window {
             lyricsInstrumental = !!r.instrumental;
             lyricsLines = r.lines || [];
             lyricsOffsetMs = Number(r.offsetMs) || 0;
+            const srcLang = String(r.srcLang || "").toLowerCase();
+            lyricsAlreadyTargetLang = (srcLang.length > 0 && srcLang === lyricsTargetLang);
             if (r.durationUs && Number(r.durationUs) > 10000000 && lookedUpDurationUs <= 0)
                 lookedUpDurationUs = Number(r.durationUs);
+            if (lyricsTranslateEnabled && (onlineLyricsTranslationEnabled || demoMode) && !lyricsInstrumental && !lyricsAlreadyTargetLang)
+                translateCurrentLyrics();
+        });
+    }
+    function translateCurrentLyrics() {
+        if (!lyricsFound || lyricsInstrumental)
+            return;
+        const key = lyricsTrackKey;
+        lyricsTranslating = true;
+        rpc("lyrics.translate", { title: mediaTitle, artist: mediaArtist, targetLang: lyricsTargetLang }, function(r) {
+            if (lyricsTrackKey !== key)
+                return;
+            lyricsTranslating = false;
+            if (r && r.ok) {
+                lyricsAlreadyTargetLang = !!r.alreadyTargetLang;
+                lyricsTranslations = r.translatedLines || [];
+                if (lyricsAlreadyTargetLang)
+                    showToast(qsTr("Already in %1").arg(lyricsTargetLang.toUpperCase()));
+            } else {
+                lyricsTranslateEnabled = false;
+                showToast(qsTr("Translation unavailable"));
+            }
         });
     }
     function toggleLyricsTranslation() {
+        if (!lyricsTranslateEnabled && !onlineLyricsTranslationEnabled && !demoMode) {
+            lyricsTranslateEnabled = true;
+            enableOnlineFeature("lyrics_translation_enabled");
+            return;
+        }
         lyricsTranslateEnabled = !lyricsTranslateEnabled;
-        if (lyricsTranslateEnabled && onlineLyricsTranslationEnabled && lyricsFound && lyricsTranslations.length === 0) {
-            lyricsTranslating = true;
-            rpc("lyrics.translate", { title: mediaTitle, artist: mediaArtist, targetLang: lyricsTargetLang }, function(r) {
-                lyricsTranslating = false;
-                if (r && r.ok) { lyricsAlreadyTargetLang = !!r.alreadyTargetLang; lyricsTranslations = r.translatedLines || []; }
+        if (lyricsTranslateEnabled && (onlineLyricsTranslationEnabled || demoMode) && lyricsFound && lyricsTranslations.length === 0)
+            translateCurrentLyrics();
+    }
+    function translateClipboardText(rawText) {
+        const txt = String(rawText || "");
+        if (!txt)
+            return;
+        const existing = clipboardTranslations || ({});
+        if (existing[txt] !== undefined) {
+            const next = Object.assign({}, existing);
+            delete next[txt];
+            clipboardTranslations = next;
+            return;
+        }
+        function runTranslate() {
+            clipboardTranslatingKey = txt;
+            rpc("translate.text", { text: txt, targetLang: lyricsTargetLang }, function(r) {
+                clipboardTranslatingKey = "";
+                if (r && r.ok && r.translatedText) {
+                    if (r.alreadyTargetLang) {
+                        showToast(qsTr("Already in %1").arg(lyricsTargetLang.toUpperCase()));
+                        return;
+                    }
+                    const next = Object.assign({}, clipboardTranslations || ({}));
+                    next[txt] = r.translatedText;
+                    clipboardTranslations = next;
+                } else {
+                    showToast(qsTr("Translation unavailable"));
+                }
             });
         }
+        if (!onlineLyricsTranslationEnabled && !demoMode) {
+            rpc("config.enable_online", { key: "lyrics_translation_enabled" }, function(r) {
+                if (r && r.ok) {
+                    onlineLyricsTranslationEnabled = true;
+                    runTranslate();
+                }
+            });
+            return;
+        }
+        runTranslate();
     }
     function adjustLyricsOffset(deltaMs) {
         lyricsOffsetMs = Math.max(-15000, Math.min(15000, lyricsOffsetMs + deltaMs));
@@ -1097,6 +1221,7 @@ Window {
             if (r && r.ok) {
                 if (key === "weather_enabled") { onlineWeatherEnabled = true; refreshWeather(true); }
                 else if (key === "lyrics_enabled") { onlineLyricsEnabled = true; fetchLyricsForCurrentTrack(true); }
+                else if (key === "lyrics_translation_enabled") { onlineLyricsTranslationEnabled = true; translateCurrentLyrics(); }
             }
         });
     }

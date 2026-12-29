@@ -196,6 +196,11 @@ Item {
                 id: clipCard
                 required property var modelData
                 readonly property bool isImage: modelData.kind === "image" && !!(modelData.imagePath && modelData.imagePath.length > 0)
+                readonly property string translatedVal: {
+                    const map = clipTab.app.clipboardTranslations || ({});
+                    return map[modelData.text] || "";
+                }
+                readonly property bool isTranslating: clipTab.app.clipboardTranslatingKey === modelData.text
                 width: 178
                 height: ListView.view.height
                 radius: 18
@@ -232,8 +237,12 @@ Item {
                             visible: !clipCard.isImage
                             anchors.fill: parent
                             anchors.margins: 6
-                            text: clipCard.modelData.preview || ""
-                            color: clipCard.modelData.kind === "link" ? Theme.accentCyan : Theme.textPrimary
+                            text: clipCard.isTranslating
+                                ? qsTr("Translating…")
+                                : (clipCard.translatedVal.length > 0 ? clipCard.translatedVal : (clipCard.modelData.preview || ""))
+                            color: clipCard.translatedVal.length > 0
+                                ? Theme.accentCyan
+                                : (clipCard.modelData.kind === "link" ? Theme.accentCyan : Theme.textPrimary)
                             font.pixelSize: 12
                             wrapMode: Text.Wrap
                             elide: Text.ElideRight
@@ -246,7 +255,7 @@ Item {
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
                             onClicked: {
-                                clipTab.app.copyToClipboard(clipCard.modelData.text);
+                                clipTab.app.copyToClipboard(clipCard.translatedVal.length > 0 ? clipCard.translatedVal : clipCard.modelData.text);
                                 clipTab.app.showToast(qsTr("Copied"));
                             }
                         }
@@ -277,6 +286,31 @@ Item {
                             font.pixelSize: 11
                             Layout.fillWidth: true
                             elide: Text.ElideRight
+                        }
+
+                        Rectangle {
+                            visible: clipCard.modelData.kind === "text"
+                            Layout.preferredWidth: 22
+                            Layout.preferredHeight: 22
+                            radius: 11
+                            color: clipCard.translatedVal.length > 0
+                                ? Theme.accentSoft
+                                : (trClipArea.containsMouse ? "#24ffffff" : "transparent")
+
+                            ReyIcon {
+                                anchors.centerIn: parent
+                                width: 13
+                                height: 13
+                                name: "translate"
+                                color: clipCard.translatedVal.length > 0 ? Theme.accentCyan : Theme.textSecondary
+                            }
+                            MouseArea {
+                                id: trClipArea
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: clipTab.app.translateClipboardText(clipCard.modelData.text)
+                            }
                         }
 
                         Rectangle {

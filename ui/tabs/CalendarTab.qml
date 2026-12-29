@@ -31,16 +31,16 @@ Item {
 
     function monthYearHeader() {
         const dt = new Date(viewYear, viewMonth, 1);
-        return Qt.locale().toString(dt, "MMMM yyyy");
+        return app.uiLocale.toString(dt, "MMMM yyyy");
     }
 
     function todayWeekdayTitle() {
-        const raw = Qt.locale().dayName(new Date().getDay(), Locale.LongFormat);
+        const raw = app.uiLocale.dayName(new Date().getDay(), Locale.LongFormat);
         return raw.length > 0 ? (raw.charAt(0).toUpperCase() + raw.slice(1)) : "";
     }
 
     function shortWeekdayNames() {
-        const loc = Qt.locale();
+        const loc = app.uiLocale;
         return [
             loc.dayName(1, Locale.ShortFormat),
             loc.dayName(2, Locale.ShortFormat),

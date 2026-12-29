@@ -1,10 +1,13 @@
 # SPDX-License-Identifier: MIT
-"""Strict opt-in Lyrics (LRCLIB), user-configured LibreTranslate translation, and track duration lookup."""
+"""Strict opt-in Lyrics (LRCLIB), system-language detection & translation (LibreTranslate / MyMemory), and track duration lookup."""
 
 from __future__ import annotations
 
 import asyncio
+import html
 import json
+import locale
+import os
 import re
 import time
 import urllib.parse
@@ -15,6 +18,104 @@ from reypanel.core.config import ConfigManager
 from reypanel.core.xdg import XdgPaths
 
 USER_AGENT = "ReyPanel/0.1.0 (https://github.com/reypanel/reypanel)"
+
+_STOPWORDS: dict[str, set[str]] = {
+    "en": {"the", "and", "you", "that", "this", "with", "for", "are", "have", "not", "your", "from", "all", "just", "love", "know", "like", "when", "will", "into", "don", "can"},
+    "tr": {"bir", "ve", "bu", "ben", "sen", "için", "icin", "değil", "degil", "gibi", "ama", "çok", "cok", "var", "yok", "beni", "seni", "bana", "sana", "her", "kadar", "nasıl", "nasil", "artık", "artik"},
+    "de": {"und", "ich", "nicht", "die", "der", "das", "ist", "ein", "eine", "mit", "für", "fur", "dich", "mich", "wir", "aber", "auch", "wie", "wenn", "noch", "mein", "dein"},
+    "fr": {"les", "des", "est", "que", "qui", "pas", "dans", "pour", "avec", "tout", "mais", "comme", "mon", "ton", "moi", "toi", "une", "sur", "nous", "vous", "plus", "sans"},
+    "es": {"que", "los", "las", "por", "para", "con", "una", "como", "pero", "más", "mas", "todo", "esta", "este", "cuando", "eres", "solo", "sin", "donde", "porque", "quiero", "vida"},
+    "pt": {"que", "não", "nao", "com", "uma", "para", "por", "mais", "como", "mas", "você", "voce", "tudo", "meu", "seu", "quando", "sem", "aqui", "agora", "vida", "amor"},
+    "it": {"che", "non", "per", "una", "con", "come", "sono", "tutto", "mais", "più", "piu", "quando", "questo", "questa", "senza", "sempre", "ancora", "vita", "amore", "cuore"},
+    "nl": {"het", "een", "van", "dat", "niet", "met", "voor", "zijn", "maar", "ook", "nog", "als", "dan", "mijn", "jouw", "waar", "alles", "leven"},
+    "pl": {"nie", "się", "sie", "jak", "jest", "tak", "czy", "dla", "ale", "już", "juz", "tylko", "mnie", "tobie", "przez", "kiedy", "wszystko", "może"},
+}
+
+
+def detect_system_language() -> str:
+    """Resolve the active OS system language as a 2-letter ISO 639-1 code."""
+    for env_key in ("LC_ALL", "LC_MESSAGES", "LANGUAGE", "LANG"):
+        raw = (os.environ.get(env_key) or "").strip()
+        if not raw:
+            continue
+        first = raw.split(":")[0].strip().lower()
+        code = re.split(r"[_.\-@]", first)[0]
+        if code and code not in ("c", "posix"):
+            return code[:2]
+    try:
+        loc_name = locale.getlocale()[0] or ""
+        if loc_name:
+            code = re.split(r"[_.\-@]", loc_name.lower())[0]
+            if code and code not in ("c", "posix"):
+                return code[:2]
+    except Exception:
+        pass
+    return "en"
+
+
+def detect_text_language(text: str) -> str:
+    """Lightweight, zero-dependency script + diacritic + stopword language detector."""
+    sample = (text or "").strip()
+    if not sample:
+        return "en"
+
+    # 1. Non-Latin script detection (fast & deterministic)
+    hiragana_katakana = sum(1 for c in sample if "\u3040" <= c <= "\u30ff")
+    hangul = sum(1 for c in sample if "\uac00" <= c <= "\ud7af" or "\u1100" <= c <= "\u11ff")
+    cjk = sum(1 for c in sample if "\u4e00" <= c <= "\u9fff")
+    cyrillic = sum(1 for c in sample if "\u0400" <= c <= "\u04ff")
+    arabic = sum(1 for c in sample if "\u0600" <= c <= "\u06ff")
+    greek = sum(1 for c in sample if "\u0370" <= c <= "\u03ff")
+    hebrew = sum(1 for c in sample if "\u0590" <= c <= "\u05ff")
+
+    if hiragana_katakana >= 3:
+        return "ja"
+    if hangul >= 3:
+        return "ko"
+    if cjk >= 4:
+        return "zh"
+    if cyrillic >= 4:
+        return "ru"
+    if arabic >= 4:
+        return "ar"
+    if greek >= 4:
+        return "el"
+    if hebrew >= 4:
+        return "he"
+
+    # 2. Latin-script diacritic & stopword scoring
+    low = sample.lower()
+    scores: dict[str, float] = {lang: 0.0 for lang in _STOPWORDS}
+
+    # Distinctive diacritics
+    if any(ch in low for ch in "ğışİ"):
+        scores["tr"] += 4.5
+    if "ç" in low or "ö" in low or "ü" in low:
+        scores["tr"] += 1.2
+    if "ß" in low or "ä" in low:
+        scores["de"] += 3.5
+    if "ö" in low or "ü" in low:
+        scores["de"] += 0.8
+    if "ñ" in low or "¿" in low or "¡" in low:
+        scores["es"] += 4.5
+    if "ã" in low or "õ" in low:
+        scores["pt"] += 4.5
+    if "ł" in low or "ą" in low or "ę" in low or "ż" in low or "ź" in low:
+        scores["pl"] += 4.5
+    if "é" in low or "è" in low or "ê" in low or "à" in low or "ù" in low or "œ" in low:
+        scores["fr"] += 1.2
+        scores["it"] += 0.6
+
+    words = re.findall(r"[a-zA-Zçğıöşüäößñáéíóúâêîôûàèìòùãõłężźćńś]+", low)
+    for w in words:
+        for lang, sw in _STOPWORDS.items():
+            if w in sw:
+                scores[lang] += 1.0
+
+    best_lang = max(scores, key=lambda k: scores[k])
+    if scores[best_lang] < 1.5:
+        return "en"
+    return best_lang
 
 
 def clean_music_text(s: str) -> str:
@@ -48,13 +149,13 @@ def parse_lrc(lrc_text: str) -> list[dict[str, Any]]:
     return lines
 
 
-def _http_get_json(url: str, timeout: float = 4.5) -> Any:
+def _http_get_json(url: str, timeout: float = 5.0) -> Any:
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
 
-def _http_post_json(url: str, payload: dict[str, Any], timeout: float = 6.0) -> Any:
+def _http_post_json(url: str, payload: dict[str, Any], timeout: float = 7.0) -> Any:
     body = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(
         url,
@@ -65,12 +166,94 @@ def _http_post_json(url: str, payload: dict[str, Any], timeout: float = 6.0) -> 
         return json.loads(resp.read().decode("utf-8"))
 
 
+def _mymemory_translate_chunk(text: str, src_lang: str, target_lang: str) -> str:
+    """Translate a <=450-char text chunk via the documented public MyMemory HTTPS API."""
+    params = urllib.parse.urlencode({"q": text, "langpair": f"{src_lang}|{target_lang}"})
+    url = f"https://api.mymemory.translated.net/get?{params}"
+    data = _http_get_json(url, timeout=6.5)
+    if not isinstance(data, dict):
+        return ""
+    status = int(data.get("responseStatus") or 200)
+    if status >= 400:
+        raise RuntimeError(str(data.get("responseDetails") or f"HTTP {status}"))
+    rd = data.get("responseData")
+    if isinstance(rd, dict) and rd.get("translatedText"):
+        return html.unescape(str(rd["translatedText"]))
+    return ""
+
+
+def _mymemory_translate_lines(raw_lines: list[str], src_lang: str, target_lang: str) -> list[str]:
+    """Batch-translate lyric lines cleanly while preserving 1-to-1 line alignment."""
+    sep = " ⟪¶⟫ "
+    sep_pat = re.compile(r"\s*⟪\s*¶\s*⟫\s*")
+    out: list[str] = [""] * len(raw_lines)
+
+    # Deduplicate identical lines (choruses!) to drastically reduce network calls
+    unique_texts: list[str] = []
+    index_by_text: dict[str, list[int]] = {}
+    for idx, ln in enumerate(raw_lines):
+        clean = ln.strip()
+        if not clean:
+            continue
+        if clean not in index_by_text:
+            index_by_text[clean] = []
+            unique_texts.append(clean)
+        index_by_text[clean].append(idx)
+
+    # Pack unique lines into <= 420-char batches
+    batches: list[list[str]] = []
+    cur: list[str] = []
+    cur_len = 0
+    for txt in unique_texts:
+        add_len = len(txt) + (len(sep) if cur else 0)
+        if cur and (cur_len + add_len > 420 or len(cur) >= 8):
+            batches.append(cur)
+            cur = [txt]
+            cur_len = len(txt)
+        else:
+            cur.append(txt)
+            cur_len += add_len
+    if cur:
+        batches.append(cur)
+
+    translated_map: dict[str, str] = {}
+    for batch in batches:
+        joined = sep.join(batch)
+        tr_joined = _mymemory_translate_chunk(joined, src_lang, target_lang)
+        parts = [p.strip() for p in sep_pat.split(tr_joined)]
+        if len(parts) == len(batch):
+            for orig, tr in zip(batch, parts):
+                translated_map[orig] = tr
+        else:
+            # Fallback to line-by-line if a separator was altered in translation
+            for orig in batch:
+                try:
+                    translated_map[orig] = _mymemory_translate_chunk(orig, src_lang, target_lang).strip()
+                except Exception:
+                    translated_map[orig] = ""
+
+    for orig, indices in index_by_text.items():
+        tr_val = translated_map.get(orig, "")
+        for idx in indices:
+            out[idx] = tr_val
+    return out
+
+
 class LyricsBackend:
     """Offline by default; zero outbound calls unless explicitly opted-in via config.toml."""
 
     def __init__(self, config: ConfigManager, paths: XdgPaths) -> None:
         self.config = config
         self.paths = paths
+
+    def resolve_target_language(self, requested: str = "") -> str:
+        raw = (requested or "").strip().lower()
+        if raw and raw != "auto":
+            return re.split(r"[_.\-@]", raw)[0][:2]
+        cfg_target = str(self.config.get("online", "lyrics_translation_target", "auto") or "auto").strip().lower()
+        if cfg_target and cfg_target != "auto":
+            return re.split(r"[_.\-@]", cfg_target)[0][:2]
+        return detect_system_language()
 
     def _load_cache(self) -> dict[str, Any]:
         f = self.paths.lyrics_cache
@@ -105,6 +288,8 @@ class LyricsBackend:
         cache = self._load_cache()
         if key in cache and cache[key].get("found") and int(cache[key].get("durationUs") or 0) > 0:
             entry = dict(cache[key])
+            if not entry.get("srcLang") and entry.get("lines"):
+                entry["srcLang"] = detect_text_language("\n".join(str(ln.get("text") or "") for ln in entry["lines"]))
             entry["ts"] = int(time.time())
             return entry
 
@@ -128,6 +313,9 @@ class LyricsBackend:
             duration_us = int(lines[-1]["timeMs"] + 10_000) * 1000
 
         prev_entry = cache.get(key) if isinstance(cache.get(key), dict) else {}
+        src_lang = prev_entry.get("srcLang") or (
+            detect_text_language("\n".join(str(ln.get("text") or "") for ln in lines)) if lines else ""
+        )
         entry = {
             "found": len(lines) > 0 or instrumental,
             "synced": synced,
@@ -137,7 +325,7 @@ class LyricsBackend:
             "cacheKey": key,
             "lines": lines,
             "translations": prev_entry.get("translations", {}),
-            "srcLang": prev_entry.get("srcLang", ""),
+            "srcLang": src_lang,
             "offsetMs": int(prev_entry.get("offsetMs") or 0),
             "durationUs": duration_us,
             "ts": int(time.time()),
@@ -189,43 +377,127 @@ class LyricsBackend:
                     continue
         return chosen
 
-    async def translate_lyrics(self, title: str, artist: str = "", target_lang: str = "en") -> dict[str, Any]:
-        """Translate via user-configured LibreTranslate-compatible endpoint (strict opt-in; no unofficial Google API)."""
+    async def translate_lyrics(self, title: str, artist: str = "", target_lang: str = "auto") -> dict[str, Any]:
+        """Translate synced lyrics into the OS system language (strict opt-in; LibreTranslate or MyMemory)."""
         if not bool(self.config.get("online", "lyrics_translation_enabled", False)):
             return {"ok": False, "offline": True, "translatedLines": []}
-        endpoint = str(self.config.get("online", "lyrics_translation_endpoint", "") or "").strip()
-        if not endpoint:
-            return {"ok": False, "error": "no_translation_endpoint", "translatedLines": []}
 
+        resolved_target = self.resolve_target_language(target_lang)
         key = f"{title.strip().lower()}|{artist.strip().lower()}"
         cache = self._load_cache()
         entry = cache.get(key)
         if not entry or not entry.get("lines"):
-            return {"ok": False, "translatedLines": []}
-
-        cached_tr = (entry.get("translations") or {}).get(target_lang)
-        if cached_tr is not None:
-            return {"ok": True, "cacheKey": key, "translatedLines": cached_tr, "alreadyTargetLang": False}
+            return {"ok": False, "error": "no_lyrics", "translatedLines": []}
 
         lines = entry["lines"]
-        joined = "\n".join(str(ln.get("text") or "") for ln in lines)
-        try:
-            resp = await asyncio.to_thread(
-                _http_post_json,
-                endpoint,
-                {"q": joined, "source": "auto", "target": target_lang, "format": "text"},
-                8.0,
-            )
-            tr_text = str(resp.get("translatedText") or "")
-            tr_lines = tr_text.splitlines()
-            if len(tr_lines) < len(lines):
-                tr_lines.extend([""] * (len(lines) - len(tr_lines)))
-            tr_lines = tr_lines[: len(lines)]
-            cache[key].setdefault("translations", {})[target_lang] = tr_lines
+        raw_lines = [str(ln.get("text") or "") for ln in lines]
+        joined = "\n".join(raw_lines)
+        src_lang = str(entry.get("srcLang") or "").strip().lower() or detect_text_language(joined)
+
+        if src_lang == resolved_target:
+            cache[key]["srcLang"] = src_lang
             self._save_cache(cache)
-            return {"ok": True, "cacheKey": key, "translatedLines": tr_lines, "alreadyTargetLang": False}
+            return {
+                "ok": True,
+                "cacheKey": key,
+                "srcLang": src_lang,
+                "targetLang": resolved_target,
+                "translatedLines": [],
+                "alreadyTargetLang": True,
+            }
+
+        cached_tr = (entry.get("translations") or {}).get(resolved_target)
+        if isinstance(cached_tr, list) and len(cached_tr) == len(lines) and any(s.strip() for s in cached_tr):
+            return {
+                "ok": True,
+                "cacheKey": key,
+                "srcLang": src_lang,
+                "targetLang": resolved_target,
+                "translatedLines": cached_tr,
+                "alreadyTargetLang": False,
+                "cached": True,
+            }
+
+        endpoint = str(self.config.get("online", "lyrics_translation_endpoint", "") or "").strip()
+        try:
+            if endpoint:
+                resp = await asyncio.to_thread(
+                    _http_post_json,
+                    endpoint,
+                    {"q": joined, "source": "auto", "target": resolved_target, "format": "text"},
+                    8.0,
+                )
+                tr_text = str(resp.get("translatedText") or "")
+                tr_lines = tr_text.splitlines()
+                if len(tr_lines) < len(lines):
+                    tr_lines.extend([""] * (len(lines) - len(tr_lines)))
+                tr_lines = tr_lines[: len(lines)]
+            else:
+                tr_lines = await asyncio.to_thread(_mymemory_translate_lines, raw_lines, src_lang, resolved_target)
+
+            if not any(s.strip() for s in tr_lines):
+                return {"ok": False, "error": "empty_translation", "translatedLines": []}
+
+            cache[key]["srcLang"] = src_lang
+            cache[key].setdefault("translations", {})[resolved_target] = tr_lines
+            self._save_cache(cache)
+            return {
+                "ok": True,
+                "cacheKey": key,
+                "srcLang": src_lang,
+                "targetLang": resolved_target,
+                "translatedLines": tr_lines,
+                "alreadyTargetLang": False,
+            }
         except Exception as exc:
             return {"ok": False, "error": str(exc), "translatedLines": []}
+
+    async def translate_text(self, text: str, target_lang: str = "auto") -> dict[str, Any]:
+        """Translate a snippet (e.g. from Clipboard) into the active system language (strict opt-in)."""
+        if not bool(self.config.get("online", "lyrics_translation_enabled", False)):
+            return {"ok": False, "offline": True, "translatedText": ""}
+
+        clean = (text or "").strip()
+        if not clean:
+            return {"ok": False, "error": "empty_text", "translatedText": ""}
+
+        resolved_target = self.resolve_target_language(target_lang)
+        src_lang = detect_text_language(clean)
+        if src_lang == resolved_target:
+            return {
+                "ok": True,
+                "srcLang": src_lang,
+                "targetLang": resolved_target,
+                "translatedText": clean,
+                "alreadyTargetLang": True,
+            }
+
+        endpoint = str(self.config.get("online", "lyrics_translation_endpoint", "") or "").strip()
+        try:
+            snippet = clean[:1200]
+            if endpoint:
+                resp = await asyncio.to_thread(
+                    _http_post_json,
+                    endpoint,
+                    {"q": snippet, "source": "auto", "target": resolved_target, "format": "text"},
+                    7.0,
+                )
+                tr_text = str(resp.get("translatedText") or "").strip()
+            else:
+                chunks = [snippet[i : i + 420] for i in range(0, len(snippet), 420)]
+                tr_parts = []
+                for ch in chunks:
+                    tr_parts.append(await asyncio.to_thread(_mymemory_translate_chunk, ch, src_lang, resolved_target))
+                tr_text = " ".join(p.strip() for p in tr_parts if p.strip())
+            return {
+                "ok": bool(tr_text),
+                "srcLang": src_lang,
+                "targetLang": resolved_target,
+                "translatedText": tr_text,
+                "alreadyTargetLang": False,
+            }
+        except Exception as exc:
+            return {"ok": False, "error": str(exc), "translatedText": ""}
 
     def set_offset(self, title: str, artist: str = "", offset_ms: int = 0) -> dict[str, Any]:
         key = f"{title.strip().lower()}|{artist.strip().lower()}"

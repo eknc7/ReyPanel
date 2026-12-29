@@ -239,6 +239,90 @@ Item {
                         Layout.fillWidth: true
                         spacing: 8
 
+                        // System Language / UI Language Selector (Live Instant Retranslate)
+                        Rectangle {
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: langCardCol.implicitHeight + 18
+                            radius: 14
+                            color: "#14ffffff"
+                            border.color: "#1cffffff"
+                            border.width: 1
+
+                            ColumnLayout {
+                                id: langCardCol
+                                anchors.fill: parent
+                                anchors.margins: 10
+                                anchors.leftMargin: 12
+                                anchors.rightMargin: 12
+                                spacing: 8
+
+                                RowLayout {
+                                    Layout.fillWidth: true
+                                    spacing: 8
+
+                                    ColumnLayout {
+                                        Layout.fillWidth: true
+                                        spacing: 1
+                                        Text { text: qsTr("Language"); color: "#ffffff"; font.pixelSize: 12; font.weight: Font.DemiBold }
+                                        Text {
+                                            text: qsTr("Automatically follows system language (%1) or switch live").arg((settingsOverlay.app.systemLanguage || "en").toUpperCase())
+                                            color: Theme.textSecondary
+                                            font.pixelSize: 10
+                                            elide: Text.ElideRight
+                                            Layout.fillWidth: true
+                                        }
+                                    }
+                                }
+
+                                Flow {
+                                    Layout.fillWidth: true
+                                    spacing: 5
+
+                                    Repeater {
+                                        model: [
+                                            { code: "auto", label: qsTr("Auto (%1)").arg((settingsOverlay.app.systemLanguage || "en").toUpperCase()) },
+                                            { code: "en", label: "EN" },
+                                            { code: "tr", label: "TR" },
+                                            { code: "de", label: "DE" },
+                                            { code: "fr", label: "FR" },
+                                            { code: "es", label: "ES" },
+                                            { code: "pt", label: "PT" },
+                                            { code: "it", label: "IT" },
+                                            { code: "ru", label: "RU" },
+                                            { code: "ja", label: "JA" },
+                                            { code: "ko", label: "KO" },
+                                            { code: "zh", label: "ZH" }
+                                        ]
+
+                                        delegate: Rectangle {
+                                            required property var modelData
+                                            readonly property bool sel: settingsOverlay.app.configuredLanguage === modelData.code
+                                            height: 24
+                                            width: langChipLbl.implicitWidth + 14
+                                            radius: 12
+                                            color: sel ? Theme.accent : (langChipArea.containsMouse ? "#28ffffff" : "#18ffffff")
+
+                                            Text {
+                                                id: langChipLbl
+                                                anchors.centerIn: parent
+                                                text: modelData.label
+                                                color: sel ? "#0b0e12" : Theme.textPrimary
+                                                font.pixelSize: 10
+                                                font.weight: sel ? Font.Bold : Font.Medium
+                                            }
+                                            MouseArea {
+                                                id: langChipArea
+                                                anchors.fill: parent
+                                                hoverEnabled: true
+                                                cursorShape: Qt.PointingHandCursor
+                                                onClicked: settingsOverlay.app.setLanguage(modelData.code)
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
                         ToggleRow {
                             title: qsTr("Show idle top pill")
                             subtitle: qsTr("Keep the Dynamic Island pill visible at the top edge")
@@ -379,6 +463,63 @@ Item {
                             }
                         }
 
+                        // Signature Media Seek Bar Style Selector (Vernier | Neon | Glass)
+                        Rectangle {
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: 54
+                            radius: 14
+                            color: "#14ffffff"
+                            border.color: "#1cffffff"
+                            border.width: 1
+
+                            RowLayout {
+                                anchors.fill: parent
+                                anchors.leftMargin: 12
+                                anchors.rightMargin: 10
+                                spacing: 8
+
+                                ColumnLayout {
+                                    Layout.fillWidth: true
+                                    spacing: 1
+                                    Text { text: qsTr("Media seek bar"); color: "#ffffff"; font.pixelSize: 12; font.weight: Font.DemiBold }
+                                    Text { text: qsTr("Choose ReyPanel's original interactive progress bar style"); color: Theme.textSecondary; font.pixelSize: 10; elide: Text.ElideRight; Layout.fillWidth: true }
+                                }
+
+                                Row {
+                                    spacing: 4
+                                    Repeater {
+                                        model: [
+                                            { key: "vernier", label: qsTr("Vernier") },
+                                            { key: "neon", label: qsTr("Neon") },
+                                            { key: "glass", label: qsTr("Glass") }
+                                        ]
+                                        delegate: Rectangle {
+                                            required property var modelData
+                                            readonly property bool sel: settingsOverlay.app.seekbarStyle === modelData.key
+                                            height: 26
+                                            width: sbLbl.implicitWidth + 14
+                                            radius: 13
+                                            color: sel ? Theme.accent : "#1cffffff"
+
+                                            Text {
+                                                id: sbLbl
+                                                anchors.centerIn: parent
+                                                text: modelData.label
+                                                color: sel ? "#0b0e12" : Theme.textPrimary
+                                                font.pixelSize: 10
+                                                font.weight: sel ? Font.Bold : Font.Medium
+                                            }
+                                            MouseArea {
+                                                anchors.fill: parent
+                                                cursorShape: Qt.PointingHandCursor
+                                                onClicked: settingsOverlay.app.setSetting("appearance", "seekbar_style", modelData.key)
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
                         // Panel Opacity Presets
                         Rectangle {
                             Layout.fillWidth: true
@@ -467,6 +608,13 @@ Item {
                             subtitle: qsTr("Fetch time-synced lyrics for currently playing MPRIS2 tracks")
                             checked: settingsOverlay.app.onlineLyricsEnabled
                             onClicked: settingsOverlay.app.setSetting("online", "lyrics_enabled", !settingsOverlay.app.onlineLyricsEnabled)
+                        }
+
+                        ToggleRow {
+                            title: qsTr("System-Language Translation")
+                            subtitle: qsTr("Translate song lyrics and clipboard text into %1").arg((settingsOverlay.app.lyricsTargetLang || "en").toUpperCase())
+                            checked: settingsOverlay.app.onlineLyricsTranslationEnabled
+                            onClicked: settingsOverlay.app.setSetting("online", "lyrics_translation_enabled", !settingsOverlay.app.onlineLyricsTranslationEnabled)
                         }
 
                         ToggleRow {

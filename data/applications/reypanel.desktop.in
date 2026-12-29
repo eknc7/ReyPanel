@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Application
+Name=ReyPanel
+GenericName=Wayland Dynamic Island & Control Center
+Comment=Standalone Wayland Dynamic Island control center, media hub, and productivity tools
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/reypanel toggle
+TryExec=@CMAKE_INSTALL_FULL_BINDIR@/reypanel
+Icon=reypanel
+Terminal=false
+Categories=Utility;System;Settings;
+Keywords=wayland;control center;dynamic island;hdr;brightness;audio;
+Actions=Settings;Pill;
+
+[Desktop Action Settings]
+Name=Open Settings
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/reypanel settings
+
+[Desktop Action Pill]
+Name=Start Top Dynamic Island Pill
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/reypanel --pill

@@ -14,11 +14,11 @@ from .xdg import XdgPaths, get_xdg_paths
 
 DEFAULT_CONFIG: dict[str, Any] = {
     "general": {
-        "language": "auto",  # "auto" | "en" | "tr"
+        "language": "auto",  # "auto" | "en" | "tr" | "de" | "fr" | "es" | "pt" | "it" | "ru" | "ja" | "ko" | "zh"
         "default_tab": "controls",
         "show_idle_pill": False,
         "hover_to_open": False,
-        "over_maximized": "dodge",  # "normal" | "thin_line" | "hide"
+        "over_maximized": "dodge",  # "dodge" | "normal" | "thin_line" | "hide"
         "hide_in_fullscreen": True,
         "show_date_in_pill": True,
         "show_brightness_in_pill": True,
@@ -27,6 +27,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "appearance": {
         "opacity": 0.94,
         "enable_blur": True,
+        "seekbar_style": "vernier",  # "vernier" | "neon" | "glass"
     },
     "online": {
         # Strict Offline-First policy: ZERO outbound network traffic by default.

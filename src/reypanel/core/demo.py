@@ -365,6 +365,55 @@ class DemoBackend:
             "translations": {},
         }
 
+    def translate_demo_lyrics(self, target_lang: str = "auto") -> dict[str, Any]:
+        lang = (target_lang or "en").strip().lower()[:2]
+        if lang in ("en", ""):
+            return {"ok": True, "srcLang": "en", "targetLang": "en", "translatedLines": [], "alreadyTargetLang": True}
+        samples = {
+            "tr": [
+                "Gece yarısı ekranında yumuşak bir ışık",
+                "Kareler pürüzsüzce süzülür aradan",
+                "Akışın üzerinde süzülen saf cam",
+                "Sessiz bir makinede dingin güç",
+            ],
+            "de": [
+                "Sanftes Licht über dem Mitternachtsbildschirm",
+                "Bilder gleiten nahtlos dazwischen",
+                "Reines Glas schwebt über dem Strom",
+                "Leise Kraft in einer stillen Maschine",
+            ],
+            "fr": [
+                "Douce lumière sur l'écran de minuit",
+                "Les images glissent doucement entre elles",
+                "Verre pur flottant au-dessus du flux",
+                "Puissance silencieuse dans une machine calme",
+            ],
+            "es": [
+                "Luz suave sobre la pantalla de medianoche",
+                "Los fotogramas se deslizan con fluidez",
+                "Cristal puro flotando sobre la corriente",
+                "Poder silencioso en una máquina tranquila",
+            ],
+        }
+        tr_lines = samples.get(lang, samples["tr"])
+        return {
+            "ok": True,
+            "srcLang": "en",
+            "targetLang": lang,
+            "translatedLines": tr_lines,
+            "alreadyTargetLang": False,
+        }
+
+    def translate_demo_text(self, text: str, target_lang: str = "auto") -> dict[str, Any]:
+        lang = (target_lang or "en").strip().lower()[:2]
+        return {
+            "ok": True,
+            "srcLang": "en",
+            "targetLang": lang,
+            "translatedText": f"[{lang.upper()}] {text}",
+            "alreadyTargetLang": lang == "en",
+        }
+
     def get_telemetry(self) -> dict[str, Any]:
         return {
             "cpu": 18,

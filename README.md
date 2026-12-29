@@ -9,9 +9,10 @@
 
 ## What ReyPanel Is (and What It Is NOT)
 
-- **It IS** a lightweight, single-shortcut (`reypanel toggle`) Wayland Control Center & 12-module daily toolkit (quick controls, multi-monitor brightness presets `25% / 50% / 75% / 100%`, one-click **HDR/SDR** switching, Night Shift, PipeWire audio & Bluetooth A2DP codec/kHz controls, activity monitor with dGPU sleep protection, clipboard history, notes, calendar, file shelf, and quick search).
+- **It IS** a lightweight, single-shortcut (`reypanel toggle`) Wayland Control Center & 14-module daily toolkit (quick controls, multi-monitor brightness presets `25% / 50% / 75% / 100%`, one-click **HDR/SDR** switching, Night Shift, PipeWire audio & Bluetooth A2DP codec/kHz controls, original **ReySeekBar** media scrubber with 3 interactive styles, synced lyrics & system-language translation, activity monitor with dGPU sleep protection, clipboard history, notes, calendar, file shelf, and quick search).
 - **It is NOT** a full desktop shell replacement. Keep your carefully tuned **Waybar**, **Ashell**, **Ironbar**, **KDE Plasma**, or **GNOME** bar untouched.
-- **Offline-First Privacy by Default:** Zero outbound network traffic on a default install. All online features (Open-Meteo weather, IP geolocation, LRCLIB lyrics, LibreTranslate translation, AI links) are strictly **opt-in**.
+- **Offline-First Privacy by Default:** Zero outbound network traffic on a default install. All online features (Open-Meteo weather, IP geolocation, LRCLIB lyrics, system-language lyrics/clipboard translation, AI links) are strictly **opt-in**.
+- **Automatic System-Language i18n:** Automatically detects your OS locale and ships built-in Qt Linguist translations for **11 languages** (`en`, `tr`, `de`, `fr`, `es`, `pt`, `it`, `ru`, `ja`, `ko`, `zh`) with instant live switching in Settings (no restart required).
 - **Notification-Safe:** `org.freedesktop.Notifications` server mode is **opt-in** (`act_as_daemon = false`) with automatic conflict detection so ReyPanel never hijacks Dunst, Mako, SwayNC, KDE Plasma, or GNOME notifications.
 
 ---
@@ -77,8 +78,13 @@ sudo dnf copr enable reypanel/reypanel
 sudo dnf install reypanel
 ```
 
+### Build & Install Locally (`~/.local`, no root required)
+```bash
+./scripts/install-local.sh
+```
+
 ### Build from Source (Debian 13 Trixie / Ubuntu 25.04+ / Generic Linux)
-See [packaging/debian/README.md](packaging/debian/README.md) for package names, then:
+See [packaging/debian/README.md](packaging/debian/README.md) for package names and [docs/config.example.toml](docs/config.example.toml) for configuration options, then:
 ```bash
 cmake -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j"$(nproc)"

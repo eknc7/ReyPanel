@@ -5,6 +5,14 @@ All notable changes to ReyPanel will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- **Original Signature Media Seek Bar (`ReySeekBar`):** Replaced the Material You wavy scrubber with ReyPanel's own bespoke interactive media seek bar featuring 3 selectable styles in Settings → Appearance: **Vernier** (default deterministic track skyline with magnetic Gaussian proximity lift, dual-layer scrub preview, floating frosted-glass timecode pill, and laser-caliper playhead), **Neon** (cathode neon filament, hollow cathode ring, and synchronized micro-dash rail), and **Glass** (refractive liquid-glass lens with velocity squash-and-stretch, traveling specular sheen, and section diamond markers).
+- **Full System-Language Localization (11 Languages + Live Switching):** Automatic OS locale detection with built-in Qt Linguist catalogs for English, Turkish, German, French, Spanish, Portuguese, Italian, Russian, Japanese, Korean, and Simplified Chinese, plus instant live `QQmlEngine::retranslate()` switching from Settings → General without restarting.
+- **Opt-In System-Language Lyrics & Clipboard Translation:** Automatic source-language detection, zero-config HTTPS MyMemory fallback alongside custom LibreTranslate endpoint support, translation toggle in both compact and expanded lyrics views, inline clipboard text translation, and a dedicated Privacy toggle in Settings.
+- **Complete Repository Assets:** Added application SVG icon (`data/icons/`), templated `.desktop` and `systemd` user service files, `docs/config.example.toml`, and `scripts/install-local.sh`.
+
 ## [0.1.0] - 2026-12-28
 
 ### Added

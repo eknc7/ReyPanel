@@ -603,13 +603,20 @@ class ReyPanelDaemon:
                 int(params.get("durationSec") or 0),
             )
         if method == "lyrics.translate":
+            tgt = str(params.get("targetLang") or "auto")
             if self.demo:
-                return {"ok": True, "translatedLines": [], "alreadyTargetLang": True}
+                return self.demo.translate_demo_lyrics(tgt)
             return await self.lyrics.translate_lyrics(
                 str(params.get("title") or ""),
                 str(params.get("artist") or ""),
-                str(params.get("targetLang") or "en"),
+                tgt,
             )
+        if method == "translate.text":
+            txt = str(params.get("text") or "")
+            tgt = str(params.get("targetLang") or "auto")
+            if self.demo:
+                return self.demo.translate_demo_text(txt, tgt)
+            return await self.lyrics.translate_text(txt, tgt)
         if method == "lyrics.set_offset":
             off = int(params.get("offsetMs") or 0)
             if self.demo:

@@ -61,6 +61,8 @@ python3 -m unittest discover -s tests -v
 %doc README.md CHANGELOG.md
 %{_bindir}/reypanel
 %{_datadir}/reypanel/
+%{_datadir}/applications/reypanel.desktop
+%{_datadir}/icons/hicolor/scalable/apps/reypanel.svg
 
 %changelog
 * Mon Dec 28 2026 ReyPanel Contributors <reypanel@users.noreply.github.com> - 0.1.0-1

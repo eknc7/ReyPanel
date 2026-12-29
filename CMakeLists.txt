@@ -67,10 +67,19 @@ if(XDG_SHELL_XML)
     set(HAS_SYSTEM_XDG_SHELL 1)
 endif()
 
-# Compile Qt Linguist translations
+# Compile Qt Linguist translations (11 languages; auto-detected from OS locale)
 set(TS_FILES
     "${CMAKE_CURRENT_SOURCE_DIR}/translations/reypanel_en.ts"
     "${CMAKE_CURRENT_SOURCE_DIR}/translations/reypanel_tr.ts"
+    "${CMAKE_CURRENT_SOURCE_DIR}/translations/reypanel_de.ts"
+    "${CMAKE_CURRENT_SOURCE_DIR}/translations/reypanel_fr.ts"
+    "${CMAKE_CURRENT_SOURCE_DIR}/translations/reypanel_es.ts"
+    "${CMAKE_CURRENT_SOURCE_DIR}/translations/reypanel_pt.ts"
+    "${CMAKE_CURRENT_SOURCE_DIR}/translations/reypanel_it.ts"
+    "${CMAKE_CURRENT_SOURCE_DIR}/translations/reypanel_ru.ts"
+    "${CMAKE_CURRENT_SOURCE_DIR}/translations/reypanel_ja.ts"
+    "${CMAKE_CURRENT_SOURCE_DIR}/translations/reypanel_ko.ts"
+    "${CMAKE_CURRENT_SOURCE_DIR}/translations/reypanel_zh.ts"
 )
 qt6_add_translation(QM_FILES ${TS_FILES})
 add_custom_target(reypanel_translations ALL DEPENDS ${QM_FILES})
@@ -128,9 +137,27 @@ if(TARGET LayerShellQt::Interface)
     target_compile_definitions(reypanel PRIVATE HAVE_LAYERSHELLQT=1)
 endif()
 
+# Configure desktop entry & systemd user unit templates
+configure_file(
+    "${CMAKE_CURRENT_SOURCE_DIR}/data/applications/reypanel.desktop.in"
+    "${CMAKE_CURRENT_BINARY_DIR}/reypanel.desktop"
+    @ONLY
+)
+configure_file(
+    "${CMAKE_CURRENT_SOURCE_DIR}/data/systemd/reypanel.service.in"
+    "${CMAKE_CURRENT_BINARY_DIR}/reypanel.service"
+    @ONLY
+)
+
 # Install rules
 install(TARGETS reypanel RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
 install(DIRECTORY ui DESTINATION "${CMAKE_INSTALL_DATADIR}/reypanel")
-install(DIRECTORY src/reypanel DESTINATION "${CMAKE_INSTALL_DATADIR}/reypanel/python")
+install(DIRECTORY src/reypanel DESTINATION "${CMAKE_INSTALL_DATADIR}/reypanel/python"
+    PATTERN "__pycache__" EXCLUDE
+    PATTERN "*.pyc" EXCLUDE
+)
 install(DIRECTORY templates DESTINATION "${CMAKE_INSTALL_DATADIR}/reypanel")
 install(FILES ${QM_FILES} DESTINATION "${CMAKE_INSTALL_DATADIR}/reypanel/translations")
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/reypanel.desktop" DESTINATION "${CMAKE_INSTALL_DATADIR}/applications")
+install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/data/icons/hicolor/scalable/apps/reypanel.svg" DESTINATION "${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps")
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/reypanel.service" DESTINATION "${CMAKE_INSTALL_DATADIR}/reypanel/systemd")

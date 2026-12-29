@@ -1,0 +1,53 @@
+# ReyPanel example configuration
+# Copy to ~/.config/reypanel/config.toml (hot-reloaded automatically on save)
+
+[general]
+language = "auto"                # "auto" (follow OS locale) | "en" | "tr" | "de" | "fr" | "es" | "pt" | "it" | "ru" | "ja" | "ko" | "zh"
+default_tab = "controls"
+show_idle_pill = false
+hover_to_open = false
+over_maximized = "dodge"         # "dodge" | "normal" | "thin_line" | "hide"
+hide_in_fullscreen = true
+show_date_in_pill = true
+show_brightness_in_pill = true
+unload_tabs_after_sec = 20
+
+[appearance]
+opacity = 0.94
+enable_blur = true
+seekbar_style = "vernier"        # "vernier" | "neon" | "glass"
+
+[online]
+# Strict Offline-First: all online features stay disabled until explicitly enabled
+weather_enabled = false
+auto_ip_location = false
+lyrics_enabled = false
+lyrics_translation_enabled = false
+lyrics_translation_endpoint = "" # Optional custom LibreTranslate URL; leave empty for built-in MyMemory fallback
+lyrics_translation_target = "auto" # "auto" (system language) or ISO 639-1 code e.g. "tr", "de", "en"
+track_duration_lookup = false
+
+[notifications]
+act_as_daemon = false
+max_history = 25
+
+[display]
+night_light_kelvin = 4000
+night_light_day_kelvin = 6500
+night_light_command = ""
+ddc_debounce_ms = 200
+
+[screenshot]
+prefer_portal = true
+fallback_tool = "auto"
+
+[clipboard]
+max_items = 30
+ignore_secrets = true
+paused = false
+
+[tools]
+terminal = ""
+file_manager = ""
+system_monitor = ""
+display_settings = ""

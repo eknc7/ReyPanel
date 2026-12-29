@@ -37,11 +37,11 @@ Item {
     function shortDay(pyWeekday) {
         // Python weekday: 0=Mon..6=Sun -> Qt.locale dayName: 0=Sun..6=Sat
         const qtDay = ((Number(pyWeekday) || 0) + 1) % 7;
-        return Qt.locale().dayName(qtDay, Locale.ShortFormat);
+        return app.uiLocale.dayName(qtDay, Locale.ShortFormat);
     }
 
     function localizedFullDate() {
-        return Qt.locale().toString(new Date(), "dddd d MMMM");
+        return app.uiLocale.toString(new Date(), "dddd d MMMM");
     }
 
     RowLayout {

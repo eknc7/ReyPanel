@@ -1,0 +1,14 @@
+[Unit]
+Description=ReyPanel — Standalone Wayland Dynamic Island & Control Center
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+Environment=MALLOC_ARENA_MAX=2
+ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/reypanel --pill
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

@@ -446,9 +446,9 @@ Item {
                             }
                         }
 
-                        // Opt-In Translation Toggle Pill
+                        // System-Language Lyrics Translation Toggle Pill (Opt-In)
                         Rectangle {
-                            visible: musicTab.app.onlineLyricsTranslationEnabled && !musicTab.app.lyricsAlreadyTargetLang
+                            visible: musicTab.app.lyricsFound && !musicTab.app.lyricsInstrumental && !musicTab.app.lyricsAlreadyTargetLang
                             Layout.preferredHeight: 22
                             Layout.preferredWidth: trBtnRow.implicitWidth + 12
                             radius: 11
@@ -465,12 +465,14 @@ Item {
                                     Layout.preferredWidth: 11
                                     Layout.preferredHeight: 11
                                     name: "translate"
-                                    color: musicTab.app.lyricsTranslateEnabled ? Theme.accentCyan : Theme.textMuted
+                                    color: musicTab.app.lyricsTranslateEnabled ? Theme.accentCyan : Theme.textSecondary
                                 }
 
                                 Text {
-                                    text: (musicTab.app.lyricsTargetLang || "en").toUpperCase()
-                                    color: musicTab.app.lyricsTranslateEnabled ? "#ffffff" : Theme.textMuted
+                                    text: musicTab.app.lyricsTranslating
+                                        ? "…"
+                                        : (musicTab.app.lyricsTargetLang || "en").toUpperCase()
+                                    color: musicTab.app.lyricsTranslateEnabled ? "#ffffff" : Theme.textSecondary
                                     font.pixelSize: 10
                                     font.weight: Font.Bold
                                 }
@@ -671,17 +673,21 @@ Item {
                 }
             }
 
-            // Wavy Accent Progress Scrubber + Timestamps
+            // Signature ReyPanel Media Seek Bar + Timestamps
             ColumnLayout {
                 Layout.fillWidth: true
                 Layout.fillHeight: false
-                spacing: 3
+                spacing: 2
 
-                WavySeekBar {
+                ReySeekBar {
                     Layout.fillWidth: true
                     fraction: musicTab.progressFrac
                     playing: musicTab.app.isPlaying
                     accentColor: musicTab.app.activeMusicAccent
+                    styleMode: musicTab.app.seekbarStyle
+                    trackSeed: musicTab.app.mediaTitle + "|" + musicTab.app.mediaArtist
+                    durationUs: musicTab.app.effectiveMediaLength
+                    compact: false
                     onSeeked: (f) => musicTab.app.mediaSeekFraction(f)
                 }
 
@@ -1004,6 +1010,46 @@ Item {
                     }
                 }
 
+                // System-Language Lyrics Translation Pill inside Expanded Lyrics Header
+                Rectangle {
+                    visible: musicTab.app.lyricsFound && !musicTab.app.lyricsInstrumental && !musicTab.app.lyricsAlreadyTargetLang
+                    Layout.preferredHeight: 26
+                    Layout.preferredWidth: expTrRow.implicitWidth + 14
+                    radius: 13
+                    color: musicTab.app.lyricsTranslateEnabled ? Theme.accentSoft : (expTrArea.containsMouse ? "#28ffffff" : "#16ffffff")
+                    border.color: musicTab.app.lyricsTranslateEnabled ? Theme.withAlpha(Theme.accent, 0.55) : "#24ffffff"
+                    border.width: 1
+
+                    RowLayout {
+                        id: expTrRow
+                        anchors.centerIn: parent
+                        spacing: 5
+
+                        ReyIcon {
+                            Layout.preferredWidth: 12
+                            Layout.preferredHeight: 12
+                            name: "translate"
+                            color: musicTab.app.lyricsTranslateEnabled ? Theme.accentCyan : Theme.textSecondary
+                        }
+                        Text {
+                            text: musicTab.app.lyricsTranslating
+                                ? "…"
+                                : (musicTab.app.lyricsTargetLang || "en").toUpperCase()
+                            color: musicTab.app.lyricsTranslateEnabled ? "#ffffff" : Theme.textPrimary
+                            font.pixelSize: 10
+                            font.weight: Font.Bold
+                        }
+                    }
+
+                    MouseArea {
+                        id: expTrArea
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: musicTab.app.toggleLyricsTranslation()
+                    }
+                }
+
                 Rectangle {
                     Layout.preferredHeight: 26
                     Layout.preferredWidth: backRow.implicitWidth + 16
@@ -1281,11 +1327,15 @@ Item {
                     font.weight: Font.Medium
                 }
 
-                WavySeekBar {
+                ReySeekBar {
                     Layout.fillWidth: true
                     fraction: musicTab.progressFrac
                     playing: musicTab.app.isPlaying
                     accentColor: musicTab.app.activeMusicAccent
+                    styleMode: musicTab.app.seekbarStyle
+                    trackSeed: musicTab.app.mediaTitle + "|" + musicTab.app.mediaArtist
+                    durationUs: musicTab.app.effectiveMediaLength
+                    compact: true
                     onSeeked: (f) => musicTab.app.mediaSeekFraction(f)
                 }
 
