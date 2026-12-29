@@ -96,7 +96,7 @@ def extract_art_palette(art_url: str) -> dict[str, str]:
         "artSurface": _rgb_hex(*surf_top),
         "artSurfaceAlt": _rgb_hex(*surf_bot),
     }
-    if len(_ART_PALETTE_CACHE) > 64:
+    if len(_ART_PALETTE_CACHE) > 16:
         _ART_PALETTE_CACHE.clear()
     _ART_PALETTE_CACHE[cache_key] = palette
     return palette

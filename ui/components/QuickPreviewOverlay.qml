@@ -160,6 +160,10 @@ Item {
                     anchors.fill: parent
                     anchors.margins: 8
                     source: previewOverlay.info.url || ""
+                    sourceSize.width: 960
+                    sourceSize.height: 600
+                    asynchronous: true
+                    cache: false
                     fillMode: Image.PreserveAspectFit
                 }
 

@@ -269,6 +269,10 @@ Item {
                                 visible: shelfCell.isImg && !shelfTab.app.demoMode && status === Image.Ready
                                 anchors.fill: parent
                                 source: (shelfCell.isImg && !shelfTab.app.demoMode) ? ("file://" + (shelfCell.modelData.path || "")) : ""
+                                sourceSize.width: 192
+                                sourceSize.height: 192
+                                asynchronous: true
+                                cache: false
                                 fillMode: Image.PreserveAspectCrop
                             }
 

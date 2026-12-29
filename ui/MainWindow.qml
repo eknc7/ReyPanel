@@ -1365,12 +1365,16 @@ Window {
 
     Timer {
         id: unloadTabsTimer
-        interval: root.unloadTabsAfterSec * 1000
+        interval: Math.min(8, Math.max(3, root.unloadTabsAfterSec)) * 1000
         repeat: false
         onTriggered: {
             if (!root.dialogVisible) {
                 root.tabsLoaded = false;
-                Qt.callLater(gc);
+                Qt.callLater(function() {
+                    gc();
+                    if (typeof backendBridge !== "undefined")
+                        backendBridge.reclaimMemory(root);
+                });
             }
         }
     }

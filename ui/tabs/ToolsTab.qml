@@ -144,6 +144,10 @@ Item {
                                     anchors.fill: parent
                                     anchors.margins: 6
                                     source: modelData.url || ""
+                                    sourceSize.width: 280
+                                    sourceSize.height: 180
+                                    asynchronous: true
+                                    cache: false
                                     fillMode: Image.PreserveAspectCrop
                                 }
 

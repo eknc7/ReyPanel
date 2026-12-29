@@ -5,12 +5,28 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import ctypes
+import gc
 import json
 import os
 import signal
 import sys
 from pathlib import Path
 from typing import Any
+
+_LIBC: Any = None
+
+
+def _trim_python_heap() -> None:
+    """Reclaim freed Python & glibc heap pages back to the Linux kernel."""
+    global _LIBC
+    gc.collect()
+    try:
+        if _LIBC is None:
+            _LIBC = ctypes.CDLL("libc.so.6")
+        _LIBC.malloc_trim(0)
+    except Exception:
+        pass
 
 from reypanel import __version__
 from reypanel.adapters import ScreenshotPortal, create_adapter
@@ -77,6 +93,7 @@ class ReyPanelDaemon:
         self._dnd_mode: bool = False
         self._st_task: asyncio.Task[None] | None = None
         self._ws_task: asyncio.Task[None] | None = None
+        self._trim_task: asyncio.Task[None] | None = None
         self._last_ws: dict[str, Any] = {"maximized": False, "fullscreen": False}
 
     def emit_event(self, event_name: str, data: dict[str, Any]) -> None:
@@ -134,6 +151,18 @@ class ReyPanelDaemon:
 
                 self._ws_task = asyncio.create_task(_watch_window_state())
 
+            async def _periodic_trim() -> None:
+                try:
+                    await asyncio.sleep(5)
+                    _trim_python_heap()
+                    while True:
+                        await asyncio.sleep(90)
+                        _trim_python_heap()
+                except asyncio.CancelledError:
+                    pass
+
+            self._trim_task = asyncio.create_task(_periodic_trim())
+
         self.emit_event(
             "ready",
             {
@@ -151,6 +180,8 @@ class ReyPanelDaemon:
             self._st_task.cancel()
         if self._ws_task and not self._ws_task.done():
             self._ws_task.cancel()
+        if self._trim_task and not self._trim_task.done():
+            self._trim_task.cancel()
         if self._caffeine_proc is not None and self._caffeine_proc.poll() is None:
             try:
                 self._caffeine_proc.terminate()

@@ -13,8 +13,6 @@ import urllib.parse
 from pathlib import Path
 from typing import Any
 
-import psutil
-
 from reypanel.core.xdg import XdgPaths
 
 
@@ -350,6 +348,8 @@ class StorageBackend:
         return list(self._data["savedCities"])
 
     def get_drives(self) -> dict[str, Any]:
+        import psutil
+
         drives: list[dict[str, Any]] = []
         seen_devs: set[str] = set()
         for p in psutil.disk_partitions(all=False):

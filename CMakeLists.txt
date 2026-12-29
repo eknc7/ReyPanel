@@ -83,6 +83,8 @@ add_executable(reypanel
     src/host/IpcServer.cpp
     src/host/BackendBridge.h
     src/host/BackendBridge.cpp
+    src/host/RoundedImageProvider.h
+    src/host/RoundedImageProvider.cpp
     ${GENERATED_PROTO_SOURCES}
 )
 

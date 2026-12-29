@@ -7,6 +7,9 @@
 #include <QVariantMap>
 #include <QString>
 
+class QQmlEngine;
+class QWindow;
+
 class BackendBridge : public QObject {
     Q_OBJECT
     Q_PROPERTY(bool demoMode READ demoMode CONSTANT)
@@ -27,9 +30,11 @@ public:
 
     bool start();
     void stop();
+    void setQmlEngine(QQmlEngine *engine) { m_engine = engine; }
 
     Q_INVOKABLE int call(const QString &method, const QVariantMap &params = QVariantMap());
     Q_INVOKABLE void requestReloadConfig();
+    Q_INVOKABLE void reclaimMemory(QWindow *hiddenWindow = nullptr);
     Q_INVOKABLE void quitApp();
 
 signals:
@@ -54,4 +59,5 @@ private:
     QByteArray m_buffer;
     QHash<int, QString> m_pendingMethods;
     QFileSystemWatcher m_watcher;
+    QQmlEngine *m_engine = nullptr;
 };

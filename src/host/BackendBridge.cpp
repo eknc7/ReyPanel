@@ -6,7 +6,13 @@
 #include <QFileInfo>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QPixmapCache>
+#include <QQmlEngine>
+#include <QQuickWindow>
 #include <QTimer>
+#ifdef __GLIBC__
+#include <malloc.h>
+#endif
 
 BackendBridge::BackendBridge(bool demoMode, bool pillMode, QObject *parent)
     : QObject(parent)
@@ -92,6 +98,8 @@ bool BackendBridge::start()
     const QString existing = env.value(QStringLiteral("PYTHONPATH"));
     env.insert(QStringLiteral("PYTHONPATH"), existing.isEmpty() ? pyPath : (pyPath + QLatin1Char(':') + existing));
     env.insert(QStringLiteral("PYTHONUNBUFFERED"), QStringLiteral("1"));
+    env.insert(QStringLiteral("PYTHONOPTIMIZE"), QStringLiteral("1"));
+    env.insert(QStringLiteral("MALLOC_ARENA_MAX"), QStringLiteral("2"));
     if (m_demoMode) {
         env.insert(QStringLiteral("REYPANEL_DEMO"), QStringLiteral("1"));
     }
@@ -142,6 +150,23 @@ int BackendBridge::call(const QString &method, const QVariantMap &params)
 void BackendBridge::requestReloadConfig()
 {
     call(QStringLiteral("config.reload"));
+}
+
+void BackendBridge::reclaimMemory(QWindow *hiddenWindow)
+{
+    if (auto *qw = qobject_cast<QQuickWindow *>(hiddenWindow)) {
+        if (!qw->isVisible()) {
+            qw->releaseResources();
+        }
+    }
+    if (m_engine) {
+        m_engine->collectGarbage();
+        m_engine->trimComponentCache();
+    }
+    QPixmapCache::clear();
+#ifdef __GLIBC__
+    malloc_trim(0);
+#endif
 }
 
 void BackendBridge::quitApp()

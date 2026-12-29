@@ -221,6 +221,10 @@ Item {
                             visible: clipCard.isImage
                             anchors.fill: parent
                             source: clipCard.modelData.imagePath || ""
+                            sourceSize.width: 280
+                            sourceSize.height: 180
+                            asynchronous: true
+                            cache: false
                             fillMode: Image.PreserveAspectCrop
                         }
 
