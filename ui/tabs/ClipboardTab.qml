@@ -10,6 +10,63 @@ Item {
     required property var app
     property string filterKind: "all"
     property string searchText: ""
+    property var devlyDecodedMap: ({})
+
+    function detectColorHex(raw) {
+        const s = String(raw || "").trim();
+        if (!s || s.length > 36)
+            return "";
+        const mHex = s.match(/^#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$/);
+        if (mHex) {
+            let h = mHex[1];
+            if (h.length === 3)
+                h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+            return "#" + h.toUpperCase();
+        }
+        const mRgb = s.match(/^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})/i);
+        if (mRgb) {
+            const r = Math.min(255, parseInt(mRgb[1], 10));
+            const g = Math.min(255, parseInt(mRgb[2], 10));
+            const b = Math.min(255, parseInt(mRgb[3], 10));
+            function h2(n) { const x = n.toString(16).toUpperCase(); return x.length < 2 ? "0" + x : x; }
+            return "#" + h2(r) + h2(g) + h2(b);
+        }
+        return "";
+    }
+
+    function detectDevlyBadge(raw) {
+        const s = String(raw || "").trim();
+        if (!s) return "";
+        if (s.indexOf("eyJ") === 0 && s.split(".").length === 3 && s.length >= 24)
+            return "JWT";
+        if (/^1[4-9]\d{8}(\d{3})?$/.test(s))
+            return "UNIX";
+        if ((s.charAt(0) === "{" && s.charAt(s.length - 1) === "}") || (s.charAt(0) === "[" && s.charAt(s.length - 1) === "]"))
+            return "JSON";
+        if (s.length >= 16 && s.length % 4 === 0 && /^[A-Za-z0-9+/=_-]+$/.test(s) && !/^\d+$/.test(s))
+            return "B64";
+        return "";
+    }
+
+    function toggleDevlyDecode(rawText) {
+        const txt = String(rawText || "");
+        const cur = devlyDecodedMap || ({});
+        if (cur[txt] !== undefined) {
+            const next = Object.assign({}, cur);
+            delete next[txt];
+            devlyDecodedMap = next;
+            return;
+        }
+        app.rpc("tools.devly_decode", { text: txt }, function(r) {
+            if (r && r.ok && r.decoded && r.decoded.decoded) {
+                const next = Object.assign({}, devlyDecodedMap || ({}));
+                next[txt] = String(r.decoded.decoded);
+                devlyDecodedMap = next;
+            } else {
+                app.showToast(qsTr("Nothing to decode"));
+            }
+        });
+    }
 
     function filteredItems() {
         const list = app.clipboardItems || [];
@@ -200,6 +257,12 @@ Item {
                     const map = clipTab.app.clipboardTranslations || ({});
                     return map[modelData.text] || "";
                 }
+                readonly property string devlyVal: {
+                    const map = clipTab.devlyDecodedMap || ({});
+                    return map[modelData.text] || "";
+                }
+                readonly property string detectedColor: modelData.kind === "text" ? clipTab.detectColorHex(modelData.text) : ""
+                readonly property string devlyBadge: modelData.kind === "text" ? clipTab.detectDevlyBadge(modelData.text) : ""
                 readonly property bool isTranslating: clipTab.app.clipboardTranslatingKey === modelData.text
                 width: 178
                 height: ListView.view.height
@@ -233,17 +296,48 @@ Item {
                             fillMode: Image.PreserveAspectCrop
                         }
 
+                        // Live Color Swatch Banner (auto-detected for Hex / RGB clipboard items)
+                        Rectangle {
+                            visible: !clipCard.isImage && clipCard.detectedColor.length > 0
+                            anchors.top: parent.top
+                            anchors.left: parent.left
+                            anchors.right: parent.right
+                            anchors.margins: 6
+                            height: 28
+                            radius: 9
+                            color: clipCard.detectedColor.length > 0 ? clipCard.detectedColor : "transparent"
+                            border.color: "#44ffffff"
+                            border.width: 1
+                            z: 2
+
+                            Rectangle {
+                                anchors.right: parent.right
+                                anchors.verticalCenter: parent.verticalCenter
+                                anchors.rightMargin: 6
+                                height: 18
+                                width: swHexLbl.implicitWidth + 10
+                                radius: 9
+                                color: "#cc06070a"
+                                Text { id: swHexLbl; anchors.centerIn: parent; text: clipCard.detectedColor; color: "#ffffff"; font.pixelSize: 9; font.weight: Font.Bold }
+                            }
+                        }
+
                         Text {
                             visible: !clipCard.isImage
                             anchors.fill: parent
                             anchors.margins: 6
+                            anchors.topMargin: clipCard.detectedColor.length > 0 ? 40 : 6
                             text: clipCard.isTranslating
                                 ? qsTr("Translating…")
-                                : (clipCard.translatedVal.length > 0 ? clipCard.translatedVal : (clipCard.modelData.preview || ""))
-                            color: clipCard.translatedVal.length > 0
-                                ? Theme.accentCyan
-                                : (clipCard.modelData.kind === "link" ? Theme.accentCyan : Theme.textPrimary)
-                            font.pixelSize: 12
+                                : (clipCard.devlyVal.length > 0
+                                    ? clipCard.devlyVal
+                                    : (clipCard.translatedVal.length > 0 ? clipCard.translatedVal : (clipCard.modelData.preview || "")))
+                            color: clipCard.devlyVal.length > 0
+                                ? Theme.notesAccent
+                                : (clipCard.translatedVal.length > 0
+                                    ? Theme.accentCyan
+                                    : (clipCard.modelData.kind === "link" ? Theme.accentCyan : Theme.textPrimary))
+                            font.pixelSize: clipCard.devlyVal.length > 0 ? 11 : 12
                             wrapMode: Text.Wrap
                             elide: Text.ElideRight
                             maximumLineCount: 8
@@ -255,7 +349,10 @@ Item {
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
                             onClicked: {
-                                clipTab.app.copyToClipboard(clipCard.translatedVal.length > 0 ? clipCard.translatedVal : clipCard.modelData.text);
+                                const payload = clipCard.devlyVal.length > 0
+                                    ? clipCard.devlyVal
+                                    : (clipCard.translatedVal.length > 0 ? clipCard.translatedVal : clipCard.modelData.text);
+                                clipTab.app.copyToClipboard(payload);
                                 clipTab.app.showToast(qsTr("Copied"));
                             }
                         }
@@ -286,6 +383,31 @@ Item {
                             font.pixelSize: 11
                             Layout.fillWidth: true
                             elide: Text.ElideRight
+                        }
+
+                        // Offline Devly Auto-Decoder Chip (JWT / Base64 / Unix / JSON)
+                        Rectangle {
+                            visible: clipCard.devlyBadge.length > 0
+                            Layout.preferredHeight: 20
+                            Layout.preferredWidth: devLbl.implicitWidth + 10
+                            radius: 10
+                            color: clipCard.devlyVal.length > 0 ? Theme.notesAccent : (devArea.containsMouse ? "#2cffffff" : "#1cffffff")
+
+                            Text {
+                                id: devLbl
+                                anchors.centerIn: parent
+                                text: clipCard.devlyBadge
+                                color: clipCard.devlyVal.length > 0 ? "#0b0e12" : Theme.notesAccent
+                                font.pixelSize: 9
+                                font.weight: Font.Bold
+                            }
+                            MouseArea {
+                                id: devArea
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: clipTab.toggleDevlyDecode(clipCard.modelData.text)
+                            }
                         }
 
                         Rectangle {

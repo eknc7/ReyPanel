@@ -60,73 +60,78 @@
     <context>
         <name>ClipboardTab</name>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="32" />
-            <location filename="../ui/tabs/ClipboardTab.qml" line="35" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="66" />
+            <source>Nothing to decode</source>
+            <translation>디코딩할 내용이 없습니다</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ClipboardTab.qml" line="89" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="92" />
             <source>now</source>
             <translation>방금</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="37" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="94" />
             <source>%1m ago</source>
             <translation>%1분 전</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="39" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="96" />
             <source>%1h ago</source>
             <translation>%1시간 전</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="40" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="97" />
             <source>%1d ago</source>
             <translation>%1일 전</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="57" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="114" />
             <source>All</source>
             <translation>전체</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="58" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="115" />
             <source>Text</source>
             <translation>텍스트</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="59" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="116" />
             <source>Links</source>
             <translation>링크</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="60" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="117" />
             <source>Images</source>
             <translation>이미지</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="61" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="118" />
             <source>Files</source>
             <translation>파일</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="126" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="183" />
             <source>Search…</source>
             <translation>검색…</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="241" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="331" />
             <source>Translating…</source>
             <translation>번역 중…</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="259" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="356" />
             <source>Copied</source>
             <translation>복사됨</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="367" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="489" />
             <source>Clipboard history is unavailable on this compositor (e.g. GNOME Mutter)</source>
             <translation>이 컴포지터에서는 클립보드 기록을 사용할 수 없습니다 (예: GNOME Mutter)</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="368" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="490" />
             <source>Clipboard history is empty</source>
             <translation>클립보드 기록이 비어 있습니다</translation>
         </message>
@@ -698,358 +703,560 @@
         </message>
     </context>
     <context>
+        <name>KeyWipeOverlay</name>
+        <message>
+            <location filename="../ui/components/KeyWipeOverlay.qml" line="45" />
+            <source>Keyboard unlocked</source>
+            <translation>키보드 잠금 해제됨</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/KeyWipeOverlay.qml" line="116" />
+            <source>%1s</source>
+            <translation>%1초</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/KeyWipeOverlay.qml" line="123" />
+            <source>LOCKED</source>
+            <translation>잠금됨</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/KeyWipeOverlay.qml" line="138" />
+            <source>KeyWipe Cleaning Lock</source>
+            <translation>KeyWipe 청소 잠금</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/KeyWipeOverlay.qml" line="144" />
+            <source>Keyboard input is safely captured so you can wipe your laptop keys without triggering shortcuts or typing into apps.</source>
+            <translation>키보드 입력을 안전하게 차단해 단축키 오작동 없이 키를 닦을 수 있습니다.</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/KeyWipeOverlay.qml" line="179" />
+            <source>Unlock Now</source>
+            <translation>잠금 해제</translation>
+        </message>
+    </context>
+    <context>
         <name>MainWindow</name>
         <message>
-            <location filename="../ui/MainWindow.qml" line="118" />
+            <location filename="../ui/MainWindow.qml" line="168" />
             <source>Display</source>
             <translation>디스플레이</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="165" />
+            <location filename="../ui/MainWindow.qml" line="215" />
             <source>%1 %2%</source>
             <translation>%1 %2%</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="173" />
+            <location filename="../ui/MainWindow.qml" line="223" />
             <source>Audio Output</source>
             <translation>오디오 출력</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="280" />
+            <location filename="../ui/MainWindow.qml" line="330" />
             <source>Media</source>
             <translation>미디어</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="281" />
+            <location filename="../ui/MainWindow.qml" line="331" />
             <source>Quick Search</source>
             <translation>빠른 검색</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="282" />
+            <location filename="../ui/MainWindow.qml" line="332" />
             <source>AI Hub</source>
             <translation>AI 허브</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="283" />
+            <location filename="../ui/MainWindow.qml" line="333" />
             <source>Calendar</source>
             <translation>캘린더</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="284" />
+            <location filename="../ui/MainWindow.qml" line="334" />
             <source>Tasks</source>
             <translation>할 일</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="285" />
+            <location filename="../ui/MainWindow.qml" line="335" />
             <source>Notes</source>
             <translation>메모</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="286" />
+            <location filename="../ui/MainWindow.qml" line="336" />
             <source>Widgets</source>
             <translation>위젯</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="287" />
+            <location filename="../ui/MainWindow.qml" line="337" />
             <source>File Shelf</source>
             <translation>파일 선반</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="288" />
+            <location filename="../ui/MainWindow.qml" line="338" />
             <source>Tools</source>
             <translation>도구</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="289" />
+            <location filename="../ui/MainWindow.qml" line="339" />
             <source>Activity Monitor</source>
             <translation>활동 모니터</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="290" />
+            <location filename="../ui/MainWindow.qml" line="340" />
             <source>Screen Time</source>
             <translation>스크린 타임</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="291" />
+            <location filename="../ui/MainWindow.qml" line="341" />
             <source>Clipboard</source>
             <translation>클립보드</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="292" />
+            <location filename="../ui/MainWindow.qml" line="342" />
             <source>Notifications</source>
             <translation>알림</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="293" />
+            <location filename="../ui/MainWindow.qml" line="343" />
             <source>Control Center</source>
             <translation>제어 센터</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="634" />
+            <location filename="../ui/MainWindow.qml" line="574" />
+            <source>Build</source>
+            <translation>빌드</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="577" />
+            <source>%1 finished (%2m %3s)</source>
+            <translation>%1 완료 (%2분 %3초)</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="578" />
+            <source>%1 finished (%2s)</source>
+            <translation>%1 완료 (%2초)</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="584" />
+            <source>File</source>
+            <translation>파일</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="585" />
+            <source>Beam ↓ %1</source>
+            <translation>Beam ↓ %1</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="586" />
+            <source>LAN Beam Received</source>
+            <translation>LAN Beam 수신됨</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="757" />
+            <source>%1 · Copied</source>
+            <translation>%1 · 복사됨</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="759" />
+            <source>Color picker unavailable</source>
+            <translation>색상 추출기를 사용할 수 없습니다</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="770" />
+            <source>LAN Beam active</source>
+            <translation>LAN Beam 활성</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="846" />
             <source>Preview unavailable</source>
             <translation>미리보기를 사용할 수 없음</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="640" />
+            <location filename="../ui/MainWindow.qml" line="852" />
             <source>Reminder</source>
             <translation>알림</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="641" />
+            <location filename="../ui/MainWindow.qml" line="853" />
             <source>Today, %1</source>
             <translation>오늘 %1</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="753" />
-            <location filename="../ui/MainWindow.qml" line="761" />
+            <location filename="../ui/MainWindow.qml" line="969" />
+            <location filename="../ui/MainWindow.qml" line="978" />
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="802" />
+            <location filename="../ui/MainWindow.qml" line="1019" />
             <source>%1 · %2%</source>
             <translation>%1 · %2%</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="891" />
+            <location filename="../ui/MainWindow.qml" line="1108" />
             <source>Connecting to %1…</source>
             <translation>%1에 연결 중…</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="929" />
+            <location filename="../ui/MainWindow.qml" line="1146" />
             <source>Hotspot started</source>
             <translation>핫스팟 시작됨</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="929" />
+            <location filename="../ui/MainWindow.qml" line="1146" />
             <source>Hotspot updated</source>
             <translation>핫스팟 업데이트됨</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="931" />
+            <location filename="../ui/MainWindow.qml" line="1148" />
             <source>Hotspot unavailable</source>
             <translation>핫스팟 사용 불가</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1018" />
+            <location filename="../ui/MainWindow.qml" line="1235" />
             <source>Codec: %1</source>
             <translation>코덱: %1</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1025" />
+            <location filename="../ui/MainWindow.qml" line="1240" />
+            <location filename="../ui/MainWindow.qml" line="1255" />
             <source>Auto</source>
             <translation>자동</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1025" />
+            <location filename="../ui/MainWindow.qml" line="1241" />
+            <source>LDAC: %1…</source>
+            <translation>LDAC: %1…</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="1245" />
+            <source>LDAC: %1</source>
+            <translation>LDAC: %1</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="1247" />
+            <source>LDAC update failed</source>
+            <translation>LDAC 업데이트 실패</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="1255" />
             <source>%1 kHz</source>
             <translation>%1 kHz</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1026" />
+            <location filename="../ui/MainWindow.qml" line="1256" />
             <source>Sample rate: %1</source>
             <translation>샘플레이트: %1</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1154" />
-            <location filename="../ui/MainWindow.qml" line="1188" />
+            <location filename="../ui/MainWindow.qml" line="1384" />
+            <location filename="../ui/MainWindow.qml" line="1418" />
             <source>Already in %1</source>
             <translation>이미 %1 언어입니다</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1157" />
-            <location filename="../ui/MainWindow.qml" line="1195" />
+            <location filename="../ui/MainWindow.qml" line="1387" />
+            <location filename="../ui/MainWindow.qml" line="1425" />
             <source>Translation unavailable</source>
             <translation>번역을 사용할 수 없습니다</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1325" />
+            <location filename="../ui/MainWindow.qml" line="1555" />
             <source>Converting…</source>
             <translation>변환 중…</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1328" />
-            <location filename="../ui/MainWindow.qml" line="1337" />
+            <location filename="../ui/MainWindow.qml" line="1558" />
+            <location filename="../ui/MainWindow.qml" line="1567" />
             <source>Saved: %1</source>
             <translation>저장됨: %1</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1330" />
-            <location filename="../ui/MainWindow.qml" line="1341" />
+            <location filename="../ui/MainWindow.qml" line="1560" />
+            <location filename="../ui/MainWindow.qml" line="1571" />
             <source>Conversion failed (%1)</source>
             <translation>변환 실패 (%1)</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1334" />
+            <location filename="../ui/MainWindow.qml" line="1564" />
             <source>Select a file…</source>
             <translation>파일 선택…</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1383" />
-            <location filename="../ui/MainWindow.qml" line="1384" />
+            <location filename="../ui/MainWindow.qml" line="1613" />
+            <location filename="../ui/MainWindow.qml" line="1614" />
             <source>Timer finished!</source>
             <translation>타이머 완료!</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1384" />
+            <location filename="../ui/MainWindow.qml" line="1614" />
             <source>Your countdown timer has completed.</source>
             <translation>카운트다운 타이머가 완료되었습니다.</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1755" />
+            <location filename="../ui/MainWindow.qml" line="1631" />
+            <source>Eye break complete</source>
+            <translation>눈 휴식 완료</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="2015" />
             <source>Drop to Shelf</source>
             <translation>선반에 놓기</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1756" />
+            <location filename="../ui/MainWindow.qml" line="2016" />
             <source>Hold files here to drag into another folder</source>
             <translation>여기에 파일을 보관하고 다른 폴더로 드래그하세요</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1783" />
+            <location filename="../ui/MainWindow.qml" line="2037" />
+            <source>Beam ready: %1</source>
+            <translation>Beam 준비됨: %1</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="2049" />
+            <source>LAN Beam</source>
+            <translation>LAN Beam</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="2050" />
+            <source>Share over local Wi-Fi QR (zero cloud)</source>
+            <translation>로컬 Wi-Fi QR로 공유 (클라우드 없음)</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="2077" />
             <source>Convert File</source>
             <translation>파일 변환</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1784" />
+            <location filename="../ui/MainWindow.qml" line="2078" />
             <source>Instant offline local conversion (WebP / PNG / MP3)</source>
             <translation>즉시 오프라인 로컬 변환 (WebP / PNG / MP3)</translation>
         </message>
     </context>
     <context>
+        <name>MirrorPrompterOverlay</name>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="50" />
+            <source>Paste or type your talking points here.
+
+Press Play to scroll smoothly directly beneath your laptop webcam so your gaze stays naturally aligned with the lens.</source>
+            <translation>발표 대본을 입력하거나 붙여넣으세요.
+
+스크롤을 누르면 웹캠 바로 아래에서 부드럽게 흐릅니다.</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="103" />
+            <source>Under-Camera Studio</source>
+            <translation>카메라 아래 스튜디오</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="113" />
+            <source>Mirror</source>
+            <translation>거울</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="114" />
+            <source>Teleprompter</source>
+            <translation>프롬프터</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="115" />
+            <source>Split</source>
+            <translation>분할</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="154" />
+            <source>Grid</source>
+            <translation>격자</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="163" />
+            <source>Done</source>
+            <translation>완료</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="228" />
+            <source>LIVE MIRROR</source>
+            <translation>라이브 거울</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="241" />
+            <source>No webcam detected (/dev/video*)</source>
+            <translation>웹캠이 감지되지 않았습니다 (/dev/video*)</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="243" />
+            <source>Install ffmpeg for live webcam mirror</source>
+            <translation>라이브 거울을 위해 ffmpeg를 설치하세요</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="244" />
+            <source>Camera preview disabled in Demo Mode</source>
+            <translation>데모 모드에서는 카메라 미리보기 비활성</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="244" />
+            <source>Warming up camera…</source>
+            <translation>카메라 준비 중…</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="282" />
+            <source>Pause</source>
+            <translation>일시정지</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="282" />
+            <source>Scroll</source>
+            <translation>스크롤</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="292" />
+            <source>Top</source>
+            <translation>맨 위로</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="352" />
+            <source>Note</source>
+            <translation>메모</translation>
+        </message>
+    </context>
+    <context>
         <name>MusicTab</name>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="41" />
-            <location filename="../ui/tabs/MusicTab.qml" line="1124" />
+            <location filename="../ui/tabs/MusicTab.qml" line="43" />
+            <location filename="../ui/tabs/MusicTab.qml" line="1179" />
             <source>Searching live lyrics…</source>
             <translation>실시간 가사 검색 중…</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="43" />
+            <location filename="../ui/tabs/MusicTab.qml" line="45" />
             <source>♪ Instrumental</source>
             <translation>♪ 연주곡</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="59" />
+            <location filename="../ui/tabs/MusicTab.qml" line="61" />
             <source>Translating lyrics…</source>
             <translation>가사 번역 중…</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="80" />
+            <location filename="../ui/tabs/MusicTab.qml" line="82" />
             <source>SOURCE</source>
             <translation>소스</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="96" />
-            <location filename="../ui/tabs/MusicTab.qml" line="1067" />
+            <location filename="../ui/tabs/MusicTab.qml" line="98" />
+            <location filename="../ui/tabs/MusicTab.qml" line="1122" />
             <source>Player</source>
             <translation>플레이어</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="165" />
-            <location filename="../ui/tabs/MusicTab.qml" line="317" />
-            <location filename="../ui/tabs/MusicTab.qml" line="912" />
+            <location filename="../ui/tabs/MusicTab.qml" line="167" />
+            <location filename="../ui/tabs/MusicTab.qml" line="319" />
+            <location filename="../ui/tabs/MusicTab.qml" line="967" />
             <source>Nothing Playing</source>
             <translation>재생 중이 아님</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="174" />
+            <location filename="../ui/tabs/MusicTab.qml" line="176" />
             <source>Last played: %1</source>
             <translation>최근 재생: %1</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="176" />
+            <location filename="../ui/tabs/MusicTab.qml" line="178" />
             <source>%1 — %2</source>
             <translation>%1 — %2</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="178" />
+            <location filename="../ui/tabs/MusicTab.qml" line="180" />
             <source>Start playback in any MPRIS2 media player or browser</source>
             <translation>MPRIS2 미디어 플레이어나 브라우저에서 재생을 시작하세요</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="203" />
+            <location filename="../ui/tabs/MusicTab.qml" line="205" />
             <source>Audio Output</source>
             <translation>오디오 출력</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="235" />
+            <location filename="../ui/tabs/MusicTab.qml" line="237" />
             <source>Refresh Players</source>
             <translation>플레이어 새로고침</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="384" />
+            <location filename="../ui/tabs/MusicTab.qml" line="388" />
             <source>%1 kHz</source>
             <translation>%1 kHz</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="389" />
+            <location filename="../ui/tabs/MusicTab.qml" line="393" />
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="429" />
+            <location filename="../ui/tabs/MusicTab.qml" line="433" />
             <source>Lyrics</source>
             <translation>가사</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="660" />
+            <location filename="../ui/tabs/MusicTab.qml" line="664" />
             <source>Expand ›</source>
             <translation>펼치기 ›</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="737" />
+            <location filename="../ui/tabs/MusicTab.qml" line="741" />
             <source>CODEC</source>
             <translation>코덱</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="760" />
-            <location filename="../ui/tabs/MusicTab.qml" line="799" />
+            <location filename="../ui/tabs/MusicTab.qml" line="765" />
+            <location filename="../ui/tabs/MusicTab.qml" line="854" />
             <source>%1 · %2</source>
             <translation>%1 · %2</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="783" />
+            <location filename="../ui/tabs/MusicTab.qml" line="838" />
             <source>OUTPUT</source>
             <translation>출력</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="813" />
+            <location filename="../ui/tabs/MusicTab.qml" line="868" />
             <source>KHZ</source>
             <translation>KHZ</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="831" />
+            <location filename="../ui/tabs/MusicTab.qml" line="797" />
+            <location filename="../ui/tabs/MusicTab.qml" line="886" />
             <source>Auto</source>
             <translation>자동</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="1122" />
+            <location filename="../ui/tabs/MusicTab.qml" line="1177" />
             <source>Online lyrics lookup is disabled (Offline-First)</source>
             <translation>온라인 가사 검색이 꺼져 있습니다 (오프라인 우선)</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="1123" />
+            <location filename="../ui/tabs/MusicTab.qml" line="1178" />
             <source>Nothing playing</source>
             <translation>재생 중이 아님</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="1125" />
+            <location filename="../ui/tabs/MusicTab.qml" line="1180" />
             <source>Instrumental track</source>
             <translation>연주곡</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="1126" />
+            <location filename="../ui/tabs/MusicTab.qml" line="1181" />
             <source>No lyrics found for this track</source>
             <translation>이 곡의 가사를 찾을 수 없습니다</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="1148" />
+            <location filename="../ui/tabs/MusicTab.qml" line="1203" />
             <source>Enable LRCLIB Lyrics</source>
             <translation>LRCLIB 가사 켜기</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="1149" />
+            <location filename="../ui/tabs/MusicTab.qml" line="1204" />
             <source>Retry</source>
             <translation>다시 시도</translation>
         </message>
@@ -1134,12 +1341,48 @@
     <context>
         <name>PillBar</name>
         <message>
-            <location filename="../ui/PillBar.qml" line="794" />
+            <location filename="../ui/PillBar.qml" line="361" />
+            <source>20-20-20 Eye Break</source>
+            <translation>20-20-20 눈 휴식</translation>
+        </message>
+        <message>
+            <location filename="../ui/PillBar.qml" line="362" />
+            <source>Look 20 ft away for %1s</source>
+            <translation>%1초 동안 먼 곳을 바라보세요</translation>
+        </message>
+        <message>
+            <location filename="../ui/PillBar.qml" line="379" />
+            <source>Done</source>
+            <translation>완료</translation>
+        </message>
+        <message>
+            <location filename="../ui/PillBar.qml" line="443" />
+            <location filename="../ui/PillBar.qml" line="1192" />
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
         <message>
-            <location filename="../ui/PillBar.qml" line="825" />
+            <location filename="../ui/PillBar.qml" line="486" />
+            <source>Camera · %1</source>
+            <translation>카메라 · %1</translation>
+        </message>
+        <message>
+            <location filename="../ui/PillBar.qml" line="487" />
+            <source>Mic · %1</source>
+            <translation>마이크 · %1</translation>
+        </message>
+        <message>
+            <location filename="../ui/PillBar.qml" line="724" />
+            <source>Call</source>
+            <translation>통화</translation>
+        </message>
+        <message>
+            <location filename="../ui/PillBar.qml" line="823" />
+            <source>%1m · %2</source>
+            <translation>%1분 · %2</translation>
+        </message>
+        <message>
+            <location filename="../ui/PillBar.qml" line="1223" />
             <source>%1°</source>
             <translation>%1°</translation>
         </message>
@@ -1358,102 +1601,142 @@
             <translation>전체 화면 영상이나 게임 중 상단 아일랜드 완전히 숨기기</translation>
         </message>
         <message>
+            <location filename="../ui/components/SettingsOverlay.qml" line="406" />
+            <source>Mic &amp; Camera privacy monitor</source>
+            <translation>마이크/카메라 개인정보 모니터</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/SettingsOverlay.qml" line="407" />
+            <source>Show active app privacy dots and compact call capsule in the pill</source>
+            <translation>사용 중인 앱 표시 점과 통화 캡슐을 알약에 표시</translation>
+        </message>
+        <message>
             <location filename="../ui/components/SettingsOverlay.qml" line="413" />
+            <source>USB-C &amp; Bluetooth live popups</source>
+            <translation>USB-C 및 블루투스 라이브 카드</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/SettingsOverlay.qml" line="414" />
+            <source>Show charging wattage and Bluetooth headset connect cards in the pill</source>
+            <translation>충전 와트(W) 및 블루투스 연결 카드를 알약에 표시</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/SettingsOverlay.qml" line="420" />
+            <source>Live build &amp; coding agent tracker</source>
+            <translation>빌드 및 CLI 에이전트 추적기</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/SettingsOverlay.qml" line="421" />
+            <source>Track long builds (cmake/cargo/docker) and CLI agents in the pill</source>
+            <translation>긴 빌드(cmake/cargo/docker)와 CLI 에이전트를 실시간 추적</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/SettingsOverlay.qml" line="427" />
+            <source>20-20-20 Eye break ring</source>
+            <translation>20-20-20 눈 휴식 링</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/SettingsOverlay.qml" line="428" />
+            <source>Gentle 20s break reminder every 20 min (paused during calls &amp; fullscreen)</source>
+            <translation>20분마다 20초 휴식 알림 (통화·전체화면 중 일시정지)</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/SettingsOverlay.qml" line="441" />
             <source>Wayland background blur</source>
             <translation>Wayland 배경 흐림</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="414" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="442" />
             <source>Use ext-background-effect-v1 or compositor blur when supported</source>
             <translation>지원 시 ext-background-effect-v1 또는 컴포지터 흐림 사용</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="437" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="465" />
             <source>Accent color</source>
             <translation>강조 색상</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="438" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="466" />
             <source>Saved to colors.toml (compatible with matugen &amp; wallust)</source>
             <translation>colors.toml에 저장 (matugen·wallust 호환)</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="484" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="512" />
             <source>Media seek bar</source>
             <translation>미디어 탐색 바</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="485" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="513" />
             <source>Choose ReyPanel's original interactive progress bar style</source>
             <translation>ReyPanel 고유의 인터랙티브 진행 바 스타일 선택</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="492" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="520" />
             <source>Vernier</source>
             <translation>버니어</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="493" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="521" />
             <source>Neon</source>
             <translation>네온</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="494" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="522" />
             <source>Glass</source>
             <translation>글래스</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="538" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="566" />
             <source>Surface opacity</source>
             <translation>표면 불투명도</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="555" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="583" />
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="591" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="619" />
             <source>Offline-First: All online lookups stay disabled until you enable them below.</source>
             <translation>오프라인 우선: 아래에서 켜기 전까지 모든 온라인 조회가 꺼져 있습니다.</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="600" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="628" />
             <source>Online Weather (Open-Meteo)</source>
             <translation>온라인 날씨 (Open-Meteo)</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="601" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="629" />
             <source>Fetch local temperature and 3-day forecast in the Widgets tab</source>
             <translation>위젯 탭에서 지역 기온 및 3일 예보 가져오기</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="607" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="635" />
             <source>Online Synced Lyrics (LRCLIB)</source>
             <translation>동기화 가사 (LRCLIB)</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="608" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="636" />
             <source>Fetch time-synced lyrics for currently playing MPRIS2 tracks</source>
             <translation>재생 중인 MPRIS2 트랙의 동기화 가사 가져오기</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="614" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="642" />
             <source>System-Language Translation</source>
             <translation>시스템 언어 번역</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="615" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="643" />
             <source>Translate song lyrics and clipboard text into %1</source>
             <translation>노래 가사와 클립보드 텍스트를 %1(으)로 번역</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="621" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="649" />
             <source>Notification Daemon (Opt-in)</source>
             <translation>알림 데몬 (선택)</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="622" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="650" />
             <source>Only active if no other daemon (Dunst/Mako/Plasma) owns D-Bus</source>
             <translation>다른 데몬(Dunst/Mako/Plasma)이 없을 때만 활성화</translation>
         </message>
@@ -1461,34 +1744,89 @@
     <context>
         <name>ShelfTab</name>
         <message numerus="yes">
-            <location filename="../ui/tabs/ShelfTab.qml" line="46" />
+            <location filename="../ui/tabs/ShelfTab.qml" line="49" />
             <source>%n item(s) on shelf</source>
             <translation>
                 <numerusform>선반에 %n개 항목</numerusform>
             </translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ShelfTab.qml" line="69" />
+            <location filename="../ui/tabs/ShelfTab.qml" line="88" />
+            <source>LAN Beam · %1</source>
+            <translation>LAN Beam · %1</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="89" />
+            <source>LAN Beam</source>
+            <translation>LAN Beam</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="129" />
             <source>Copy</source>
             <translation>복사</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ShelfTab.qml" line="92" />
+            <location filename="../ui/tabs/ShelfTab.qml" line="152" />
             <source>Move</source>
             <translation>이동</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ShelfTab.qml" line="117" />
+            <location filename="../ui/tabs/ShelfTab.qml" line="177" />
             <source>Clear</source>
             <translation>지우기</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ShelfTab.qml" line="153" />
+            <location filename="../ui/tabs/ShelfTab.qml" line="231" />
+            <source>Beam File: %1</source>
+            <translation>파일 전송: %1</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="232" />
+            <source>LAN Beam (Zero-Cloud Wi-Fi)</source>
+            <translation>LAN Beam (로컬 Wi-Fi)</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="244" />
+            <source>Stop</source>
+            <translation>중지</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="263" />
+            <source>Scan on your phone or another device on the same Wi-Fi to download immediately.</source>
+            <translation>같은 Wi-Fi의 스마트폰으로 QR을 스캔해 바로 다운로드하세요.</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="264" />
+            <source>Scan with your phone camera to send photos/files straight into this File Shelf — zero cloud, full local Wi-Fi speed.</source>
+            <translation>스마트폰 카메라로 QR을 스캔해 파일을 파일 선반으로 바로 보내세요.</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="285" />
+            <source>NEARBY</source>
+            <translation>주변</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="308" />
+            <source>Copy Link</source>
+            <translation>링크 복사</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="318" />
+            <source>Copied</source>
+            <translation>복사됨</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="328" />
+            <source>Back to Shelf</source>
+            <translation>선반으로</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="361" />
             <source>Drag and drop files here</source>
             <translation>여기에 파일을 끌어다 놓으세요</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ShelfTab.qml" line="160" />
+            <location filename="../ui/tabs/ShelfTab.qml" line="368" />
             <source>Hold files here, then drag them out into any folder</source>
             <translation>여기에 보관한 뒤 원하는 폴더로 끌어다 놓으세요</translation>
         </message>
@@ -1785,32 +2123,57 @@
             <translation>파일 선택</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ToolsTab.qml" line="334" />
+            <location filename="../ui/tabs/ToolsTab.qml" line="350" />
+            <source>Color</source>
+            <translation>색상</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ToolsTab.qml" line="367" />
+            <source>Mirror</source>
+            <translation>거울</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ToolsTab.qml" line="368" />
+            <source>Prompter</source>
+            <translation>프롬프터</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ToolsTab.qml" line="369" />
+            <source>KeyWipe</source>
+            <translation>KeyWipe</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ToolsTab.qml" line="370" />
+            <source>Eye 20s</source>
+            <translation>휴식20s</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ToolsTab.qml" line="411" />
             <source>Term</source>
             <translation>터미널</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ToolsTab.qml" line="335" />
+            <location filename="../ui/tabs/ToolsTab.qml" line="412" />
             <source>Files</source>
             <translation>파일</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ToolsTab.qml" line="336" />
+            <location filename="../ui/tabs/ToolsTab.qml" line="413" />
             <source>Display</source>
             <translation>디스플레이</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ToolsTab.qml" line="337" />
+            <location filename="../ui/tabs/ToolsTab.qml" line="414" />
             <source>Monitor</source>
             <translation>모니터</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ToolsTab.qml" line="338" />
+            <location filename="../ui/tabs/ToolsTab.qml" line="415" />
             <source>Pics</source>
             <translation>사진</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ToolsTab.qml" line="339" />
+            <location filename="../ui/tabs/ToolsTab.qml" line="416" />
             <source>Lock</source>
             <translation>잠금</translation>
         </message>

@@ -20,12 +20,15 @@ Window {
     property bool musicHovered: false
 
     readonly property bool hasActiveMusic: app.hasPlayer && (app.mediaTitle.length > 0 || app.isPlaying)
+    readonly property bool hasActiveCall: !!(app.privacyState && app.privacyState.inCall)
+    readonly property bool hasPrivacyDots: !!(app.privacyState && (app.privacyState.micActive || app.privacyState.camActive))
+    readonly property var primaryActivity: (app.liveActivities && app.liveActivities.length > 0) ? app.liveActivities[0] : null
+    readonly property bool hasUrgentBanner: app.pillHudActive || app.reminderBannerActive || app.hwPopupActive || app.privacyPulseActive || app.eyeBreakBannerActive
 
     // Anti-overlap logic over maximized & fullscreen windows
     readonly property bool isHiddenForFullscreen: app.hideInFullscreen
         && app.activeWindowFullscreen
-        && !app.pillHudActive
-        && !app.reminderBannerActive
+        && !hasUrgentBanner
 
     // Smart cursor-dodge mode over open/maximized apps: island stays ALWAYS visible,
     // dodges out of the way when your cursor approaches browser tabs from below,
@@ -37,41 +40,56 @@ Window {
     readonly property bool isHiddenForMaximized: !pillHovered
         && !musicHovered
         && !app.pillEdgeRecalled
-        && !app.pillHudActive
-        && !app.reminderBannerActive
+        && !hasUrgentBanner
         && ((app.overMaximizedMode === "hide" && app.activeWindowMaximized && app.pillModeOverride === "")
             || (dodgeActive && app.pillDodged)
             || app.pillModeOverride === "hidden")
 
     readonly property bool isThinLine: !pillHovered
         && !musicHovered
-        && !app.pillHudActive
-        && !app.reminderBannerActive
+        && !hasUrgentBanner
         && ((app.overMaximizedMode === "thin_line" && app.activeWindowMaximized && app.pillModeOverride === "")
             || app.pillModeOverride === "thin")
 
     readonly property int notchShoulder: isThinLine ? 5 : 14
 
-    readonly property bool hudBarMode: !isThinLine && !app.reminderBannerActive && app.pillHudActive && app.pillHudFraction >= 0
-    readonly property bool toastTextMode: !isThinLine && !app.reminderBannerActive && app.pillHudActive && app.pillHudFraction < 0
-    readonly property bool statusIslandMode: !isThinLine && !app.reminderBannerActive && !hudBarMode && !toastTextMode
+    readonly property bool eyeBreakMode: !isThinLine && app.eyeBreakBannerActive
+    readonly property bool hwPopupMode: !isThinLine && !eyeBreakMode && app.hwPopupActive
+    readonly property bool reminderMode: !isThinLine && !eyeBreakMode && !hwPopupMode && app.reminderBannerActive
+    readonly property bool hudBarMode: !isThinLine && !eyeBreakMode && !hwPopupMode && !reminderMode && app.pillHudActive && app.pillHudFraction >= 0
+    readonly property bool toastTextMode: !isThinLine && !eyeBreakMode && !hwPopupMode && !reminderMode && app.pillHudActive && app.pillHudFraction < 0
+    readonly property bool privacyPulseMode: !isThinLine && !eyeBreakMode && !hwPopupMode && !reminderMode && !hudBarMode && !toastTextMode && app.privacyPulseActive
+    readonly property bool statusIslandMode: !isThinLine && !eyeBreakMode && !hwPopupMode && !reminderMode && !hudBarMode && !toastTextMode && !privacyPulseMode
+
+    function formatMinSec(sec) {
+        const s = Math.max(0, Math.floor(Number(sec) || 0));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return "%1:%2".arg(m < 10 ? "0" + m : "" + m).arg(r < 10 ? "0" + r : "" + r);
+    }
 
     // Dynamic width computed purely from stable row contents — NEVER changes when hovering music controls!
     width: {
         if (isThinLine)
             return 108;
-        if (app.reminderBannerActive)
+        if (eyeBreakMode)
+            return 378;
+        if (hwPopupMode)
+            return 352;
+        if (reminderMode)
             return 356;
         if (hudBarMode)
             return 318;
         if (toastTextMode)
-            return Math.max(220, Math.min(370, toastLbl.implicitWidth + notchShoulder * 2 + 40));
-        return Math.max(270, Math.min(680, islandRow.implicitWidth + notchShoulder * 2 + 28));
+            return Math.max(220, Math.min(390, toastLbl.implicitWidth + notchShoulder * 2 + 40));
+        if (privacyPulseMode)
+            return Math.max(230, Math.min(360, privPulseRow.implicitWidth + notchShoulder * 2 + 34));
+        return Math.max(270, Math.min(760, islandRow.implicitWidth + notchShoulder * 2 + 28));
     }
 
-    height: isThinLine ? 7 : (app.reminderBannerActive ? 46 : 36)
+    height: isThinLine ? 7 : ((reminderMode || hwPopupMode || eyeBreakMode) ? 46 : 36)
 
-    property bool pillDesiredVisible: (app.showIdlePill || hasActiveMusic || pillHovered || app.pillHudActive || app.reminderBannerActive)
+    property bool pillDesiredVisible: (app.showIdlePill || hasActiveMusic || hasActiveCall || hasPrivacyDots || primaryActivity !== null || pillHovered || hasUrgentBanner)
         && !app.panelOpen
         && !isHiddenForFullscreen
         && !isHiddenForMaximized
@@ -141,7 +159,28 @@ Window {
             waylandBridge.updateBlurRegion(pillWin, false, 0, 0, 0, 0);
         }
         visible = pillDesiredVisible;
+        if (pillDesiredVisible) {
+            Qt.callLater(function() {
+                pillNotchBg.repaint();
+                if (pillWin.hudBarMode)
+                    hudIcon.requestPaint();
+            });
+        }
     }
+
+    onHudBarModeChanged: {
+        Qt.callLater(function() {
+            pillNotchBg.repaint();
+            if (hudBarMode)
+                hudIcon.requestPaint();
+        });
+    }
+    onHwPopupModeChanged: Qt.callLater(function() { pillNotchBg.repaint(); })
+    onEyeBreakModeChanged: Qt.callLater(function() { pillNotchBg.repaint(); })
+    onPrivacyPulseModeChanged: Qt.callLater(function() { pillNotchBg.repaint(); })
+
+    onWidthChanged: pillNotchBg.repaint()
+    onHeightChanged: pillNotchBg.repaint()
 
     Connections {
         target: (typeof waylandBridge !== "undefined") ? waylandBridge : null
@@ -243,28 +282,222 @@ Window {
     // Pure Apple Pitch-Black #000000 Top-Anchored Concave Dynamic Island Shell
     // Song color appears tastefully ONLY as a soft radial ambient halo & keyline rim — NEVER a muddy background flood!
     NotchBackground {
+        id: pillNotchBg
         visible: !pillWin.isThinLine
         anchors.fill: parent
         shoulderRadius: pillWin.notchShoulder
-        bottomRadius: pillWin.app.reminderBannerActive ? 22 : 18
+        bottomRadius: (pillWin.reminderMode || pillWin.hwPopupMode || pillWin.eyeBreakMode) ? 22 : 18
         surfaceOpacity: 0.99
         topFlush: true
         nativeBlurActive: false
         surfaceColor: "#000000"
         surfaceAltColor: "#050609"
-        accentRimColor: (pillWin.statusIslandMode && pillWin.hasActiveMusic)
-            ? Theme.withAlpha(pillWin.app.activeMusicAccent, 0.36)
-            : "#24ffffff"
-        ambientGlowColor: (pillWin.statusIslandMode && pillWin.hasActiveMusic)
-            ? pillWin.app.activeMusicAccent
-            : "transparent"
-        ambientGlowOpacity: (pillWin.statusIslandMode && pillWin.hasActiveMusic) ? 0.17 : 0.0
-        ambientCenterX: 0.44
+        accentRimColor: pillWin.eyeBreakMode
+            ? Theme.withAlpha(Theme.success, 0.55)
+            : (pillWin.hwPopupMode
+                ? Theme.withAlpha((pillWin.app.hwPopupData && pillWin.app.hwPopupData.accent) ? pillWin.app.hwPopupData.accent : Theme.accent, 0.55)
+                : (pillWin.privacyPulseMode
+                    ? Theme.withAlpha(pillWin.app.privacyPulseKind === "camera" ? Theme.success : Theme.warning, 0.60)
+                    : (pillWin.hudBarMode
+                        ? (pillWin.app.pillHudIcon === "mute"
+                            ? Theme.withAlpha(Theme.danger, 0.55)
+                            : (pillWin.app.pillHudIcon === "sun"
+                                ? Theme.withAlpha(Theme.notesAccent, 0.50)
+                                : Theme.withAlpha(Theme.accent, 0.48)))
+                        : ((pillWin.statusIslandMode && pillWin.hasActiveCall)
+                            ? Theme.withAlpha(Theme.success, 0.48)
+                            : ((pillWin.statusIslandMode && pillWin.hasActiveMusic)
+                                ? Theme.withAlpha(pillWin.app.activeMusicAccent, 0.36)
+                                : "#24ffffff")))))
+        ambientGlowColor: pillWin.eyeBreakMode
+            ? Theme.success
+            : (pillWin.hwPopupMode
+                ? ((pillWin.app.hwPopupData && pillWin.app.hwPopupData.accent) ? pillWin.app.hwPopupData.accent : Theme.accent)
+                : (pillWin.privacyPulseMode
+                    ? (pillWin.app.privacyPulseKind === "camera" ? Theme.success : Theme.warning)
+                    : (pillWin.hudBarMode
+                        ? (pillWin.app.pillHudIcon === "mute"
+                            ? Theme.danger
+                            : (pillWin.app.pillHudIcon === "sun" ? Theme.notesAccent : Theme.accent))
+                        : ((pillWin.statusIslandMode && pillWin.hasActiveCall)
+                            ? Theme.success
+                            : ((pillWin.statusIslandMode && pillWin.hasActiveMusic)
+                                ? pillWin.app.activeMusicAccent
+                                : "transparent")))))
+        ambientGlowOpacity: (pillWin.hudBarMode || pillWin.hwPopupMode || pillWin.eyeBreakMode || pillWin.privacyPulseMode)
+            ? 0.16
+            : ((pillWin.statusIslandMode && (pillWin.hasActiveMusic || pillWin.hasActiveCall)) ? 0.17 : 0.0)
+        ambientCenterX: (pillWin.hudBarMode || pillWin.hwPopupMode || pillWin.eyeBreakMode) ? 0.5 : 0.44
+    }
+
+    // MODE 0A: Call-Aware 20-20-20 Eye Break Ring Banner
+    RowLayout {
+        visible: pillWin.eyeBreakMode
+        anchors.fill: parent
+        anchors.leftMargin: pillWin.notchShoulder + 14
+        anchors.rightMargin: pillWin.notchShoulder + 12
+        spacing: 10
+        z: 2
+
+        Rectangle {
+            Layout.preferredWidth: 28
+            Layout.preferredHeight: 28
+            radius: 14
+            color: Theme.withAlpha(Theme.success, 0.22)
+            border.color: Theme.success
+            border.width: 1.5
+            Text {
+                anchors.centerIn: parent
+                text: "%1".arg(pillWin.app.eyeBreakCountdownSec)
+                color: Theme.success
+                font.pixelSize: 11
+                font.weight: Font.Bold
+            }
+        }
+
+        ColumnLayout {
+            Layout.fillWidth: true
+            spacing: 0
+            Text { text: qsTr("20-20-20 Eye Break"); color: "#ffffff"; font.pixelSize: 12; font.weight: Font.Bold }
+            Text { text: qsTr("Look 20 ft away for %1s").arg(pillWin.app.eyeBreakCountdownSec); color: Theme.success; font.pixelSize: 10; font.weight: Font.Medium }
+        }
+
+        Rectangle {
+            Layout.preferredHeight: 22
+            Layout.preferredWidth: snzLbl.implicitWidth + 12
+            radius: 11
+            color: snzArea.containsMouse ? "#2cffffff" : "#18ffffff"
+            Text { id: snzLbl; anchors.centerIn: parent; text: "+5m"; color: Theme.textPrimary; font.pixelSize: 10; font.weight: Font.DemiBold }
+            MouseArea { id: snzArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: pillWin.app.dismissEyeBreak(5) }
+        }
+
+        Rectangle {
+            Layout.preferredHeight: 22
+            Layout.preferredWidth: skpLbl.implicitWidth + 12
+            radius: 11
+            color: skpArea.containsMouse ? Theme.success : Theme.withAlpha(Theme.success, 0.85)
+            Text { id: skpLbl; anchors.centerIn: parent; text: qsTr("Done"); color: "#0b0e12"; font.pixelSize: 10; font.weight: Font.Bold }
+            MouseArea { id: skpArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: pillWin.app.dismissEyeBreak(0) }
+        }
+    }
+
+    // MODE 0B: USB-C Power Wattage (PortPop) & AirPods-style Bluetooth Connect Live Card
+    Item {
+        id: hwRow
+        visible: pillWin.hwPopupMode
+        anchors.fill: parent
+        z: 2
+
+        readonly property var hw: pillWin.app.hwPopupData || ({})
+        readonly property color hwAcc: hw.accent ? hw.accent : Theme.accent
+
+        RowLayout {
+            anchors.fill: parent
+            anchors.leftMargin: pillWin.notchShoulder + 14
+            anchors.rightMargin: pillWin.notchShoulder + 14
+            spacing: 10
+
+            Rectangle {
+                Layout.preferredWidth: 28
+                Layout.preferredHeight: 28
+                radius: 14
+                color: Theme.withAlpha(hwRow.hwAcc, 0.22)
+                border.color: hwRow.hwAcc
+                border.width: 1.2
+                ReyIcon {
+                    anchors.centerIn: parent
+                    width: 15
+                    height: 15
+                    name: hwRow.hw.kind === "bluetooth" ? "bluetooth" : (hwRow.hw.kind === "low_battery" ? "dnd" : "sun")
+                    color: hwRow.hwAcc
+                }
+            }
+
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: 0
+                Text {
+                    text: hwRow.hw.title || ""
+                    color: "#ffffff"
+                    font.pixelSize: 12
+                    font.weight: Font.Bold
+                    elide: Text.ElideRight
+                    Layout.fillWidth: true
+                }
+                Text {
+                    text: hwRow.hw.subtitle || ""
+                    color: hwRow.hwAcc
+                    font.pixelSize: 10
+                    font.weight: Font.DemiBold
+                    elide: Text.ElideRight
+                    Layout.fillWidth: true
+                }
+            }
+
+            Rectangle {
+                visible: (hwRow.hw.percent !== undefined && Number(hwRow.hw.percent) >= 0)
+                Layout.preferredHeight: 22
+                Layout.preferredWidth: hwPctLbl.implicitWidth + 12
+                radius: 11
+                color: Theme.withAlpha(hwRow.hwAcc, 0.22)
+                Text {
+                    id: hwPctLbl
+                    anchors.centerIn: parent
+                    text: qsTr("%1%").arg(Number(hwRow.hw.percent) || 0)
+                    color: hwRow.hwAcc
+                    font.pixelSize: 10
+                    font.weight: Font.Bold
+                }
+            }
+        }
+
+        MouseArea {
+            anchors.fill: parent
+            cursorShape: Qt.PointingHandCursor
+            onClicked: {
+                const k = (hwRow.hw && hwRow.hw.kind) ? hwRow.hw.kind : "";
+                pillWin.app.dismissHwPopup();
+                if (k === "bluetooth") pillWin.app.openPanel("controls", "bluetooth");
+                else if (k === "power") pillWin.app.openPanel("controls", "battery");
+            }
+        }
+    }
+
+    // MODE 0C: Momentary Process-Aware Mic / Camera Privacy Takeover Pulse
+    RowLayout {
+        id: privPulseRow
+        visible: pillWin.privacyPulseMode
+        anchors.centerIn: parent
+        spacing: 8
+        z: 2
+
+        Rectangle {
+            Layout.preferredWidth: 8
+            Layout.preferredHeight: 8
+            radius: 4
+            color: pillWin.app.privacyPulseKind === "camera" ? Theme.success : Theme.warning
+        }
+
+        ReyIcon {
+            Layout.preferredWidth: 14
+            Layout.preferredHeight: 14
+            name: pillWin.app.privacyPulseKind === "camera" ? "camera" : "mic"
+            color: pillWin.app.privacyPulseKind === "camera" ? Theme.success : Theme.warning
+        }
+
+        Text {
+            text: pillWin.app.privacyPulseKind === "camera"
+                ? qsTr("Camera · %1").arg(pillWin.app.privacyPulseApp)
+                : qsTr("Mic · %1").arg(pillWin.app.privacyPulseApp)
+            color: "#ffffff"
+            font.pixelSize: 12
+            font.weight: Font.DemiBold
+        }
     }
 
     // MODE 1: Apple Reminder / Timer Live Activity Alert Banner
     RowLayout {
-        visible: !pillWin.isThinLine && pillWin.app.reminderBannerActive
+        visible: pillWin.reminderMode
         anchors.fill: parent
         anchors.leftMargin: pillWin.notchShoulder + 14
         anchors.rightMargin: pillWin.notchShoulder + 12
@@ -336,40 +569,61 @@ Window {
 
     // MODE 2: Apple Inline Volume / Brightness HUD (replaces KDE's center OSD completely!)
     RowLayout {
+        id: hudRow
         visible: pillWin.hudBarMode
         anchors.fill: parent
         anchors.leftMargin: pillWin.notchShoulder + 16
         anchors.rightMargin: pillWin.notchShoulder + 16
-        spacing: 12
+        spacing: 11
         z: 2
 
+        readonly property bool isMuteHud: pillWin.app.pillHudIcon === "mute"
+        readonly property bool isSunHud: pillWin.app.pillHudIcon === "sun"
+        readonly property color hudTint: isMuteHud ? Theme.danger : (isSunHud ? Theme.notesAccent : Theme.accent)
+        readonly property real clampedFrac: Math.max(0, Math.min(1, Number(pillWin.app.pillHudFraction) || 0))
+
         ReyIcon {
-            Layout.preferredWidth: 15
-            Layout.preferredHeight: 15
-            name: pillWin.app.pillHudIcon || "sun"
-            color: "#ffffff"
+            id: hudIcon
+            Layout.preferredWidth: 16
+            Layout.preferredHeight: 16
+            Layout.alignment: Qt.AlignVCenter
+            name: pillWin.app.pillHudIcon || "volume"
+            color: hudRow.isMuteHud ? Theme.danger : (hudRow.isSunHud ? Theme.notesAccent : "#ffffff")
         }
 
         Rectangle {
+            id: hudTrack
             Layout.fillWidth: true
-            Layout.preferredHeight: 6
-            radius: 3
-            color: "#28ffffff"
+            Layout.preferredHeight: 7
+            Layout.alignment: Qt.AlignVCenter
+            radius: 3.5
+            color: "#2bffffff"
+            border.color: "#1effffff"
+            border.width: 0.8
 
             Rectangle {
+                id: hudFill
                 anchors.left: parent.left
                 anchors.top: parent.top
                 anchors.bottom: parent.bottom
-                width: Math.max(6, parent.width * Math.max(0, Math.min(1, pillWin.app.pillHudFraction)))
-                radius: 3
-                color: "#ffffff"
-                Behavior on width { NumberAnimation { duration: 85; easing.type: Easing.OutCubic } }
+                visible: hudRow.clampedFrac > 0.005 || hudRow.isMuteHud
+                width: Math.max(7, parent.width * hudRow.clampedFrac)
+                radius: 3.5
+                gradient: Gradient {
+                    orientation: Gradient.Horizontal
+                    GradientStop { position: 0.0; color: hudRow.isMuteHud ? "#ccff453a" : Theme.withAlpha(hudRow.hudTint, 0.85) }
+                    GradientStop { position: 1.0; color: hudRow.isMuteHud ? Theme.danger : "#ffffff" }
+                }
+                Behavior on width { NumberAnimation { duration: 75; easing.type: Easing.OutCubic } }
             }
         }
 
         Text {
+            Layout.alignment: Qt.AlignVCenter
+            Layout.minimumWidth: 34
+            horizontalAlignment: Text.AlignRight
             text: pillWin.app.pillHudText
-            color: "#ffffff"
+            color: hudRow.isMuteHud ? Theme.danger : "#ffffff"
             font.pixelSize: 12
             font.weight: Font.DemiBold
         }
@@ -415,11 +669,27 @@ Window {
                 }
 
                 Text {
-                    visible: pillWin.app.showDateInPill && !pillWin.hasActiveMusic
+                    visible: pillWin.app.showDateInPill && !pillWin.hasActiveMusic && !pillWin.hasActiveCall && !pillWin.primaryActivity
                     text: pillWin.app.currentDateShort
                     color: "#98989d"
                     font.pixelSize: 11
                     font.weight: Font.Medium
+                }
+
+                // Live Process-Aware Mic (amber) & Camera (green) Privacy Dots
+                Rectangle {
+                    visible: !!(pillWin.app.privacyState && pillWin.app.privacyState.micActive) && !pillWin.hasActiveCall
+                    Layout.preferredWidth: 7
+                    Layout.preferredHeight: 7
+                    radius: 3.5
+                    color: Theme.warning
+                }
+                Rectangle {
+                    visible: !!(pillWin.app.privacyState && pillWin.app.privacyState.camActive)
+                    Layout.preferredWidth: 7
+                    Layout.preferredHeight: 7
+                    radius: 3.5
+                    color: Theme.success
                 }
             }
 
@@ -435,6 +705,138 @@ Window {
                     else
                         pillWin.app.openPanel("calendar");
                 }
+            }
+        }
+
+        // 1B. ACTIVE CALL CAPSULE (Discord / Meet / Zoom / Browser call with live duration & 1-click Mic Mute)
+        Rectangle {
+            visible: pillWin.hasActiveCall
+            Layout.preferredHeight: 26
+            Layout.preferredWidth: callCapRow.implicitWidth + 14
+            radius: 13
+            color: Theme.withAlpha(Theme.success, 0.18)
+            border.color: Theme.withAlpha(Theme.success, 0.55)
+            border.width: 1
+
+            RowLayout {
+                id: callCapRow
+                anchors.centerIn: parent
+                spacing: 6
+
+                Rectangle { Layout.preferredWidth: 7; Layout.preferredHeight: 7; radius: 3.5; color: Theme.success }
+                Text {
+                    text: (pillWin.app.privacyState && pillWin.app.privacyState.callApp) ? String(pillWin.app.privacyState.callApp).substring(0, 12) : qsTr("Call")
+                    color: "#ffffff"
+                    font.pixelSize: 11
+                    font.weight: Font.DemiBold
+                }
+                Text {
+                    text: pillWin.formatMinSec(pillWin.app.privacyState ? pillWin.app.privacyState.callDurationSec : 0)
+                    color: Theme.success
+                    font.pixelSize: 10
+                    font.weight: Font.Bold
+                }
+                Rectangle {
+                    Layout.preferredWidth: 20
+                    Layout.preferredHeight: 20
+                    radius: 10
+                    color: pillWin.app.micMuted ? Theme.danger : (callMicArea.containsMouse ? "#30ffffff" : "#1cffffff")
+                    ReyIcon {
+                        anchors.centerIn: parent
+                        width: 11
+                        height: 11
+                        name: pillWin.app.micMuted ? "mic-off" : "mic"
+                        color: "#ffffff"
+                    }
+                    MouseArea {
+                        id: callMicArea
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: pillWin.app.toggleMicMute()
+                    }
+                }
+            }
+        }
+
+        // 1C. LIVE BUILD / CODING AGENT / EXTERNAL LIVE ACTIVITY CHIP
+        Rectangle {
+            visible: pillWin.primaryActivity !== null && !pillWin.hasActiveCall
+            Layout.preferredHeight: 24
+            Layout.preferredWidth: Math.min(180, actChipRow.implicitWidth + 14)
+            radius: 12
+            color: "#18ffffff"
+            border.color: Theme.withAlpha((pillWin.primaryActivity && pillWin.primaryActivity.accent) ? pillWin.primaryActivity.accent : Theme.accent, 0.5)
+            border.width: 1
+
+            RowLayout {
+                id: actChipRow
+                anchors.centerIn: parent
+                spacing: 5
+
+                ReyIcon {
+                    Layout.preferredWidth: 11
+                    Layout.preferredHeight: 11
+                    name: (pillWin.primaryActivity && pillWin.primaryActivity.icon) ? pillWin.primaryActivity.icon : "sparkle"
+                    color: (pillWin.primaryActivity && pillWin.primaryActivity.accent) ? pillWin.primaryActivity.accent : Theme.accent
+                }
+                Text {
+                    text: pillWin.primaryActivity ? String(pillWin.primaryActivity.title || "").substring(0, 14) : ""
+                    color: "#ffffff"
+                    font.pixelSize: 10
+                    font.weight: Font.DemiBold
+                }
+                Text {
+                    text: {
+                        const a = pillWin.primaryActivity;
+                        if (!a) return "";
+                        if (a.progress !== undefined && Number(a.progress) >= 0)
+                            return "%1%".arg(Math.round(Number(a.progress) * 100));
+                        return pillWin.formatMinSec(a.elapsedSec || 0);
+                    }
+                    color: (pillWin.primaryActivity && pillWin.primaryActivity.accent) ? pillWin.primaryActivity.accent : Theme.accentCyan
+                    font.pixelSize: 10
+                    font.weight: Font.Bold
+                }
+            }
+
+            MouseArea {
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
+                onClicked: pillWin.app.openPanel("taskmgr")
+            }
+        }
+
+        // 1D. NEXT UPCOMING CALENDAR REMINDER COUNTDOWN CHIP (within 60 min)
+        Rectangle {
+            visible: pillWin.app.nextUpcomingReminder !== null && !pillWin.hasActiveMusic && !pillWin.hasActiveCall && pillWin.primaryActivity === null
+            Layout.preferredHeight: 24
+            Layout.preferredWidth: Math.min(168, nextEvtRow.implicitWidth + 14)
+            radius: 12
+            color: nextEvtArea.containsMouse ? "#24ffffff" : "#14ffffff"
+            border.color: Theme.withAlpha(Theme.accent, 0.4)
+            border.width: 1
+
+            RowLayout {
+                id: nextEvtRow
+                anchors.centerIn: parent
+                spacing: 5
+                ReyIcon { Layout.preferredWidth: 11; Layout.preferredHeight: 11; name: "calendar"; color: Theme.accentCyan }
+                Text {
+                    text: pillWin.app.nextUpcomingReminder
+                        ? qsTr("%1m · %2").arg(pillWin.app.nextUpcomingReminder.minutes).arg(String(pillWin.app.nextUpcomingReminder.title || "").substring(0, 14))
+                        : ""
+                    color: "#ffffff"
+                    font.pixelSize: 10
+                    font.weight: Font.Medium
+                }
+            }
+            MouseArea {
+                id: nextEvtArea
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                onClicked: pillWin.app.openPanel("calendar")
             }
         }
 

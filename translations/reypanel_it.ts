@@ -60,73 +60,78 @@
     <context>
         <name>ClipboardTab</name>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="32" />
-            <location filename="../ui/tabs/ClipboardTab.qml" line="35" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="66" />
+            <source>Nothing to decode</source>
+            <translation>Nulla da decodificare</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ClipboardTab.qml" line="89" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="92" />
             <source>now</source>
             <translation>ora</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="37" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="94" />
             <source>%1m ago</source>
             <translation>%1 min fa</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="39" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="96" />
             <source>%1h ago</source>
             <translation>%1 h fa</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="40" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="97" />
             <source>%1d ago</source>
             <translation>%1 g fa</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="57" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="114" />
             <source>All</source>
             <translation>Tutto</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="58" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="115" />
             <source>Text</source>
             <translation>Testo</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="59" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="116" />
             <source>Links</source>
             <translation>Link</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="60" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="117" />
             <source>Images</source>
             <translation>Immagini</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="61" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="118" />
             <source>Files</source>
             <translation>File</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="126" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="183" />
             <source>Search…</source>
             <translation>Cerca…</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="241" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="331" />
             <source>Translating…</source>
             <translation>Traduzione…</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="259" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="356" />
             <source>Copied</source>
             <translation>Copiato</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="367" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="489" />
             <source>Clipboard history is unavailable on this compositor (e.g. GNOME Mutter)</source>
             <translation>Cronologia appunti non disponibile su questo compositor (es. GNOME Mutter)</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="368" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="490" />
             <source>Clipboard history is empty</source>
             <translation>La cronologia degli appunti è vuota</translation>
         </message>
@@ -698,358 +703,560 @@
         </message>
     </context>
     <context>
+        <name>KeyWipeOverlay</name>
+        <message>
+            <location filename="../ui/components/KeyWipeOverlay.qml" line="45" />
+            <source>Keyboard unlocked</source>
+            <translation>Tastiera sbloccata</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/KeyWipeOverlay.qml" line="116" />
+            <source>%1s</source>
+            <translation>%1 s</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/KeyWipeOverlay.qml" line="123" />
+            <source>LOCKED</source>
+            <translation>BLOCCATO</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/KeyWipeOverlay.qml" line="138" />
+            <source>KeyWipe Cleaning Lock</source>
+            <translation>Blocco pulizia KeyWipe</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/KeyWipeOverlay.qml" line="144" />
+            <source>Keyboard input is safely captured so you can wipe your laptop keys without triggering shortcuts or typing into apps.</source>
+            <translation>I tasti vengono bloccati in sicurezza per pulire la tastiera senza attivare scorciatoie.</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/KeyWipeOverlay.qml" line="179" />
+            <source>Unlock Now</source>
+            <translation>Sblocca ora</translation>
+        </message>
+    </context>
+    <context>
         <name>MainWindow</name>
         <message>
-            <location filename="../ui/MainWindow.qml" line="118" />
+            <location filename="../ui/MainWindow.qml" line="168" />
             <source>Display</source>
             <translation>Schermo</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="165" />
+            <location filename="../ui/MainWindow.qml" line="215" />
             <source>%1 %2%</source>
             <translation>%1 %2%</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="173" />
+            <location filename="../ui/MainWindow.qml" line="223" />
             <source>Audio Output</source>
             <translation>Uscita audio</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="280" />
+            <location filename="../ui/MainWindow.qml" line="330" />
             <source>Media</source>
             <translation>Media</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="281" />
+            <location filename="../ui/MainWindow.qml" line="331" />
             <source>Quick Search</source>
             <translation>Ricerca rapida</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="282" />
+            <location filename="../ui/MainWindow.qml" line="332" />
             <source>AI Hub</source>
             <translation>Hub IA</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="283" />
+            <location filename="../ui/MainWindow.qml" line="333" />
             <source>Calendar</source>
             <translation>Calendario</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="284" />
+            <location filename="../ui/MainWindow.qml" line="334" />
             <source>Tasks</source>
             <translation>Attività</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="285" />
+            <location filename="../ui/MainWindow.qml" line="335" />
             <source>Notes</source>
             <translation>Note</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="286" />
+            <location filename="../ui/MainWindow.qml" line="336" />
             <source>Widgets</source>
             <translation>Widget</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="287" />
+            <location filename="../ui/MainWindow.qml" line="337" />
             <source>File Shelf</source>
             <translation>Ripiano file</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="288" />
+            <location filename="../ui/MainWindow.qml" line="338" />
             <source>Tools</source>
             <translation>Strumenti</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="289" />
+            <location filename="../ui/MainWindow.qml" line="339" />
             <source>Activity Monitor</source>
             <translation>Monitor attività</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="290" />
+            <location filename="../ui/MainWindow.qml" line="340" />
             <source>Screen Time</source>
             <translation>Tempo di utilizzo</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="291" />
+            <location filename="../ui/MainWindow.qml" line="341" />
             <source>Clipboard</source>
             <translation>Appunti</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="292" />
+            <location filename="../ui/MainWindow.qml" line="342" />
             <source>Notifications</source>
             <translation>Notifiche</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="293" />
+            <location filename="../ui/MainWindow.qml" line="343" />
             <source>Control Center</source>
             <translation>Centro di controllo</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="634" />
+            <location filename="../ui/MainWindow.qml" line="574" />
+            <source>Build</source>
+            <translation>Build</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="577" />
+            <source>%1 finished (%2m %3s)</source>
+            <translation>%1 completato (%2m %3s)</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="578" />
+            <source>%1 finished (%2s)</source>
+            <translation>%1 completato (%2 s)</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="584" />
+            <source>File</source>
+            <translation>File</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="585" />
+            <source>Beam ↓ %1</source>
+            <translation>Beam ↓ %1</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="586" />
+            <source>LAN Beam Received</source>
+            <translation>LAN Beam ricevuto</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="757" />
+            <source>%1 · Copied</source>
+            <translation>%1 · Copiato</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="759" />
+            <source>Color picker unavailable</source>
+            <translation>Contagocce non disponibile</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="770" />
+            <source>LAN Beam active</source>
+            <translation>LAN Beam attivo</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="846" />
             <source>Preview unavailable</source>
             <translation>Anteprima non disponibile</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="640" />
+            <location filename="../ui/MainWindow.qml" line="852" />
             <source>Reminder</source>
             <translation>Promemoria</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="641" />
+            <location filename="../ui/MainWindow.qml" line="853" />
             <source>Today, %1</source>
             <translation>Oggi, %1</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="753" />
-            <location filename="../ui/MainWindow.qml" line="761" />
+            <location filename="../ui/MainWindow.qml" line="969" />
+            <location filename="../ui/MainWindow.qml" line="978" />
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="802" />
+            <location filename="../ui/MainWindow.qml" line="1019" />
             <source>%1 · %2%</source>
             <translation>%1 · %2%</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="891" />
+            <location filename="../ui/MainWindow.qml" line="1108" />
             <source>Connecting to %1…</source>
             <translation>Connessione a %1…</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="929" />
+            <location filename="../ui/MainWindow.qml" line="1146" />
             <source>Hotspot started</source>
             <translation>Hotspot avviato</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="929" />
+            <location filename="../ui/MainWindow.qml" line="1146" />
             <source>Hotspot updated</source>
             <translation>Hotspot aggiornato</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="931" />
+            <location filename="../ui/MainWindow.qml" line="1148" />
             <source>Hotspot unavailable</source>
             <translation>Hotspot non disponibile</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1018" />
+            <location filename="../ui/MainWindow.qml" line="1235" />
             <source>Codec: %1</source>
             <translation>Codec: %1</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1025" />
+            <location filename="../ui/MainWindow.qml" line="1240" />
+            <location filename="../ui/MainWindow.qml" line="1255" />
             <source>Auto</source>
             <translation>Auto</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1025" />
+            <location filename="../ui/MainWindow.qml" line="1241" />
+            <source>LDAC: %1…</source>
+            <translation>LDAC: %1…</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="1245" />
+            <source>LDAC: %1</source>
+            <translation>LDAC: %1</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="1247" />
+            <source>LDAC update failed</source>
+            <translation>Aggiornamento LDAC non riuscito</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="1255" />
             <source>%1 kHz</source>
             <translation>%1 kHz</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1026" />
+            <location filename="../ui/MainWindow.qml" line="1256" />
             <source>Sample rate: %1</source>
             <translation>Campionamento: %1</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1154" />
-            <location filename="../ui/MainWindow.qml" line="1188" />
+            <location filename="../ui/MainWindow.qml" line="1384" />
+            <location filename="../ui/MainWindow.qml" line="1418" />
             <source>Already in %1</source>
             <translation>Già in %1</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1157" />
-            <location filename="../ui/MainWindow.qml" line="1195" />
+            <location filename="../ui/MainWindow.qml" line="1387" />
+            <location filename="../ui/MainWindow.qml" line="1425" />
             <source>Translation unavailable</source>
             <translation>Traduzione non disponibile</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1325" />
+            <location filename="../ui/MainWindow.qml" line="1555" />
             <source>Converting…</source>
             <translation>Conversione…</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1328" />
-            <location filename="../ui/MainWindow.qml" line="1337" />
+            <location filename="../ui/MainWindow.qml" line="1558" />
+            <location filename="../ui/MainWindow.qml" line="1567" />
             <source>Saved: %1</source>
             <translation>Salvato: %1</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1330" />
-            <location filename="../ui/MainWindow.qml" line="1341" />
+            <location filename="../ui/MainWindow.qml" line="1560" />
+            <location filename="../ui/MainWindow.qml" line="1571" />
             <source>Conversion failed (%1)</source>
             <translation>Conversione non riuscita (%1)</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1334" />
+            <location filename="../ui/MainWindow.qml" line="1564" />
             <source>Select a file…</source>
             <translation>Seleziona un file…</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1383" />
-            <location filename="../ui/MainWindow.qml" line="1384" />
+            <location filename="../ui/MainWindow.qml" line="1613" />
+            <location filename="../ui/MainWindow.qml" line="1614" />
             <source>Timer finished!</source>
             <translation>Timer terminato!</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1384" />
+            <location filename="../ui/MainWindow.qml" line="1614" />
             <source>Your countdown timer has completed.</source>
             <translation>Il conto alla rovescia è terminato.</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1755" />
+            <location filename="../ui/MainWindow.qml" line="1631" />
+            <source>Eye break complete</source>
+            <translation>Pausa occhi completata</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="2015" />
             <source>Drop to Shelf</source>
             <translation>Rilascia sul ripiano</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1756" />
+            <location filename="../ui/MainWindow.qml" line="2016" />
             <source>Hold files here to drag into another folder</source>
             <translation>Tieni qui i file per trascinarli in un'altra cartella</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1783" />
+            <location filename="../ui/MainWindow.qml" line="2037" />
+            <source>Beam ready: %1</source>
+            <translation>Beam pronto: %1</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="2049" />
+            <source>LAN Beam</source>
+            <translation>LAN Beam</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="2050" />
+            <source>Share over local Wi-Fi QR (zero cloud)</source>
+            <translation>Condividi via Wi-Fi locale QR (senza cloud)</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="2077" />
             <source>Convert File</source>
             <translation>Converti file</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1784" />
+            <location filename="../ui/MainWindow.qml" line="2078" />
             <source>Instant offline local conversion (WebP / PNG / MP3)</source>
             <translation>Conversione locale offline istantanea (WebP / PNG / MP3)</translation>
         </message>
     </context>
     <context>
+        <name>MirrorPrompterOverlay</name>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="50" />
+            <source>Paste or type your talking points here.
+
+Press Play to scroll smoothly directly beneath your laptop webcam so your gaze stays naturally aligned with the lens.</source>
+            <translation>Incolla o scrivi qui i tuoi appunti.
+
+Premi Scorri per far scorrere il testo sotto la webcam.</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="103" />
+            <source>Under-Camera Studio</source>
+            <translation>Studio sotto camera</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="113" />
+            <source>Mirror</source>
+            <translation>Specchio</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="114" />
+            <source>Teleprompter</source>
+            <translation>Gobbo</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="115" />
+            <source>Split</source>
+            <translation>Diviso</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="154" />
+            <source>Grid</source>
+            <translation>Griglia</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="163" />
+            <source>Done</source>
+            <translation>Fatto</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="228" />
+            <source>LIVE MIRROR</source>
+            <translation>SPECCHIO LIVE</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="241" />
+            <source>No webcam detected (/dev/video*)</source>
+            <translation>Nessuna webcam rilevata (/dev/video*)</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="243" />
+            <source>Install ffmpeg for live webcam mirror</source>
+            <translation>Installa ffmpeg per lo specchio live</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="244" />
+            <source>Camera preview disabled in Demo Mode</source>
+            <translation>Anteprima camera disattivata in Demo</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="244" />
+            <source>Warming up camera…</source>
+            <translation>Avvio fotocamera…</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="282" />
+            <source>Pause</source>
+            <translation>Pausa</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="282" />
+            <source>Scroll</source>
+            <translation>Scorri</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="292" />
+            <source>Top</source>
+            <translation>Inizio</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="352" />
+            <source>Note</source>
+            <translation>Nota</translation>
+        </message>
+    </context>
+    <context>
         <name>MusicTab</name>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="41" />
-            <location filename="../ui/tabs/MusicTab.qml" line="1124" />
+            <location filename="../ui/tabs/MusicTab.qml" line="43" />
+            <location filename="../ui/tabs/MusicTab.qml" line="1179" />
             <source>Searching live lyrics…</source>
             <translation>Ricerca testi in corso…</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="43" />
+            <location filename="../ui/tabs/MusicTab.qml" line="45" />
             <source>♪ Instrumental</source>
             <translation>♪ Strumentale</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="59" />
+            <location filename="../ui/tabs/MusicTab.qml" line="61" />
             <source>Translating lyrics…</source>
             <translation>Traduzione testo…</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="80" />
+            <location filename="../ui/tabs/MusicTab.qml" line="82" />
             <source>SOURCE</source>
             <translation>FONTE</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="96" />
-            <location filename="../ui/tabs/MusicTab.qml" line="1067" />
+            <location filename="../ui/tabs/MusicTab.qml" line="98" />
+            <location filename="../ui/tabs/MusicTab.qml" line="1122" />
             <source>Player</source>
             <translation>Lettore</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="165" />
-            <location filename="../ui/tabs/MusicTab.qml" line="317" />
-            <location filename="../ui/tabs/MusicTab.qml" line="912" />
+            <location filename="../ui/tabs/MusicTab.qml" line="167" />
+            <location filename="../ui/tabs/MusicTab.qml" line="319" />
+            <location filename="../ui/tabs/MusicTab.qml" line="967" />
             <source>Nothing Playing</source>
             <translation>Nessuna riproduzione</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="174" />
+            <location filename="../ui/tabs/MusicTab.qml" line="176" />
             <source>Last played: %1</source>
             <translation>Ultimo brano: %1</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="176" />
+            <location filename="../ui/tabs/MusicTab.qml" line="178" />
             <source>%1 — %2</source>
             <translation>%1 — %2</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="178" />
+            <location filename="../ui/tabs/MusicTab.qml" line="180" />
             <source>Start playback in any MPRIS2 media player or browser</source>
             <translation>Avvia la riproduzione in un lettore MPRIS2 o browser</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="203" />
+            <location filename="../ui/tabs/MusicTab.qml" line="205" />
             <source>Audio Output</source>
             <translation>Uscita audio</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="235" />
+            <location filename="../ui/tabs/MusicTab.qml" line="237" />
             <source>Refresh Players</source>
             <translation>Aggiorna</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="384" />
+            <location filename="../ui/tabs/MusicTab.qml" line="388" />
             <source>%1 kHz</source>
             <translation>%1 kHz</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="389" />
+            <location filename="../ui/tabs/MusicTab.qml" line="393" />
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="429" />
+            <location filename="../ui/tabs/MusicTab.qml" line="433" />
             <source>Lyrics</source>
             <translation>Testo</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="660" />
+            <location filename="../ui/tabs/MusicTab.qml" line="664" />
             <source>Expand ›</source>
             <translation>Espandi ›</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="737" />
+            <location filename="../ui/tabs/MusicTab.qml" line="741" />
             <source>CODEC</source>
             <translation>CODEC</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="760" />
-            <location filename="../ui/tabs/MusicTab.qml" line="799" />
+            <location filename="../ui/tabs/MusicTab.qml" line="765" />
+            <location filename="../ui/tabs/MusicTab.qml" line="854" />
             <source>%1 · %2</source>
             <translation>%1 · %2</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="783" />
+            <location filename="../ui/tabs/MusicTab.qml" line="838" />
             <source>OUTPUT</source>
             <translation>USCITA</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="813" />
+            <location filename="../ui/tabs/MusicTab.qml" line="868" />
             <source>KHZ</source>
             <translation>KHZ</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="831" />
+            <location filename="../ui/tabs/MusicTab.qml" line="797" />
+            <location filename="../ui/tabs/MusicTab.qml" line="886" />
             <source>Auto</source>
             <translation>Auto</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="1122" />
+            <location filename="../ui/tabs/MusicTab.qml" line="1177" />
             <source>Online lyrics lookup is disabled (Offline-First)</source>
             <translation>Ricerca testi online disattivata (Offline-First)</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="1123" />
+            <location filename="../ui/tabs/MusicTab.qml" line="1178" />
             <source>Nothing playing</source>
             <translation>Nessuna riproduzione</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="1125" />
+            <location filename="../ui/tabs/MusicTab.qml" line="1180" />
             <source>Instrumental track</source>
             <translation>Brano strumentale</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="1126" />
+            <location filename="../ui/tabs/MusicTab.qml" line="1181" />
             <source>No lyrics found for this track</source>
             <translation>Nessun testo trovato per questo brano</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="1148" />
+            <location filename="../ui/tabs/MusicTab.qml" line="1203" />
             <source>Enable LRCLIB Lyrics</source>
             <translation>Attiva testi LRCLIB</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="1149" />
+            <location filename="../ui/tabs/MusicTab.qml" line="1204" />
             <source>Retry</source>
             <translation>Riprova</translation>
         </message>
@@ -1134,12 +1341,48 @@
     <context>
         <name>PillBar</name>
         <message>
-            <location filename="../ui/PillBar.qml" line="794" />
+            <location filename="../ui/PillBar.qml" line="361" />
+            <source>20-20-20 Eye Break</source>
+            <translation>Pausa occhi 20-20-20</translation>
+        </message>
+        <message>
+            <location filename="../ui/PillBar.qml" line="362" />
+            <source>Look 20 ft away for %1s</source>
+            <translation>Guarda lontano per %1 s</translation>
+        </message>
+        <message>
+            <location filename="../ui/PillBar.qml" line="379" />
+            <source>Done</source>
+            <translation>Fatto</translation>
+        </message>
+        <message>
+            <location filename="../ui/PillBar.qml" line="443" />
+            <location filename="../ui/PillBar.qml" line="1192" />
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
         <message>
-            <location filename="../ui/PillBar.qml" line="825" />
+            <location filename="../ui/PillBar.qml" line="486" />
+            <source>Camera · %1</source>
+            <translation>Camera · %1</translation>
+        </message>
+        <message>
+            <location filename="../ui/PillBar.qml" line="487" />
+            <source>Mic · %1</source>
+            <translation>Mic · %1</translation>
+        </message>
+        <message>
+            <location filename="../ui/PillBar.qml" line="724" />
+            <source>Call</source>
+            <translation>Chiamata</translation>
+        </message>
+        <message>
+            <location filename="../ui/PillBar.qml" line="823" />
+            <source>%1m · %2</source>
+            <translation>%1 min · %2</translation>
+        </message>
+        <message>
+            <location filename="../ui/PillBar.qml" line="1223" />
             <source>%1°</source>
             <translation>%1°</translation>
         </message>
@@ -1359,102 +1602,142 @@
             <translation>Nascondi completamente durante video o giochi a schermo intero</translation>
         </message>
         <message>
+            <location filename="../ui/components/SettingsOverlay.qml" line="406" />
+            <source>Mic &amp; Camera privacy monitor</source>
+            <translation>Monitor privacy microfono e camera</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/SettingsOverlay.qml" line="407" />
+            <source>Show active app privacy dots and compact call capsule in the pill</source>
+            <translation>Mostra indicatori privacy e capsula chiamata nella pillola</translation>
+        </message>
+        <message>
             <location filename="../ui/components/SettingsOverlay.qml" line="413" />
+            <source>USB-C &amp; Bluetooth live popups</source>
+            <translation>Schede live USB-C e Bluetooth</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/SettingsOverlay.qml" line="414" />
+            <source>Show charging wattage and Bluetooth headset connect cards in the pill</source>
+            <translation>Mostra watt di ricarica e schede di connessione Bluetooth</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/SettingsOverlay.qml" line="420" />
+            <source>Live build &amp; coding agent tracker</source>
+            <translation>Monitor build e agenti CLI</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/SettingsOverlay.qml" line="421" />
+            <source>Track long builds (cmake/cargo/docker) and CLI agents in the pill</source>
+            <translation>Monitora compilazioni lunghe (cmake/cargo/docker) e agenti CLI</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/SettingsOverlay.qml" line="427" />
+            <source>20-20-20 Eye break ring</source>
+            <translation>Anello pausa occhi 20-20-20</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/SettingsOverlay.qml" line="428" />
+            <source>Gentle 20s break reminder every 20 min (paused during calls &amp; fullscreen)</source>
+            <translation>Promemoria di 20 s ogni 20 min (in pausa in chiamata/schermo intero)</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/SettingsOverlay.qml" line="441" />
             <source>Wayland background blur</source>
             <translation>Sfocatura sfondo Wayland</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="414" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="442" />
             <source>Use ext-background-effect-v1 or compositor blur when supported</source>
             <translation>Usa ext-background-effect-v1 o sfocatura del compositor se supportata</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="437" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="465" />
             <source>Accent color</source>
             <translation>Colore accento</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="438" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="466" />
             <source>Saved to colors.toml (compatible with matugen &amp; wallust)</source>
             <translation>Salvato in colors.toml (compatibile con matugen e wallust)</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="484" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="512" />
             <source>Media seek bar</source>
             <translation>Barra di avanzamento media</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="485" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="513" />
             <source>Choose ReyPanel's original interactive progress bar style</source>
             <translation>Scegli lo stile interattivo originale di ReyPanel</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="492" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="520" />
             <source>Vernier</source>
             <translation>Verniero</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="493" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="521" />
             <source>Neon</source>
             <translation>Neon</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="494" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="522" />
             <source>Glass</source>
             <translation>Vetro</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="538" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="566" />
             <source>Surface opacity</source>
             <translation>Opacità superficie</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="555" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="583" />
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="591" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="619" />
             <source>Offline-First: All online lookups stay disabled until you enable them below.</source>
             <translation>Offline-First: tutte le richieste online restano disattivate finché non le attivi.</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="600" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="628" />
             <source>Online Weather (Open-Meteo)</source>
             <translation>Meteo online (Open-Meteo)</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="601" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="629" />
             <source>Fetch local temperature and 3-day forecast in the Widgets tab</source>
             <translation>Recupera temperatura locale e previsioni a 3 giorni nei Widget</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="607" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="635" />
             <source>Online Synced Lyrics (LRCLIB)</source>
             <translation>Testi sincronizzati (LRCLIB)</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="608" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="636" />
             <source>Fetch time-synced lyrics for currently playing MPRIS2 tracks</source>
             <translation>Recupera testi sincronizzati per i brani MPRIS2</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="614" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="642" />
             <source>System-Language Translation</source>
             <translation>Traduzione nella lingua di sistema</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="615" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="643" />
             <source>Translate song lyrics and clipboard text into %1</source>
             <translation>Traduci testi musicali e appunti in %1</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="621" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="649" />
             <source>Notification Daemon (Opt-in)</source>
             <translation>Servizio notifiche (Opzionale)</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="622" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="650" />
             <source>Only active if no other daemon (Dunst/Mako/Plasma) owns D-Bus</source>
             <translation>Attivo solo se nessun altro servizio (Dunst/Mako/Plasma) occupa D-Bus</translation>
         </message>
@@ -1462,7 +1745,7 @@
     <context>
         <name>ShelfTab</name>
         <message numerus="yes">
-            <location filename="../ui/tabs/ShelfTab.qml" line="46" />
+            <location filename="../ui/tabs/ShelfTab.qml" line="49" />
             <source>%n item(s) on shelf</source>
             <translation>
                 <numerusform>%n elemento sul ripiano</numerusform>
@@ -1470,27 +1753,82 @@
             </translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ShelfTab.qml" line="69" />
+            <location filename="../ui/tabs/ShelfTab.qml" line="88" />
+            <source>LAN Beam · %1</source>
+            <translation>LAN Beam · %1</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="89" />
+            <source>LAN Beam</source>
+            <translation>LAN Beam</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="129" />
             <source>Copy</source>
             <translation>Copia</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ShelfTab.qml" line="92" />
+            <location filename="../ui/tabs/ShelfTab.qml" line="152" />
             <source>Move</source>
             <translation>Sposta</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ShelfTab.qml" line="117" />
+            <location filename="../ui/tabs/ShelfTab.qml" line="177" />
             <source>Clear</source>
             <translation>Svuota</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ShelfTab.qml" line="153" />
+            <location filename="../ui/tabs/ShelfTab.qml" line="231" />
+            <source>Beam File: %1</source>
+            <translation>Invia file: %1</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="232" />
+            <source>LAN Beam (Zero-Cloud Wi-Fi)</source>
+            <translation>LAN Beam (Wi-Fi senza cloud)</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="244" />
+            <source>Stop</source>
+            <translation>Ferma</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="263" />
+            <source>Scan on your phone or another device on the same Wi-Fi to download immediately.</source>
+            <translation>Scansiona sullo stesso Wi-Fi per scaricare subito.</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="264" />
+            <source>Scan with your phone camera to send photos/files straight into this File Shelf — zero cloud, full local Wi-Fi speed.</source>
+            <translation>Scansiona con il telefono per inviare file direttamente su questo ripiano.</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="285" />
+            <source>NEARBY</source>
+            <translation>VICINI</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="308" />
+            <source>Copy Link</source>
+            <translation>Copia link</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="318" />
+            <source>Copied</source>
+            <translation>Copiato</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="328" />
+            <source>Back to Shelf</source>
+            <translation>Indietro</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="361" />
             <source>Drag and drop files here</source>
             <translation>Trascina e rilascia file qui</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ShelfTab.qml" line="160" />
+            <location filename="../ui/tabs/ShelfTab.qml" line="368" />
             <source>Hold files here, then drag them out into any folder</source>
             <translation>Tieni qui i file e trascinali in qualsiasi cartella</translation>
         </message>
@@ -1787,32 +2125,57 @@
             <translation>Scegli file</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ToolsTab.qml" line="334" />
+            <location filename="../ui/tabs/ToolsTab.qml" line="350" />
+            <source>Color</source>
+            <translation>Colore</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ToolsTab.qml" line="367" />
+            <source>Mirror</source>
+            <translation>Specchio</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ToolsTab.qml" line="368" />
+            <source>Prompter</source>
+            <translation>Gobbo</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ToolsTab.qml" line="369" />
+            <source>KeyWipe</source>
+            <translation>KeyWipe</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ToolsTab.qml" line="370" />
+            <source>Eye 20s</source>
+            <translation>Occhi 20s</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ToolsTab.qml" line="411" />
             <source>Term</source>
             <translation>Term</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ToolsTab.qml" line="335" />
+            <location filename="../ui/tabs/ToolsTab.qml" line="412" />
             <source>Files</source>
             <translation>File</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ToolsTab.qml" line="336" />
+            <location filename="../ui/tabs/ToolsTab.qml" line="413" />
             <source>Display</source>
             <translation>Schermo</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ToolsTab.qml" line="337" />
+            <location filename="../ui/tabs/ToolsTab.qml" line="414" />
             <source>Monitor</source>
             <translation>Monitor</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ToolsTab.qml" line="338" />
+            <location filename="../ui/tabs/ToolsTab.qml" line="415" />
             <source>Pics</source>
             <translation>Foto</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ToolsTab.qml" line="339" />
+            <location filename="../ui/tabs/ToolsTab.qml" line="416" />
             <source>Lock</source>
             <translation>Blocca</translation>
         </message>

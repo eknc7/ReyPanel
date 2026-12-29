@@ -60,73 +60,78 @@
     <context>
         <name>ClipboardTab</name>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="32" />
-            <location filename="../ui/tabs/ClipboardTab.qml" line="35" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="66" />
+            <source>Nothing to decode</source>
+            <translation>无可解码内容</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ClipboardTab.qml" line="89" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="92" />
             <source>now</source>
             <translation>刚刚</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="37" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="94" />
             <source>%1m ago</source>
             <translation>%1分钟前</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="39" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="96" />
             <source>%1h ago</source>
             <translation>%1小时前</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="40" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="97" />
             <source>%1d ago</source>
             <translation>%1天前</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="57" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="114" />
             <source>All</source>
             <translation>全部</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="58" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="115" />
             <source>Text</source>
             <translation>文本</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="59" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="116" />
             <source>Links</source>
             <translation>链接</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="60" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="117" />
             <source>Images</source>
             <translation>图片</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="61" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="118" />
             <source>Files</source>
             <translation>文件</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="126" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="183" />
             <source>Search…</source>
             <translation>搜索…</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="241" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="331" />
             <source>Translating…</source>
             <translation>正在翻译…</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="259" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="356" />
             <source>Copied</source>
             <translation>已复制</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="367" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="489" />
             <source>Clipboard history is unavailable on this compositor (e.g. GNOME Mutter)</source>
             <translation>此合成器不支持剪贴板历史（如 GNOME Mutter）</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ClipboardTab.qml" line="368" />
+            <location filename="../ui/tabs/ClipboardTab.qml" line="490" />
             <source>Clipboard history is empty</source>
             <translation>剪贴板历史为空</translation>
         </message>
@@ -698,358 +703,560 @@
         </message>
     </context>
     <context>
+        <name>KeyWipeOverlay</name>
+        <message>
+            <location filename="../ui/components/KeyWipeOverlay.qml" line="45" />
+            <source>Keyboard unlocked</source>
+            <translation>键盘已解锁</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/KeyWipeOverlay.qml" line="116" />
+            <source>%1s</source>
+            <translation>%1秒</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/KeyWipeOverlay.qml" line="123" />
+            <source>LOCKED</source>
+            <translation>已锁定</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/KeyWipeOverlay.qml" line="138" />
+            <source>KeyWipe Cleaning Lock</source>
+            <translation>KeyWipe 清洁锁</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/KeyWipeOverlay.qml" line="144" />
+            <source>Keyboard input is safely captured so you can wipe your laptop keys without triggering shortcuts or typing into apps.</source>
+            <translation>键盘输入已被安全拦截，可放心擦拭按键而不会误触快捷键。</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/KeyWipeOverlay.qml" line="179" />
+            <source>Unlock Now</source>
+            <translation>立即解锁</translation>
+        </message>
+    </context>
+    <context>
         <name>MainWindow</name>
         <message>
-            <location filename="../ui/MainWindow.qml" line="118" />
+            <location filename="../ui/MainWindow.qml" line="168" />
             <source>Display</source>
             <translation>显示器</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="165" />
+            <location filename="../ui/MainWindow.qml" line="215" />
             <source>%1 %2%</source>
             <translation>%1 %2%</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="173" />
+            <location filename="../ui/MainWindow.qml" line="223" />
             <source>Audio Output</source>
             <translation>音频输出</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="280" />
+            <location filename="../ui/MainWindow.qml" line="330" />
             <source>Media</source>
             <translation>媒体</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="281" />
+            <location filename="../ui/MainWindow.qml" line="331" />
             <source>Quick Search</source>
             <translation>快速搜索</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="282" />
+            <location filename="../ui/MainWindow.qml" line="332" />
             <source>AI Hub</source>
             <translation>AI 中心</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="283" />
+            <location filename="../ui/MainWindow.qml" line="333" />
             <source>Calendar</source>
             <translation>日历</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="284" />
+            <location filename="../ui/MainWindow.qml" line="334" />
             <source>Tasks</source>
             <translation>任务</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="285" />
+            <location filename="../ui/MainWindow.qml" line="335" />
             <source>Notes</source>
             <translation>备忘录</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="286" />
+            <location filename="../ui/MainWindow.qml" line="336" />
             <source>Widgets</source>
             <translation>小组件</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="287" />
+            <location filename="../ui/MainWindow.qml" line="337" />
             <source>File Shelf</source>
             <translation>文件暂存架</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="288" />
+            <location filename="../ui/MainWindow.qml" line="338" />
             <source>Tools</source>
             <translation>工具</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="289" />
+            <location filename="../ui/MainWindow.qml" line="339" />
             <source>Activity Monitor</source>
             <translation>活动监视器</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="290" />
+            <location filename="../ui/MainWindow.qml" line="340" />
             <source>Screen Time</source>
             <translation>屏幕时间</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="291" />
+            <location filename="../ui/MainWindow.qml" line="341" />
             <source>Clipboard</source>
             <translation>剪贴板</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="292" />
+            <location filename="../ui/MainWindow.qml" line="342" />
             <source>Notifications</source>
             <translation>通知</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="293" />
+            <location filename="../ui/MainWindow.qml" line="343" />
             <source>Control Center</source>
             <translation>控制中心</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="634" />
+            <location filename="../ui/MainWindow.qml" line="574" />
+            <source>Build</source>
+            <translation>构建</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="577" />
+            <source>%1 finished (%2m %3s)</source>
+            <translation>%1 已完成 (%2分%3秒)</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="578" />
+            <source>%1 finished (%2s)</source>
+            <translation>%1 已完成 (%2秒)</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="584" />
+            <source>File</source>
+            <translation>文件</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="585" />
+            <source>Beam ↓ %1</source>
+            <translation>Beam ↓ %1</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="586" />
+            <source>LAN Beam Received</source>
+            <translation>LAN Beam 已接收</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="757" />
+            <source>%1 · Copied</source>
+            <translation>%1 · 已复制</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="759" />
+            <source>Color picker unavailable</source>
+            <translation>取色器不可用</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="770" />
+            <source>LAN Beam active</source>
+            <translation>LAN Beam 已启用</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="846" />
             <source>Preview unavailable</source>
             <translation>无法预览</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="640" />
+            <location filename="../ui/MainWindow.qml" line="852" />
             <source>Reminder</source>
             <translation>提醒</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="641" />
+            <location filename="../ui/MainWindow.qml" line="853" />
             <source>Today, %1</source>
             <translation>今天 %1</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="753" />
-            <location filename="../ui/MainWindow.qml" line="761" />
+            <location filename="../ui/MainWindow.qml" line="969" />
+            <location filename="../ui/MainWindow.qml" line="978" />
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="802" />
+            <location filename="../ui/MainWindow.qml" line="1019" />
             <source>%1 · %2%</source>
             <translation>%1 · %2%</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="891" />
+            <location filename="../ui/MainWindow.qml" line="1108" />
             <source>Connecting to %1…</source>
             <translation>正在连接 %1…</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="929" />
+            <location filename="../ui/MainWindow.qml" line="1146" />
             <source>Hotspot started</source>
             <translation>热点已启动</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="929" />
+            <location filename="../ui/MainWindow.qml" line="1146" />
             <source>Hotspot updated</source>
             <translation>热点已更新</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="931" />
+            <location filename="../ui/MainWindow.qml" line="1148" />
             <source>Hotspot unavailable</source>
             <translation>热点不可用</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1018" />
+            <location filename="../ui/MainWindow.qml" line="1235" />
             <source>Codec: %1</source>
             <translation>编解码器: %1</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1025" />
+            <location filename="../ui/MainWindow.qml" line="1240" />
+            <location filename="../ui/MainWindow.qml" line="1255" />
             <source>Auto</source>
             <translation>自动</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1025" />
+            <location filename="../ui/MainWindow.qml" line="1241" />
+            <source>LDAC: %1…</source>
+            <translation>LDAC: %1…</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="1245" />
+            <source>LDAC: %1</source>
+            <translation>LDAC: %1</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="1247" />
+            <source>LDAC update failed</source>
+            <translation>LDAC 更新失败</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="1255" />
             <source>%1 kHz</source>
             <translation>%1 kHz</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1026" />
+            <location filename="../ui/MainWindow.qml" line="1256" />
             <source>Sample rate: %1</source>
             <translation>采样率: %1</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1154" />
-            <location filename="../ui/MainWindow.qml" line="1188" />
+            <location filename="../ui/MainWindow.qml" line="1384" />
+            <location filename="../ui/MainWindow.qml" line="1418" />
             <source>Already in %1</source>
             <translation>已是 %1 语言</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1157" />
-            <location filename="../ui/MainWindow.qml" line="1195" />
+            <location filename="../ui/MainWindow.qml" line="1387" />
+            <location filename="../ui/MainWindow.qml" line="1425" />
             <source>Translation unavailable</source>
             <translation>翻译不可用</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1325" />
+            <location filename="../ui/MainWindow.qml" line="1555" />
             <source>Converting…</source>
             <translation>正在转换…</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1328" />
-            <location filename="../ui/MainWindow.qml" line="1337" />
+            <location filename="../ui/MainWindow.qml" line="1558" />
+            <location filename="../ui/MainWindow.qml" line="1567" />
             <source>Saved: %1</source>
             <translation>已保存: %1</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1330" />
-            <location filename="../ui/MainWindow.qml" line="1341" />
+            <location filename="../ui/MainWindow.qml" line="1560" />
+            <location filename="../ui/MainWindow.qml" line="1571" />
             <source>Conversion failed (%1)</source>
             <translation>转换失败 (%1)</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1334" />
+            <location filename="../ui/MainWindow.qml" line="1564" />
             <source>Select a file…</source>
             <translation>选择文件…</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1383" />
-            <location filename="../ui/MainWindow.qml" line="1384" />
+            <location filename="../ui/MainWindow.qml" line="1613" />
+            <location filename="../ui/MainWindow.qml" line="1614" />
             <source>Timer finished!</source>
             <translation>计时结束！</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1384" />
+            <location filename="../ui/MainWindow.qml" line="1614" />
             <source>Your countdown timer has completed.</source>
             <translation>您的倒计时已完成。</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1755" />
+            <location filename="../ui/MainWindow.qml" line="1631" />
+            <source>Eye break complete</source>
+            <translation>护眼休息完成</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="2015" />
             <source>Drop to Shelf</source>
             <translation>放入暂存架</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1756" />
+            <location filename="../ui/MainWindow.qml" line="2016" />
             <source>Hold files here to drag into another folder</source>
             <translation>将文件暂存于此，方便拖入其他文件夹</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1783" />
+            <location filename="../ui/MainWindow.qml" line="2037" />
+            <source>Beam ready: %1</source>
+            <translation>Beam 就绪: %1</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="2049" />
+            <source>LAN Beam</source>
+            <translation>LAN Beam</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="2050" />
+            <source>Share over local Wi-Fi QR (zero cloud)</source>
+            <translation>通过本地 Wi-Fi 二维码快传（零云端）</translation>
+        </message>
+        <message>
+            <location filename="../ui/MainWindow.qml" line="2077" />
             <source>Convert File</source>
             <translation>转换文件</translation>
         </message>
         <message>
-            <location filename="../ui/MainWindow.qml" line="1784" />
+            <location filename="../ui/MainWindow.qml" line="2078" />
             <source>Instant offline local conversion (WebP / PNG / MP3)</source>
             <translation>即时本地离线转换 (WebP / PNG / MP3)</translation>
         </message>
     </context>
     <context>
+        <name>MirrorPrompterOverlay</name>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="50" />
+            <source>Paste or type your talking points here.
+
+Press Play to scroll smoothly directly beneath your laptop webcam so your gaze stays naturally aligned with the lens.</source>
+            <translation>在此输入或粘贴演讲提纲。
+
+点击滚动后文字将在摄像头正下方平滑移动。</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="103" />
+            <source>Under-Camera Studio</source>
+            <translation>摄像头下工作室</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="113" />
+            <source>Mirror</source>
+            <translation>镜子</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="114" />
+            <source>Teleprompter</source>
+            <translation>提词器</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="115" />
+            <source>Split</source>
+            <translation>分屏</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="154" />
+            <source>Grid</source>
+            <translation>网格</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="163" />
+            <source>Done</source>
+            <translation>完成</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="228" />
+            <source>LIVE MIRROR</source>
+            <translation>实时镜像</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="241" />
+            <source>No webcam detected (/dev/video*)</source>
+            <translation>未检测到摄像头 (/dev/video*)</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="243" />
+            <source>Install ffmpeg for live webcam mirror</source>
+            <translation>请安装 ffmpeg 以使用实时镜像</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="244" />
+            <source>Camera preview disabled in Demo Mode</source>
+            <translation>演示模式下已禁用摄像头预览</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="244" />
+            <source>Warming up camera…</source>
+            <translation>正在启动摄像头…</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="282" />
+            <source>Pause</source>
+            <translation>暂停</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="282" />
+            <source>Scroll</source>
+            <translation>滚动</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="292" />
+            <source>Top</source>
+            <translation>回顶部</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/MirrorPrompterOverlay.qml" line="352" />
+            <source>Note</source>
+            <translation>备忘</translation>
+        </message>
+    </context>
+    <context>
         <name>MusicTab</name>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="41" />
-            <location filename="../ui/tabs/MusicTab.qml" line="1124" />
+            <location filename="../ui/tabs/MusicTab.qml" line="43" />
+            <location filename="../ui/tabs/MusicTab.qml" line="1179" />
             <source>Searching live lyrics…</source>
             <translation>正在搜索实时歌词…</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="43" />
+            <location filename="../ui/tabs/MusicTab.qml" line="45" />
             <source>♪ Instrumental</source>
             <translation>♪ 纯音乐</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="59" />
+            <location filename="../ui/tabs/MusicTab.qml" line="61" />
             <source>Translating lyrics…</source>
             <translation>正在翻译歌词…</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="80" />
+            <location filename="../ui/tabs/MusicTab.qml" line="82" />
             <source>SOURCE</source>
             <translation>音源</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="96" />
-            <location filename="../ui/tabs/MusicTab.qml" line="1067" />
+            <location filename="../ui/tabs/MusicTab.qml" line="98" />
+            <location filename="../ui/tabs/MusicTab.qml" line="1122" />
             <source>Player</source>
             <translation>播放器</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="165" />
-            <location filename="../ui/tabs/MusicTab.qml" line="317" />
-            <location filename="../ui/tabs/MusicTab.qml" line="912" />
+            <location filename="../ui/tabs/MusicTab.qml" line="167" />
+            <location filename="../ui/tabs/MusicTab.qml" line="319" />
+            <location filename="../ui/tabs/MusicTab.qml" line="967" />
             <source>Nothing Playing</source>
             <translation>未在播放</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="174" />
+            <location filename="../ui/tabs/MusicTab.qml" line="176" />
             <source>Last played: %1</source>
             <translation>上次播放: %1</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="176" />
+            <location filename="../ui/tabs/MusicTab.qml" line="178" />
             <source>%1 — %2</source>
             <translation>%1 — %2</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="178" />
+            <location filename="../ui/tabs/MusicTab.qml" line="180" />
             <source>Start playback in any MPRIS2 media player or browser</source>
             <translation>在任意 MPRIS2 播放器或浏览器中开始播放</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="203" />
+            <location filename="../ui/tabs/MusicTab.qml" line="205" />
             <source>Audio Output</source>
             <translation>音频输出</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="235" />
+            <location filename="../ui/tabs/MusicTab.qml" line="237" />
             <source>Refresh Players</source>
             <translation>刷新播放器</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="384" />
+            <location filename="../ui/tabs/MusicTab.qml" line="388" />
             <source>%1 kHz</source>
             <translation>%1 kHz</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="389" />
+            <location filename="../ui/tabs/MusicTab.qml" line="393" />
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="429" />
+            <location filename="../ui/tabs/MusicTab.qml" line="433" />
             <source>Lyrics</source>
             <translation>歌词</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="660" />
+            <location filename="../ui/tabs/MusicTab.qml" line="664" />
             <source>Expand ›</source>
             <translation>展开 ›</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="737" />
+            <location filename="../ui/tabs/MusicTab.qml" line="741" />
             <source>CODEC</source>
             <translation>编码</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="760" />
-            <location filename="../ui/tabs/MusicTab.qml" line="799" />
+            <location filename="../ui/tabs/MusicTab.qml" line="765" />
+            <location filename="../ui/tabs/MusicTab.qml" line="854" />
             <source>%1 · %2</source>
             <translation>%1 · %2</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="783" />
+            <location filename="../ui/tabs/MusicTab.qml" line="838" />
             <source>OUTPUT</source>
             <translation>输出</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="813" />
+            <location filename="../ui/tabs/MusicTab.qml" line="868" />
             <source>KHZ</source>
             <translation>KHZ</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="831" />
+            <location filename="../ui/tabs/MusicTab.qml" line="797" />
+            <location filename="../ui/tabs/MusicTab.qml" line="886" />
             <source>Auto</source>
             <translation>自动</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="1122" />
+            <location filename="../ui/tabs/MusicTab.qml" line="1177" />
             <source>Online lyrics lookup is disabled (Offline-First)</source>
             <translation>在线歌词查询已关闭（离线优先）</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="1123" />
+            <location filename="../ui/tabs/MusicTab.qml" line="1178" />
             <source>Nothing playing</source>
             <translation>未在播放</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="1125" />
+            <location filename="../ui/tabs/MusicTab.qml" line="1180" />
             <source>Instrumental track</source>
             <translation>纯音乐曲目</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="1126" />
+            <location filename="../ui/tabs/MusicTab.qml" line="1181" />
             <source>No lyrics found for this track</source>
             <translation>未找到该曲目的歌词</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="1148" />
+            <location filename="../ui/tabs/MusicTab.qml" line="1203" />
             <source>Enable LRCLIB Lyrics</source>
             <translation>启用 LRCLIB 歌词</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/MusicTab.qml" line="1149" />
+            <location filename="../ui/tabs/MusicTab.qml" line="1204" />
             <source>Retry</source>
             <translation>重试</translation>
         </message>
@@ -1134,12 +1341,48 @@
     <context>
         <name>PillBar</name>
         <message>
-            <location filename="../ui/PillBar.qml" line="794" />
+            <location filename="../ui/PillBar.qml" line="361" />
+            <source>20-20-20 Eye Break</source>
+            <translation>20-20-20 护眼休息</translation>
+        </message>
+        <message>
+            <location filename="../ui/PillBar.qml" line="362" />
+            <source>Look 20 ft away for %1s</source>
+            <translation>远眺 %1 秒放松双眼</translation>
+        </message>
+        <message>
+            <location filename="../ui/PillBar.qml" line="379" />
+            <source>Done</source>
+            <translation>完成</translation>
+        </message>
+        <message>
+            <location filename="../ui/PillBar.qml" line="443" />
+            <location filename="../ui/PillBar.qml" line="1192" />
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
         <message>
-            <location filename="../ui/PillBar.qml" line="825" />
+            <location filename="../ui/PillBar.qml" line="486" />
+            <source>Camera · %1</source>
+            <translation>摄像头 · %1</translation>
+        </message>
+        <message>
+            <location filename="../ui/PillBar.qml" line="487" />
+            <source>Mic · %1</source>
+            <translation>麦克风 · %1</translation>
+        </message>
+        <message>
+            <location filename="../ui/PillBar.qml" line="724" />
+            <source>Call</source>
+            <translation>通话</translation>
+        </message>
+        <message>
+            <location filename="../ui/PillBar.qml" line="823" />
+            <source>%1m · %2</source>
+            <translation>%1分 · %2</translation>
+        </message>
+        <message>
+            <location filename="../ui/PillBar.qml" line="1223" />
             <source>%1°</source>
             <translation>%1°</translation>
         </message>
@@ -1358,102 +1601,142 @@
             <translation>全屏视频或游戏时完全隐藏顶部灵动岛</translation>
         </message>
         <message>
+            <location filename="../ui/components/SettingsOverlay.qml" line="406" />
+            <source>Mic &amp; Camera privacy monitor</source>
+            <translation>麦克风与摄像头隐私监控</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/SettingsOverlay.qml" line="407" />
+            <source>Show active app privacy dots and compact call capsule in the pill</source>
+            <translation>在灵动岛显示隐私指示点与通话胶囊</translation>
+        </message>
+        <message>
             <location filename="../ui/components/SettingsOverlay.qml" line="413" />
+            <source>USB-C &amp; Bluetooth live popups</source>
+            <translation>USB-C 与蓝牙实时弹窗</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/SettingsOverlay.qml" line="414" />
+            <source>Show charging wattage and Bluetooth headset connect cards in the pill</source>
+            <translation>显示充电功率 (W) 与蓝牙耳机连接卡片</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/SettingsOverlay.qml" line="420" />
+            <source>Live build &amp; coding agent tracker</source>
+            <translation>构建与 CLI 代理追踪器</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/SettingsOverlay.qml" line="421" />
+            <source>Track long builds (cmake/cargo/docker) and CLI agents in the pill</source>
+            <translation>在灵动岛追踪长构建 (cmake/cargo/docker) 与 CLI 代理</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/SettingsOverlay.qml" line="427" />
+            <source>20-20-20 Eye break ring</source>
+            <translation>20-20-20 护眼提醒环</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/SettingsOverlay.qml" line="428" />
+            <source>Gentle 20s break reminder every 20 min (paused during calls &amp; fullscreen)</source>
+            <translation>每 20 分钟提醒休息 20 秒（通话和全屏时自动暂停）</translation>
+        </message>
+        <message>
+            <location filename="../ui/components/SettingsOverlay.qml" line="441" />
             <source>Wayland background blur</source>
             <translation>Wayland 背景模糊</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="414" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="442" />
             <source>Use ext-background-effect-v1 or compositor blur when supported</source>
             <translation>支持时启用 ext-background-effect-v1 或合成器模糊</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="437" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="465" />
             <source>Accent color</source>
             <translation>强调色</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="438" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="466" />
             <source>Saved to colors.toml (compatible with matugen &amp; wallust)</source>
             <translation>保存至 colors.toml（兼容 matugen 与 wallust）</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="484" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="512" />
             <source>Media seek bar</source>
             <translation>媒体进度条</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="485" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="513" />
             <source>Choose ReyPanel's original interactive progress bar style</source>
             <translation>选择 ReyPanel 原创交互式媒体进度条样式</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="492" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="520" />
             <source>Vernier</source>
             <translation>游标脉冲</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="493" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="521" />
             <source>Neon</source>
             <translation>霓虹光丝</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="494" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="522" />
             <source>Glass</source>
             <translation>液态玻璃</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="538" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="566" />
             <source>Surface opacity</source>
             <translation>面板不透明度</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="555" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="583" />
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="591" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="619" />
             <source>Offline-First: All online lookups stay disabled until you enable them below.</source>
             <translation>离线优先：在您手动开启以下选项前不会产生任何联网请求。</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="600" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="628" />
             <source>Online Weather (Open-Meteo)</source>
             <translation>在线天气 (Open-Meteo)</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="601" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="629" />
             <source>Fetch local temperature and 3-day forecast in the Widgets tab</source>
             <translation>在小组件页获取本地气温与 3 天天气预报</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="607" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="635" />
             <source>Online Synced Lyrics (LRCLIB)</source>
             <translation>在线同步歌词 (LRCLIB)</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="608" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="636" />
             <source>Fetch time-synced lyrics for currently playing MPRIS2 tracks</source>
             <translation>为正在播放的 MPRIS2 曲目获取时间轴同步歌词</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="614" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="642" />
             <source>System-Language Translation</source>
             <translation>系统语言翻译</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="615" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="643" />
             <source>Translate song lyrics and clipboard text into %1</source>
             <translation>将歌词和剪贴板文本翻译为 %1</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="621" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="649" />
             <source>Notification Daemon (Opt-in)</source>
             <translation>通知守护进程（可选）</translation>
         </message>
         <message>
-            <location filename="../ui/components/SettingsOverlay.qml" line="622" />
+            <location filename="../ui/components/SettingsOverlay.qml" line="650" />
             <source>Only active if no other daemon (Dunst/Mako/Plasma) owns D-Bus</source>
             <translation>仅当无其他通知服务（Dunst/Mako/Plasma）占用 D-Bus 时启用</translation>
         </message>
@@ -1461,34 +1744,89 @@
     <context>
         <name>ShelfTab</name>
         <message numerus="yes">
-            <location filename="../ui/tabs/ShelfTab.qml" line="46" />
+            <location filename="../ui/tabs/ShelfTab.qml" line="49" />
             <source>%n item(s) on shelf</source>
             <translation>
                 <numerusform>暂存架上有 %n 项</numerusform>
             </translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ShelfTab.qml" line="69" />
+            <location filename="../ui/tabs/ShelfTab.qml" line="88" />
+            <source>LAN Beam · %1</source>
+            <translation>LAN Beam · %1</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="89" />
+            <source>LAN Beam</source>
+            <translation>LAN Beam</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="129" />
             <source>Copy</source>
             <translation>复制</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ShelfTab.qml" line="92" />
+            <location filename="../ui/tabs/ShelfTab.qml" line="152" />
             <source>Move</source>
             <translation>移动</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ShelfTab.qml" line="117" />
+            <location filename="../ui/tabs/ShelfTab.qml" line="177" />
             <source>Clear</source>
             <translation>清空</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ShelfTab.qml" line="153" />
+            <location filename="../ui/tabs/ShelfTab.qml" line="231" />
+            <source>Beam File: %1</source>
+            <translation>快传文件: %1</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="232" />
+            <source>LAN Beam (Zero-Cloud Wi-Fi)</source>
+            <translation>LAN Beam（零云端局域网）</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="244" />
+            <source>Stop</source>
+            <translation>停止</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="263" />
+            <source>Scan on your phone or another device on the same Wi-Fi to download immediately.</source>
+            <translation>在同一 Wi-Fi 下用手机扫码即可立即下载。</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="264" />
+            <source>Scan with your phone camera to send photos/files straight into this File Shelf — zero cloud, full local Wi-Fi speed.</source>
+            <translation>用手机扫码即可将照片/文件直接发到文件暂存架，零云端、局域网全速。</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="285" />
+            <source>NEARBY</source>
+            <translation>附近设备</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="308" />
+            <source>Copy Link</source>
+            <translation>复制链接</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="318" />
+            <source>Copied</source>
+            <translation>已复制</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="328" />
+            <source>Back to Shelf</source>
+            <translation>返回暂存架</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ShelfTab.qml" line="361" />
             <source>Drag and drop files here</source>
             <translation>将文件拖放到此处</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ShelfTab.qml" line="160" />
+            <location filename="../ui/tabs/ShelfTab.qml" line="368" />
             <source>Hold files here, then drag them out into any folder</source>
             <translation>暂存文件于此，再拖入任意文件夹</translation>
         </message>
@@ -1785,32 +2123,57 @@
             <translation>选择文件</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ToolsTab.qml" line="334" />
+            <location filename="../ui/tabs/ToolsTab.qml" line="350" />
+            <source>Color</source>
+            <translation>取色</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ToolsTab.qml" line="367" />
+            <source>Mirror</source>
+            <translation>镜子</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ToolsTab.qml" line="368" />
+            <source>Prompter</source>
+            <translation>提词</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ToolsTab.qml" line="369" />
+            <source>KeyWipe</source>
+            <translation>清洁锁</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ToolsTab.qml" line="370" />
+            <source>Eye 20s</source>
+            <translation>护眼20s</translation>
+        </message>
+        <message>
+            <location filename="../ui/tabs/ToolsTab.qml" line="411" />
             <source>Term</source>
             <translation>终端</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ToolsTab.qml" line="335" />
+            <location filename="../ui/tabs/ToolsTab.qml" line="412" />
             <source>Files</source>
             <translation>文件</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ToolsTab.qml" line="336" />
+            <location filename="../ui/tabs/ToolsTab.qml" line="413" />
             <source>Display</source>
             <translation>显示器</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ToolsTab.qml" line="337" />
+            <location filename="../ui/tabs/ToolsTab.qml" line="414" />
             <source>Monitor</source>
             <translation>监视器</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ToolsTab.qml" line="338" />
+            <location filename="../ui/tabs/ToolsTab.qml" line="415" />
             <source>Pics</source>
             <translation>图片</translation>
         </message>
         <message>
-            <location filename="../ui/tabs/ToolsTab.qml" line="339" />
+            <location filename="../ui/tabs/ToolsTab.qml" line="416" />
             <source>Lock</source>
             <translation>锁屏</translation>
         </message>

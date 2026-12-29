@@ -51,12 +51,35 @@ Window {
     property bool pillEdgeRecalled: false
     property bool readOnlyConfig: false
 
-    // Dynamic Island Overlays (Settings, Quick Preview, Drag Quick Drop)
+    // Dynamic Island Overlays (Settings, Quick Preview, Drag Quick Drop, Mirror/Prompter, KeyWipe)
     property bool settingsOpen: false
     property bool previewOpen: false
     property var previewData: ({})
     property bool quickDropOpen: false
+    property bool mirrorPrompterOpen: false
+    property string mirrorMode: "mirror"
+    property bool keyWipeOpen: false
     property string shelfTransferMode: "copy"
+
+    // New Island Smart Modules State
+    property bool privacyMonitorEnabled: true
+    property bool hwPopupsEnabled: true
+    property bool buildMonitorEnabled: true
+    property bool eyeBreakEnabled: false
+    property int eyeBreakIntervalMin: 20
+    property int eyeBreakElapsedSec: 0
+    property bool eyeBreakBannerActive: false
+    property int eyeBreakCountdownSec: 20
+    property var privacyState: ({ micActive: false, micApps: [], camActive: false, camApps: [], inCall: false, callApp: "", callDurationSec: 0, pulse: null })
+    property bool privacyPulseActive: false
+    property string privacyPulseKind: ""
+    property string privacyPulseApp: ""
+    property bool hwPopupActive: false
+    property var hwPopupData: ({})
+    property var liveActivities: []
+    property var beamState: ({ running: false, ip: "", port: 0, receiveUrl: "", qrSize: 0, qrMatrix: [], peers: [], transfers: [] })
+    property string lastPickedColor: ""
+    property var nextUpcomingReminder: null
 
     property real panelOpacity: 0.94
     property bool blurEnabled: true
@@ -108,6 +131,33 @@ Window {
         currentTimeText = loc.toString(now, "HH:mm");
         currentDateShort = loc.toString(now, "ddd d MMM");
         currentDayNumber = "" + now.getDate();
+        computeNextReminder(now);
+    }
+
+    function computeNextReminder(nowObj) {
+        const now = nowObj || new Date();
+        const rems = reminders || [];
+        const y = now.getFullYear();
+        const mo = now.getMonth() + 1;
+        const dy = now.getDate();
+        const todayIso = "%1-%2-%3".arg(y).arg(mo < 10 ? "0" + mo : "" + mo).arg(dy < 10 ? "0" + dy : "" + dy);
+        const nowMins = now.getHours() * 60 + now.getMinutes();
+        let best = null;
+        for (let i = 0; i < rems.length; ++i) {
+            const r = rems[i];
+            if (!r || r.fired || r.date !== todayIso || !r.time)
+                continue;
+            const m = String(r.time).match(/^(\d{1,2}):(\d{2})$/);
+            if (!m)
+                continue;
+            const rMins = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+            const diff = rMins - nowMins;
+            if (diff >= 1 && diff <= 60) {
+                if (!best || diff < best.minutes)
+                    best = { title: String(r.text || ""), minutes: diff, time: String(r.time) };
+            }
+        }
+        nextUpcomingReminder = best;
     }
 
     // -------------------------------------------------------------------------
@@ -167,7 +217,7 @@ Window {
         return parts.join(" · ");
     }
 
-    property var audioInfo: ({ sinkDesc: "", volume: 0, muted: false, micMuted: false, isBluetooth: false, cardName: "", activeProfile: "", activeCodec: "ALSA", codecs: [], actualRate: 48000, forceRate: 0, rates: [44100, 48000], sampleFormat: "", headsetBattery: null })
+    property var audioInfo: ({ sinkDesc: "", volume: 0, muted: false, micMuted: false, isBluetooth: false, cardName: "", activeProfile: "", activeCodec: "ALSA", activeCodecKey: "", codecs: [], ldacActive: false, ldacSupported: false, ldacQuality: "auto", actualRate: 48000, forceRate: 0, rates: [44100, 48000], sampleFormat: "", headsetBattery: null })
     readonly property real volumePercent: Number(audioInfo.volume) || 0
     readonly property bool volumeMuted: !!audioInfo.muted
     readonly property string audioSinkName: audioInfo.sinkDesc || qsTr("Audio Output")
@@ -328,6 +378,9 @@ Window {
     Loader {
         id: pillLoader
         active: root.showIdlePill || root.hasPlayer || root.pillHovered || root.pillHudActive || root.reminderBannerActive
+            || root.hwPopupActive || root.privacyPulseActive || root.eyeBreakBannerActive
+            || !!(root.privacyState && (root.privacyState.micActive || root.privacyState.camActive || root.privacyState.inCall))
+            || (root.liveActivities && root.liveActivities.length > 0)
         onActiveChanged: {
             if (active)
                 setSource("PillBar.qml", { app: root });
@@ -383,6 +436,11 @@ Window {
         showDateInPill = gen.show_date_in_pill !== false;
         showBrightnessInPill = gen.show_brightness_in_pill !== false;
         unloadTabsAfterSec = Math.max(5, Number(gen.unload_tabs_after_sec) || 20);
+        privacyMonitorEnabled = gen.privacy_monitor_enabled !== false;
+        hwPopupsEnabled = gen.hw_popups_enabled !== false;
+        buildMonitorEnabled = gen.build_monitor_enabled !== false;
+        eyeBreakEnabled = !!gen.eye_break_enabled;
+        eyeBreakIntervalMin = Math.max(5, Number(gen.eye_break_interval_min) || 20);
 
         panelOpacity = Number(appCfg.opacity) || 0.94;
         blurEnabled = appCfg.enable_blur !== false;
@@ -451,11 +509,31 @@ Window {
                     root.openSettings();
                 } else if (typeof initialAction !== "undefined" && initialAction === "preview" && initialArg) {
                     root.openQuickPreview(initialArg);
+                } else if (typeof initialAction !== "undefined" && (initialAction === "mirror" || initialAction === "prompter")) {
+                    root.openMirrorPrompter(initialAction);
+                } else if (typeof initialAction !== "undefined" && initialAction === "keywipe") {
+                    root.openKeyWipe();
+                } else if (typeof initialAction !== "undefined" && initialAction === "eyedropper") {
+                    root.pickScreenColor();
                 } else if (root.demoMode) {
                     root.openPanel("controls");
                 }
+                root.refreshBeamState();
+                root.refreshActivities();
             } else if (eventName === "config") {
                 root.applyConfigPayload(data);
+            } else if (eventName === "audio_volume") {
+                const newVol = Number(data && data.volume !== undefined ? data.volume : root.volumePercent);
+                const newMut = !!(data && data.muted);
+                const changed = root.lastObservedVolume >= 0 && (Math.round(newVol) !== Math.round(root.lastObservedVolume) || newMut !== root.lastObservedMuted);
+                root.lastObservedVolume = newVol;
+                root.lastObservedMuted = newMut;
+                const merged = Object.assign({}, root.audioInfo);
+                merged.volume = newVol;
+                merged.muted = newMut;
+                root.audioInfo = merged;
+                if (changed && !root.panelOpen)
+                    root.showVolumeHud(newVol, newMut);
             } else if (eventName === "audio") {
                 const newVol = Number(data && data.volume !== undefined ? data.volume : root.volumePercent);
                 const newMut = !!(data && data.muted);
@@ -466,7 +544,7 @@ Window {
                 if (data && data.micMuted !== undefined)
                     root.micMuted = !!data.micMuted;
                 if (changed && !root.panelOpen)
-                    root.showVolumeHud(newVol);
+                    root.showVolumeHud(newVol, newMut);
             } else if (eventName === "window_state") {
                 root.activeWindowMaximized = !!(data && data.maximized);
                 root.activeWindowFullscreen = !!(data && data.fullscreen);
@@ -476,6 +554,37 @@ Window {
                 }
             } else if (eventName === "notifications") {
                 root.applyNotifications(data);
+            } else if (eventName === "privacy") {
+                root.privacyState = data || ({ micActive: false, micApps: [], camActive: false, camApps: [], inCall: false, callApp: "", callDurationSec: 0, pulse: null });
+                if (data && data.pulse && data.pulse.app) {
+                    root.privacyPulseKind = String(data.pulse.kind || "mic");
+                    root.privacyPulseApp = String(data.pulse.app || "");
+                    root.privacyPulseActive = true;
+                    privacyPulseTimer.restart();
+                }
+            } else if (eventName === "hw_popup") {
+                if (data && data.title) {
+                    root.hwPopupData = data;
+                    root.hwPopupActive = true;
+                    hwPopupTimer.restart();
+                }
+            } else if (eventName === "activities") {
+                root.liveActivities = (data && data.items) ? data.items : [];
+            } else if (eventName === "build_finished") {
+                const bTitle = (data && data.title) ? String(data.title) : qsTr("Build");
+                const bSec = (data && data.elapsedSec) ? Number(data.elapsedSec) : 0;
+                const bMsg = bSec >= 60
+                    ? qsTr("%1 finished (%2m %3s)").arg(bTitle).arg(Math.floor(bSec / 60)).arg(bSec % 60)
+                    : qsTr("%1 finished (%2s)").arg(bTitle).arg(bSec);
+                root.showToast(bMsg);
+                root.sendDesktopNotification(bTitle, bMsg);
+            } else if (eventName === "beam_received") {
+                if (data && data.shelf)
+                    root.shelfFiles = data.shelf;
+                const fname = (data && data.name) ? String(data.name) : qsTr("File");
+                root.showToast(qsTr("Beam ↓ %1").arg(fname));
+                root.sendDesktopNotification(qsTr("LAN Beam Received"), fname);
+                root.refreshBeamState();
             }
         }
 
@@ -492,6 +601,14 @@ Window {
                 root.openSettings();
             else if (action === "preview" && arg)
                 root.openQuickPreview(arg);
+            else if (action === "mirror" || action === "prompter")
+                root.openMirrorPrompter(action);
+            else if (action === "keywipe")
+                root.openKeyWipe();
+            else if (action === "eyedropper")
+                root.pickScreenColor();
+            else if (action === "activity")
+                root.handleActivityIpc(arg || "");
             else if (action === "pill-mode")
                 root.pillModeOverride = (arg === "normal" ? "" : (arg || ""));
             else if (action === "pin")
@@ -569,6 +686,8 @@ Window {
         settingsOpen = false;
         previewOpen = false;
         quickDropOpen = false;
+        mirrorPrompterOpen = false;
+        keyWipeOpen = false;
         controlsSubPanel = "";
         panelOpen = false;
         closeHideTimer.restart();
@@ -576,7 +695,7 @@ Window {
     }
 
     function scheduleAutoClose() {
-        if (!pinned && !pointerInDialog && !quickDropOpen)
+        if (!pinned && !pointerInDialog && !quickDropOpen && !keyWipeOpen && !mirrorPrompterOpen)
             hoverCloseTimer.restart();
     }
 
@@ -601,6 +720,99 @@ Window {
     function clearEdgeRecall() {
         recallGraceTimer.stop();
         pillEdgeRecalled = false;
+    }
+
+    function openMirrorPrompter(modeName) {
+        settingsOpen = false;
+        previewOpen = false;
+        quickDropOpen = false;
+        keyWipeOpen = false;
+        mirrorMode = modeName || "mirror";
+        mirrorPrompterOpen = true;
+        refreshLocalState();
+        if (!panelOpen)
+            openPanel();
+    }
+
+    function closeMirrorPrompter() {
+        mirrorPrompterOpen = false;
+        rpc("mirror.stop", {}, null);
+    }
+
+    function openKeyWipe() {
+        settingsOpen = false;
+        previewOpen = false;
+        quickDropOpen = false;
+        mirrorPrompterOpen = false;
+        keyWipeOpen = true;
+        if (!panelOpen)
+            openPanel();
+    }
+
+    function pickScreenColor() {
+        closePanel();
+        rpc("tools.pick_color", {}, function(r) {
+            if (r && r.ok && r.hex) {
+                lastPickedColor = String(r.hex);
+                showToast(qsTr("%1 · Copied").arg(lastPickedColor));
+            } else if (!r || !r.cancelled) {
+                showToast(qsTr("Color picker unavailable"));
+            }
+        });
+    }
+
+    function refreshBeamState() {
+        rpc("beam.state", {}, function(s) { if (s) beamState = s; });
+    }
+    function startLanBeam() {
+        rpc("beam.start", {}, function(s) {
+            if (s) beamState = s;
+            showToast(qsTr("LAN Beam active"));
+        });
+    }
+    function stopLanBeam() {
+        rpc("beam.stop", {}, function(s) { if (s) beamState = s; });
+    }
+    function shareFileViaLanBeam(filePath, cb) {
+        rpc("beam.share_file", { path: filePath }, function(r) {
+            if (r && r.state) beamState = r.state;
+            if (cb) cb(r);
+        });
+    }
+    function refreshActivities() {
+        rpc("activity.list", {}, function(r) { if (r && r.items) liveActivities = r.items; });
+    }
+    function handleActivityIpc(rawJson) {
+        try {
+            const req = JSON.parse(rawJson || "{}");
+            if (req.op === "set") {
+                rpc("activity.set", {
+                    id: req.id || "custom",
+                    title: req.title || "Activity",
+                    subtitle: req.subtitle || "",
+                    progress: req.progress !== undefined ? Number(req.progress) : -1,
+                    icon: req.icon || "sparkle",
+                    accent: req.accent || "#19e3eb"
+                }, null);
+            } else if (req.op === "clear") {
+                rpc("activity.clear", { id: req.id || "" }, null);
+            }
+        } catch (e) {}
+    }
+    function dismissHwPopup() {
+        hwPopupActive = false;
+        hwPopupTimer.stop();
+    }
+    function triggerEyeBreakNow() {
+        closePanel();
+        eyeBreakCountdownSec = 20;
+        eyeBreakElapsedSec = 0;
+        eyeBreakBannerActive = true;
+    }
+    function dismissEyeBreak(snoozeMin) {
+        eyeBreakBannerActive = false;
+        eyeBreakCountdownSec = 20;
+        eyeBreakElapsedSec = snoozeMin > 0 ? Math.max(0, (eyeBreakIntervalMin - snoozeMin) * 60) : 0;
     }
 
     function openSettings() {
@@ -671,6 +883,10 @@ Window {
             else if (key === "over_maximized") { overMaximizedMode = String(val); pillModeOverride = ""; }
             else if (key === "hide_in_fullscreen") hideInFullscreen = !!val;
             else if (key === "unload_tabs_after_sec") unloadTabsAfterSec = Math.max(5, Number(val) || 20);
+            else if (key === "privacy_monitor_enabled") privacyMonitorEnabled = !!val;
+            else if (key === "hw_popups_enabled") hwPopupsEnabled = !!val;
+            else if (key === "build_monitor_enabled") buildMonitorEnabled = !!val;
+            else if (key === "eye_break_enabled") { eyeBreakEnabled = !!val; eyeBreakElapsedSec = 0; if (!val) eyeBreakBannerActive = false; }
         } else if (section === "appearance") {
             if (key === "opacity") panelOpacity = Number(val) || 0.94;
             else if (key === "seekbar_style") seekbarStyle = String(val) || "vernier";
@@ -756,10 +972,11 @@ Window {
         hudResetTimer.restart();
     }
 
-    function showVolumeHud(pct) {
-        pillHudIcon = volumeMuted ? "mute" : "volume";
+    function showVolumeHud(pct, mutedOverride) {
+        const isMut = (mutedOverride !== undefined) ? !!mutedOverride : volumeMuted;
+        pillHudIcon = isMut ? "mute" : "volume";
         pillHudText = qsTr("%1%").arg(Math.round(pct));
-        pillHudFraction = Math.max(0, Math.min(1, pct / 100.0));
+        pillHudFraction = isMut ? 0.0 : Math.max(0, Math.min(1, pct / 100.0));
         pillHudActive = true;
         hudResetTimer.restart();
     }
@@ -1013,9 +1230,31 @@ Window {
     }
     function toggleVolumeMute() { rpc("audio.toggle_mute", {}, function(info) { if (info) audioInfo = info; }); }
     function cycleAudioSink() { rpc("audio.cycle_sink", {}, function(info) { if (info) audioInfo = info; }); }
-    function setAudioCodec(cardName, profileId) {
-        rpc("audio.set_codec", { cardName: cardName, profileId: profileId }, function(info) {
-            if (info && !info.error) { audioInfo = info; showToast(qsTr("Codec: %1").arg(info.activeCodec || profileId)); }
+    function setAudioCodec(cardName, profileId, codecKey) {
+        rpc("audio.set_codec", { cardName: cardName || "", profileId: profileId || "", codecKey: codecKey || "" }, function(info) {
+            if (info && !info.error) {
+                audioInfo = info;
+                if (info.switched === false) {
+                    const req = info.requestedCodec || profileId;
+                    const cur = info.activeCodec || "";
+                    showToast(cur ? (req + " ✕ → " + cur) : (req + " ✕"));
+                } else {
+                    showToast(qsTr("Codec: %1").arg(info.activeCodec || profileId));
+                }
+            }
+        });
+    }
+    function setLdacQuality(quality) {
+        const q = String(quality || "auto").toLowerCase();
+        const label = q === "hq" ? "990k (HQ)" : (q === "sq" ? "660k (SQ)" : qsTr("Auto"));
+        showToast(qsTr("LDAC: %1…").arg(label));
+        rpc("audio.set_ldac_quality", { quality: q, cardName: (audioInfo && audioInfo.cardName) ? audioInfo.cardName : "" }, function(info) {
+            if (info && !info.error && info.ok) {
+                audioInfo = info;
+                showToast(qsTr("LDAC: %1").arg(label));
+            } else {
+                showToast(qsTr("LDAC update failed"));
+            }
         });
     }
     function setAudioRate(rateHz) {
@@ -1384,6 +1623,30 @@ Window {
                     root.sendDesktopNotification(qsTr("Timer finished!"), qsTr("Your countdown timer has completed."));
                 }
             }
+            // Live active call duration tick
+            if (root.privacyState && root.privacyState.inCall) {
+                const ps = Object.assign({}, root.privacyState);
+                ps.callDurationSec = (Number(ps.callDurationSec) || 0) + 1;
+                root.privacyState = ps;
+            }
+            // Call-aware 20-20-20 Eye Break timer (pauses automatically in calls & fullscreen media)
+            if (root.eyeBreakBannerActive) {
+                if (root.eyeBreakCountdownSec > 1) {
+                    root.eyeBreakCountdownSec--;
+                } else {
+                    root.eyeBreakBannerActive = false;
+                    root.eyeBreakCountdownSec = 20;
+                    root.eyeBreakElapsedSec = 0;
+                    root.showToast(qsTr("Eye break complete"));
+                }
+            } else if (root.eyeBreakEnabled && !root.activeWindowFullscreen && !(root.privacyState && root.privacyState.inCall)) {
+                root.eyeBreakElapsedSec++;
+                if (root.eyeBreakElapsedSec >= Math.max(5, root.eyeBreakIntervalMin) * 60) {
+                    root.eyeBreakElapsedSec = 0;
+                    root.eyeBreakCountdownSec = 20;
+                    root.eyeBreakBannerActive = true;
+                }
+            }
         }
     }
 
@@ -1504,7 +1767,9 @@ Window {
         }
     }
 
-    Timer { id: hudResetTimer; interval: 1600; repeat: false; onTriggered: root.pillHudActive = false }
+    Timer { id: hudResetTimer; interval: 1800; repeat: false; onTriggered: root.pillHudActive = false }
+    Timer { id: privacyPulseTimer; interval: 3200; repeat: false; onTriggered: root.privacyPulseActive = false }
+    Timer { id: hwPopupTimer; interval: 4200; repeat: false; onTriggered: root.hwPopupActive = false }
     Timer { id: reminderBannerTimer; interval: 9000; repeat: false; onTriggered: root.reminderBannerActive = false }
     Timer { id: brightnessDragSettle; interval: 750; repeat: false; onTriggered: root.brightnessDragging = false }
     Timer { id: dodgeRestoreTimer; interval: 2800; repeat: false; onTriggered: root.pillDodged = false }
@@ -1519,7 +1784,11 @@ Window {
         anchors.fill: parent
         focus: true
         Keys.onEscapePressed: {
-            if (root.previewOpen)
+            if (root.keyWipeOpen)
+                return;
+            if (root.mirrorPrompterOpen)
+                root.closeMirrorPrompter();
+            else if (root.previewOpen)
                 root.previewOpen = false;
             else if (root.settingsOpen)
                 root.settingsOpen = false;
@@ -1696,7 +1965,7 @@ Window {
                     Loader {
                         id: tabLoader
                         anchors.fill: parent
-                        visible: !root.quickDropOpen && !root.settingsOpen && !root.previewOpen
+                        visible: !root.quickDropOpen && !root.settingsOpen && !root.previewOpen && !root.mirrorPrompterOpen && !root.keyWipeOpen
                         active: root.tabsLoaded
 
                         function loadCurrentTab() {
@@ -1721,11 +1990,11 @@ Window {
                         }
                     }
 
-                    // 2-Zone Quick Drop Overlay (triggered by dragging a file onto the top island pill)
+                    // 3-Zone Quick Drop Overlay (Shelf | LAN Beam to Phone | Offline Converter)
                     RowLayout {
                         visible: root.quickDropOpen
                         anchors.fill: parent
-                        spacing: 14
+                        spacing: 12
 
                         Rectangle {
                             Layout.fillWidth: true
@@ -1751,9 +2020,43 @@ Window {
                             ColumnLayout {
                                 anchors.centerIn: parent
                                 spacing: 8
-                                ReyIcon { Layout.alignment: Qt.AlignHCenter; Layout.preferredWidth: 32; Layout.preferredHeight: 32; name: "shelf"; color: Theme.accent }
-                                Text { Layout.alignment: Qt.AlignHCenter; text: qsTr("Drop to Shelf"); color: "#ffffff"; font.pixelSize: 15; font.weight: Font.Bold }
-                                Text { Layout.alignment: Qt.AlignHCenter; text: qsTr("Hold files here to drag into another folder"); color: Theme.textSecondary; font.pixelSize: 11 }
+                                ReyIcon { Layout.alignment: Qt.AlignHCenter; Layout.preferredWidth: 30; Layout.preferredHeight: 30; name: "shelf"; color: Theme.accent }
+                                Text { Layout.alignment: Qt.AlignHCenter; text: qsTr("Drop to Shelf"); color: "#ffffff"; font.pixelSize: 14; font.weight: Font.Bold }
+                                Text { Layout.alignment: Qt.AlignHCenter; text: qsTr("Hold files here to drag into another folder"); color: Theme.textSecondary; font.pixelSize: 10 }
+                            }
+                        }
+
+                        Rectangle {
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            radius: 20
+                            color: dropBeamZone.containsDrag ? Theme.accentSoft : "#18ffffff"
+                            border.color: dropBeamZone.containsDrag ? Theme.success : "#28ffffff"
+                            border.width: dropBeamZone.containsDrag ? 2 : 1
+
+                            DropArea {
+                                id: dropBeamZone
+                                anchors.fill: parent
+                                onDropped: (drop) => {
+                                    if (drop.hasUrls && drop.urls.length > 0) {
+                                        const u = drop.urls[0].toString();
+                                        root.addShelfFile(u);
+                                        root.shareFileViaLanBeam(u, function(r) {
+                                            if (r && r.ok)
+                                                root.showToast(qsTr("Beam ready: %1").arg(r.name));
+                                        });
+                                    }
+                                    root.quickDropOpen = false;
+                                    root.selectTab("shelf");
+                                }
+                            }
+
+                            ColumnLayout {
+                                anchors.centerIn: parent
+                                spacing: 8
+                                ReyIcon { Layout.alignment: Qt.AlignHCenter; Layout.preferredWidth: 30; Layout.preferredHeight: 30; name: "wifi"; color: Theme.success }
+                                Text { Layout.alignment: Qt.AlignHCenter; text: qsTr("LAN Beam"); color: "#ffffff"; font.pixelSize: 14; font.weight: Font.Bold }
+                                Text { Layout.alignment: Qt.AlignHCenter; text: qsTr("Share over local Wi-Fi QR (zero cloud)"); color: Theme.textSecondary; font.pixelSize: 10 }
                             }
                         }
 
@@ -1779,10 +2082,34 @@ Window {
                             ColumnLayout {
                                 anchors.centerIn: parent
                                 spacing: 8
-                                ReyIcon { Layout.alignment: Qt.AlignHCenter; Layout.preferredWidth: 32; Layout.preferredHeight: 32; name: "download"; color: Theme.accentCyan }
-                                Text { Layout.alignment: Qt.AlignHCenter; text: qsTr("Convert File"); color: "#ffffff"; font.pixelSize: 15; font.weight: Font.Bold }
-                                Text { Layout.alignment: Qt.AlignHCenter; text: qsTr("Instant offline local conversion (WebP / PNG / MP3)"); color: Theme.textSecondary; font.pixelSize: 11 }
+                                ReyIcon { Layout.alignment: Qt.AlignHCenter; Layout.preferredWidth: 30; Layout.preferredHeight: 30; name: "download"; color: Theme.accentCyan }
+                                Text { Layout.alignment: Qt.AlignHCenter; text: qsTr("Convert File"); color: "#ffffff"; font.pixelSize: 14; font.weight: Font.Bold }
+                                Text { Layout.alignment: Qt.AlignHCenter; text: qsTr("Instant offline local conversion (WebP / PNG / MP3)"); color: Theme.textSecondary; font.pixelSize: 10 }
                             }
+                        }
+                    }
+
+                    // Lazy-Loaded Under-Camera Mirror & Mini Teleprompter Overlay
+                    Loader {
+                        anchors.fill: parent
+                        active: root.mirrorPrompterOpen
+                        onActiveChanged: {
+                            if (active)
+                                setSource("components/MirrorPrompterOverlay.qml", { app: root });
+                            else
+                                setSource("");
+                        }
+                    }
+
+                    // Lazy-Loaded 30s KeyWipe Cleaning Lock Overlay
+                    Loader {
+                        anchors.fill: parent
+                        active: root.keyWipeOpen
+                        onActiveChanged: {
+                            if (active)
+                                setSource("components/KeyWipeOverlay.qml", { app: root });
+                            else
+                                setSource("");
                         }
                     }
 

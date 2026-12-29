@@ -30,22 +30,27 @@ def _trim_python_heap() -> None:
 
 from reypanel import __version__
 from reypanel.adapters import ScreenshotPortal, create_adapter
+from reypanel.backends.activities import LiveActivityBackend
 from reypanel.backends.audio import AudioBackend
 from reypanel.backends.bluetooth import BluetoothAndBatteryBackend
 from reypanel.backends.brightness import BrightnessBackend
 from reypanel.backends.clipboard import ClipboardBackend
 from reypanel.backends.converter import FileConverterBackend
 from reypanel.backends.dbus_conn import DBusPool
+from reypanel.backends.hardware_events import HardwarePopupsBackend, read_sysfs_power_snapshot
+from reypanel.backends.lanbeam import LanBeamBackend
 from reypanel.backends.lyrics import LyricsBackend
 from reypanel.backends.mpris import MprisBackend
 from reypanel.backends.network import NetworkBackend
 from reypanel.backends.notifications import NotificationsBackend
 from reypanel.backends.power import PowerProfilesBackend
 from reypanel.backends.preview import QuickPreviewBackend
+from reypanel.backends.privacy import PrivacyAndCallBackend
 from reypanel.backends.screentime import ScreenTimeBackend
 from reypanel.backends.search import SearchBackend
 from reypanel.backends.storage import StorageBackend, parse_natural_reminder
 from reypanel.backends.telemetry import TelemetryBackend
+from reypanel.backends.tools_extra import ExtraToolsBackend, decode_devly_snippet
 from reypanel.backends.weather import WeatherBackend
 from reypanel.backends.window_state import WindowStateBackend
 from reypanel.core.cmd import detect_preferred_binary, open_path_or_url, spawn_detached
@@ -85,6 +90,11 @@ class ReyPanelDaemon:
         self.converter = FileConverterBackend()
         self.window_state = WindowStateBackend(self.compositor)
         self.preview = QuickPreviewBackend()
+        self.privacy = PrivacyAndCallBackend()
+        self.hw_popups = HardwarePopupsBackend()
+        self.activities = LiveActivityBackend()
+        self.extra_tools = ExtraToolsBackend(self.dbus, self.paths.runtime_dir)
+        self.lan_beam = LanBeamBackend(on_file_received=self._on_beam_received)
 
         self._monitors_cache: list[dict[str, Any]] = []
         self._active_monitor_id: str = ""
@@ -94,6 +104,7 @@ class ReyPanelDaemon:
         self._st_task: asyncio.Task[None] | None = None
         self._ws_task: asyncio.Task[None] | None = None
         self._trim_task: asyncio.Task[None] | None = None
+        self._island_task: asyncio.Task[None] | None = None
         self._last_ws: dict[str, Any] = {"maximized": False, "fullscreen": False}
 
     def emit_event(self, event_name: str, data: dict[str, Any]) -> None:
@@ -103,6 +114,10 @@ class ReyPanelDaemon:
 
     def _on_notif_update(self) -> None:
         self.emit_event("notifications", self.notifications.get_state())
+
+    def _on_beam_received(self, path: Path) -> None:
+        res = self.storage.add_shelf_file(str(path))
+        self.emit_event("beam_received", {"name": path.name, "path": str(path), "shelf": res.get("shelf", [])})
 
     async def startup(self) -> None:
         if not self.demo_mode:
@@ -114,7 +129,10 @@ class ReyPanelDaemon:
                 info = await self.audio.get_info(bt_state.get("peripherals"))
                 self.emit_event("audio", info)
 
-            self.audio.start_event_watcher(_push_audio)
+            async def _push_volume(quick: dict[str, Any]) -> None:
+                self.emit_event("audio_volume", quick)
+
+            self.audio.start_event_watcher(_push_audio, on_volume_change=_push_volume)
 
             async def _track_screentime() -> None:
                 try:
@@ -163,6 +181,65 @@ class ReyPanelDaemon:
 
             self._trim_task = asyncio.create_task(_periodic_trim())
 
+            # Export org.reypanel.LiveActivity D-Bus interface for external script live activities
+            try:
+                sess_bus = await self.dbus.session()
+                await self.activities.export_dbus_service(
+                    sess_bus,
+                    lambda: self.emit_event("activities", {"items": self.activities.get_snapshot()}),
+                )
+            except Exception:
+                pass
+
+            # Opt-in LAN Beam auto-start if configured
+            if bool(self.config.get("lan_beam", "enabled", False)):
+                try:
+                    await self.lan_beam.start()
+                except Exception:
+                    pass
+
+            # Unified lightweight 2.5s monitor: Mic/Cam privacy, USB-C/BT popups, and long builds/agents
+            async def _island_monitor() -> None:
+                tick = 0
+                try:
+                    while True:
+                        await asyncio.sleep(2.5)
+                        tick += 1
+                        if bool(self.config.get("general", "privacy_monitor_enabled", True)):
+                            self.privacy.set_ignored_camera_pid(self.extra_tools.mirror_pid())
+                            pstate, pchanged = await self.privacy.poll()
+                            if pchanged:
+                                self.emit_event("privacy", pstate)
+
+                        if bool(self.config.get("general", "build_monitor_enabled", True)) and (tick % 2 == 0):
+                            items, finished, achanged = self.activities.poll()
+                            if achanged:
+                                self.emit_event("activities", {"items": items})
+                            for fb in finished:
+                                self.emit_event("build_finished", fb)
+
+                        if bool(self.config.get("general", "hw_popups_enabled", True)):
+                            psnap = read_sysfs_power_snapshot()
+                            bt_devs = []
+                            codec_lbl = ""
+                            audio_mac = ""
+                            if tick % 2 == 1:
+                                bt_st = await self.bt.get_bluetooth_state()
+                                bt_devs = bt_st.get("devices") or []
+                                if any(d.get("connected") and d.get("isAudio") for d in bt_devs):
+                                    ainfo = await self.audio.get_info(bt_st.get("peripherals"))
+                                    if ainfo.get("isBluetooth"):
+                                        codec_lbl = str(ainfo.get("activeCodec") or "")
+                                        audio_mac = str(ainfo.get("cardName") or ainfo.get("sinkName") or "")
+                            else:
+                                bt_devs = list(self.hw_popups._prev_bt_connected.values())
+                            for pop in self.hw_popups.check_transitions(psnap, bt_devs, codec_lbl, audio_mac):
+                                self.emit_event("hw_popup", pop)
+                except asyncio.CancelledError:
+                    pass
+
+            self._island_task = asyncio.create_task(_island_monitor())
+
         self.emit_event(
             "ready",
             {
@@ -182,6 +259,9 @@ class ReyPanelDaemon:
             self._ws_task.cancel()
         if self._trim_task and not self._trim_task.done():
             self._trim_task.cancel()
+        if self._island_task and not self._island_task.done():
+            self._island_task.cancel()
+        self.extra_tools.stop_mirror()
         if self._caffeine_proc is not None and self._caffeine_proc.poll() is None:
             try:
                 self._caffeine_proc.terminate()
@@ -530,9 +610,16 @@ class ReyPanelDaemon:
         if method == "audio.set_codec":
             card = str(params.get("cardName") or "")
             prof = str(params.get("profileId") or "")
+            ckey = str(params.get("codecKey") or "")
             if self.demo:
                 return self.demo.set_codec(prof)
-            return await self.audio.set_bt_codec(card, prof)
+            return await self.audio.set_bt_codec(card, prof, ckey)
+        if method == "audio.set_ldac_quality":
+            qual = str(params.get("quality") or "auto")
+            card = str(params.get("cardName") or "")
+            if self.demo:
+                return self.demo.set_ldac_quality(qual)
+            return await self.audio.set_ldac_quality(qual, card)
         if method == "audio.set_rate":
             rate = int(params.get("rateHz", 0))
             if self.demo:
@@ -862,6 +949,84 @@ class ReyPanelDaemon:
             if self.demo:
                 return {"ok": True}
             return self._open_system_tool(str(params.get("action") or ""))
+
+        # Privacy & Active Call
+        if method == "privacy.status":
+            if self.demo:
+                return self.demo.get_privacy_state()
+            self.privacy.set_ignored_camera_pid(self.extra_tools.mirror_pid())
+            st, _ = await self.privacy.poll()
+            return st
+
+        # Opt-in Zero-Cloud LAN Beam (LocalSend-compatible discovery + QR Wi-Fi transfer)
+        if method == "beam.state":
+            if self.demo:
+                return self.demo.get_beam_state()
+            return self.lan_beam.get_state()
+        if method == "beam.start":
+            if self.demo:
+                return self.demo.set_beam_running(True)
+            return await self.lan_beam.start()
+        if method == "beam.stop":
+            if self.demo:
+                return self.demo.set_beam_running(False)
+            return await self.lan_beam.stop()
+        if method == "beam.share_file":
+            fp = str(params.get("path") or "")
+            if self.demo:
+                return self.demo.share_beam_file(fp)
+            return await self.lan_beam.share_file(fp)
+
+        # Live Activities (Builds, Coding Agents & External CLI/D-Bus API)
+        if method == "activity.list":
+            if self.demo:
+                return {"items": self.demo.get_activities()}
+            items, _, _ = self.activities.poll()
+            return {"items": items}
+        if method == "activity.set":
+            res = self.activities.set_activity(
+                str(params.get("id") or "custom"),
+                str(params.get("title") or "Activity"),
+                str(params.get("subtitle") or ""),
+                float(params.get("progress") if params.get("progress") is not None else -1.0),
+                str(params.get("icon") or "sparkle"),
+                str(params.get("accent") or "#19e3eb"),
+                int(params.get("ttlSec") or 300),
+            )
+            self.emit_event("activities", {"items": res["activities"]})
+            return res
+        if method == "activity.clear":
+            res = self.activities.clear_activity(str(params.get("id") or ""))
+            self.emit_event("activities", {"items": res["activities"]})
+            return res
+
+        # Extra Desktop Micro-Utilities: Eyedropper, Devly Offline Decoder, Webcam Mirror
+        if method == "tools.pick_color":
+            if self.demo:
+                return {"ok": True, "hex": "#19E3EB", "rgb": "rgb(25, 227, 235)", "r": 25, "g": 227, "b": 235}
+            res = await self.extra_tools.pick_screen_color()
+            if res.get("ok") and res.get("hex"):
+                await self.clipboard.copy_text(str(res["hex"]))
+            return res
+        if method == "tools.devly_decode":
+            dec = decode_devly_snippet(str(params.get("text") or ""))
+            return {"ok": dec is not None, "decoded": dec}
+        if method == "mirror.start":
+            if self.demo:
+                return {"ok": True, "active": True, "demo": True}
+            res = self.extra_tools.start_mirror()
+            self.privacy.set_ignored_camera_pid(self.extra_tools.mirror_pid())
+            return res
+        if method == "mirror.stop":
+            if self.demo:
+                return {"ok": True, "active": False}
+            res = self.extra_tools.stop_mirror()
+            self.privacy.set_ignored_camera_pid(None)
+            return res
+        if method == "mirror.frame":
+            if self.demo:
+                return {"active": True, "ready": False, "url": ""}
+            return self.extra_tools.mirror_frame()
 
         return {"ok": False, "error": f"unknown_method:{method}"}
 

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 import QtQuick
+import QtQuick.Window
 
 Canvas {
     id: iconCanvas
@@ -16,6 +17,16 @@ Canvas {
     onColorChanged: requestPaint()
     onWidthChanged: requestPaint()
     onHeightChanged: requestPaint()
+    onVisibleChanged: if (visible) requestPaint()
+    onAvailableChanged: if (available) requestPaint()
+
+    Connections {
+        target: iconCanvas.Window.window
+        function onVisibleChanged() {
+            if (iconCanvas.Window.window && iconCanvas.Window.window.visible && iconCanvas.visible)
+                iconCanvas.requestPaint();
+        }
+    }
 
     onPaint: {
         const ctx = getContext("2d");

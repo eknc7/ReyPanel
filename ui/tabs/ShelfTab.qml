@@ -9,6 +9,9 @@ Item {
 
     required property var app
 
+    property bool beamPanelOpen: false
+    property var sharedFileQr: null
+
     function isImageExt(ext) {
         const e = (ext || "").toLowerCase();
         return ["png", "jpg", "jpeg", "webp", "gif", "bmp", "svg"].indexOf(e) !== -1;
@@ -48,6 +51,63 @@ Item {
                 font.pixelSize: 13
                 font.weight: Font.DemiBold
                 Layout.fillWidth: true
+            }
+
+            // Opt-In Zero-Cloud LAN Beam (LocalSend-compatible discovery + Phone Wi-Fi QR)
+            Rectangle {
+                Layout.preferredHeight: 26
+                Layout.preferredWidth: beamRow.implicitWidth + 18
+                radius: 13
+                color: (shelfTab.app.beamState && shelfTab.app.beamState.running)
+                    ? Theme.accentSoft
+                    : (beamBtnArea.containsMouse ? "#28ffffff" : "#16ffffff")
+                border.color: (shelfTab.app.beamState && shelfTab.app.beamState.running)
+                    ? Theme.withAlpha(Theme.accent, 0.6)
+                    : Theme.cardBorder
+                border.width: 1
+
+                RowLayout {
+                    id: beamRow
+                    anchors.centerIn: parent
+                    spacing: 5
+                    Rectangle {
+                        visible: !!(shelfTab.app.beamState && shelfTab.app.beamState.running)
+                        Layout.preferredWidth: 6
+                        Layout.preferredHeight: 6
+                        radius: 3
+                        color: Theme.success
+                    }
+                    ReyIcon {
+                        Layout.preferredWidth: 12
+                        Layout.preferredHeight: 12
+                        name: "wifi"
+                        color: (shelfTab.app.beamState && shelfTab.app.beamState.running) ? Theme.accentCyan : Theme.textSecondary
+                    }
+                    Text {
+                        text: (shelfTab.app.beamState && shelfTab.app.beamState.running)
+                            ? qsTr("LAN Beam · %1").arg(shelfTab.app.beamState.ip || "LAN")
+                            : qsTr("LAN Beam")
+                        color: (shelfTab.app.beamState && shelfTab.app.beamState.running) ? "#ffffff" : Theme.textSecondary
+                        font.pixelSize: 11
+                        font.weight: Font.DemiBold
+                    }
+                }
+                MouseArea {
+                    id: beamBtnArea
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: {
+                        if (!shelfTab.app.beamState || !shelfTab.app.beamState.running) {
+                            shelfTab.app.startLanBeam();
+                            shelfTab.sharedFileQr = null;
+                            shelfTab.beamPanelOpen = true;
+                        } else {
+                            shelfTab.sharedFileQr = null;
+                            shelfTab.beamPanelOpen = !shelfTab.beamPanelOpen;
+                        }
+                    }
+                }
             }
 
             // Copy | Move Transfer Mode Switcher for Drag-Out
@@ -129,8 +189,156 @@ Item {
             }
         }
 
+        // LAN Beam QR Receive / Share + Discovered LocalSend Peers Panel
         Rectangle {
-            visible: (shelfTab.app.shelfFiles || []).length === 0
+            visible: shelfTab.beamPanelOpen
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            radius: 18
+            color: Theme.cardBg
+            border.color: Theme.withAlpha(Theme.accent, 0.45)
+            border.width: 1
+
+            RowLayout {
+                anchors.fill: parent
+                anchors.margins: 16
+                spacing: 18
+
+                Rectangle {
+                    Layout.preferredWidth: 168
+                    Layout.preferredHeight: 168
+                    radius: 14
+                    color: "#ffffff"
+
+                    QrCodeCanvas {
+                        anchors.fill: parent
+                        anchors.margins: 8
+                        matrix: (shelfTab.sharedFileQr && shelfTab.sharedFileQr.qrMatrix)
+                            ? shelfTab.sharedFileQr.qrMatrix
+                            : ((shelfTab.app.beamState && shelfTab.app.beamState.qrMatrix) ? shelfTab.app.beamState.qrMatrix : [])
+                    }
+                }
+
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    spacing: 8
+
+                    RowLayout {
+                        Layout.fillWidth: true
+                        Text {
+                            text: shelfTab.sharedFileQr
+                                ? qsTr("Beam File: %1").arg(shelfTab.sharedFileQr.name || "")
+                                : qsTr("LAN Beam (Zero-Cloud Wi-Fi)")
+                            color: "#ffffff"
+                            font.pixelSize: 15
+                            font.weight: Font.Bold
+                            elide: Text.ElideRight
+                            Layout.fillWidth: true
+                        }
+                        Rectangle {
+                            Layout.preferredHeight: 24
+                            Layout.preferredWidth: stopBeamLbl.implicitWidth + 14
+                            radius: 12
+                            color: stopBeamArea.containsMouse ? Theme.withAlpha(Theme.danger, 0.35) : "#18ffffff"
+                            Text { id: stopBeamLbl; anchors.centerIn: parent; text: qsTr("Stop"); color: Theme.danger; font.pixelSize: 10; font.weight: Font.Bold }
+                            MouseArea {
+                                id: stopBeamArea
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: {
+                                    shelfTab.beamPanelOpen = false;
+                                    shelfTab.sharedFileQr = null;
+                                    shelfTab.app.stopLanBeam();
+                                }
+                            }
+                        }
+                    }
+
+                    Text {
+                        Layout.fillWidth: true
+                        wrapMode: Text.WordWrap
+                        text: shelfTab.sharedFileQr
+                            ? qsTr("Scan on your phone or another device on the same Wi-Fi to download immediately.")
+                            : qsTr("Scan with your phone camera to send photos/files straight into this File Shelf — zero cloud, full local Wi-Fi speed.")
+                        color: Theme.textSecondary
+                        font.pixelSize: 12
+                    }
+
+                    Text {
+                        Layout.fillWidth: true
+                        elide: Text.ElideMiddle
+                        text: shelfTab.sharedFileQr
+                            ? (shelfTab.sharedFileQr.url || "")
+                            : ((shelfTab.app.beamState && shelfTab.app.beamState.receiveUrl) ? shelfTab.app.beamState.receiveUrl : "")
+                        color: Theme.accentCyan
+                        font.pixelSize: 11
+                        font.weight: Font.Medium
+                    }
+
+                    // Discovered LocalSend-compatible LAN peers
+                    RowLayout {
+                        visible: !!(shelfTab.app.beamState && shelfTab.app.beamState.peers && shelfTab.app.beamState.peers.length > 0)
+                        Layout.fillWidth: true
+                        spacing: 6
+                        Text { text: qsTr("NEARBY"); color: Theme.textMuted; font.pixelSize: 9; font.weight: Font.Bold }
+                        Repeater {
+                            model: (shelfTab.app.beamState && shelfTab.app.beamState.peers) ? shelfTab.app.beamState.peers.slice(0, 3) : []
+                            delegate: Rectangle {
+                                required property var modelData
+                                Layout.preferredHeight: 22
+                                Layout.preferredWidth: peerLbl.implicitWidth + 14
+                                radius: 11
+                                color: "#1cffffff"
+                                Text { id: peerLbl; anchors.centerIn: parent; text: modelData.alias || modelData.ip; color: "#ffffff"; font.pixelSize: 10; font.weight: Font.Medium }
+                            }
+                        }
+                    }
+
+                    Item { Layout.fillHeight: true }
+
+                    RowLayout {
+                        spacing: 8
+                        Rectangle {
+                            Layout.preferredHeight: 28
+                            Layout.preferredWidth: copyUrlLbl.implicitWidth + 18
+                            radius: 14
+                            color: copyUrlArea.containsMouse ? "#2cffffff" : "#1cffffff"
+                            Text { id: copyUrlLbl; anchors.centerIn: parent; text: qsTr("Copy Link"); color: "#ffffff"; font.pixelSize: 11; font.weight: Font.DemiBold }
+                            MouseArea {
+                                id: copyUrlArea
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: {
+                                    const u = shelfTab.sharedFileQr ? shelfTab.sharedFileQr.url : (shelfTab.app.beamState ? shelfTab.app.beamState.receiveUrl : "");
+                                    if (u) {
+                                        shelfTab.app.copyToClipboard(u);
+                                        shelfTab.app.showToast(qsTr("Copied"));
+                                    }
+                                }
+                            }
+                        }
+                        Rectangle {
+                            Layout.preferredHeight: 28
+                            Layout.preferredWidth: backShelfLbl.implicitWidth + 18
+                            radius: 14
+                            color: Theme.accent
+                            Text { id: backShelfLbl; anchors.centerIn: parent; text: qsTr("Back to Shelf"); color: "#0b0e12"; font.pixelSize: 11; font.weight: Font.Bold }
+                            MouseArea {
+                                anchors.fill: parent
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: { shelfTab.beamPanelOpen = false; shelfTab.sharedFileQr = null; }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        Rectangle {
+            visible: !shelfTab.beamPanelOpen && (shelfTab.app.shelfFiles || []).length === 0
             Layout.fillWidth: true
             Layout.fillHeight: true
             radius: 18
@@ -164,9 +372,9 @@ Item {
             }
         }
 
-        // Shelf Cards with Real Image Thumbnails, Native External Drag-Out, and Quick Preview
+        // Shelf Cards with Real Image Thumbnails, Native External Drag-Out, LAN Beam QR, and Quick Preview
         GridView {
-            visible: (shelfTab.app.shelfFiles || []).length > 0
+            visible: !shelfTab.beamPanelOpen && (shelfTab.app.shelfFiles || []).length > 0
             Layout.fillWidth: true
             Layout.fillHeight: true
             clip: true
@@ -199,30 +407,64 @@ Item {
                         "text/plain": shelfCell.modelData.path || ""
                     })
 
-                    // Top-left Quick Preview button
-                    Rectangle {
+                    // Top-left Quick Preview + LAN Beam Share buttons
+                    Row {
                         anchors.top: parent.top
                         anchors.left: parent.left
                         anchors.margins: 6
-                        width: 22
-                        height: 22
-                        radius: 11
+                        spacing: 4
                         z: 3
-                        color: prevShelfArea.containsMouse ? Theme.accent : "#88101218"
 
-                        ReyIcon {
-                            anchors.centerIn: parent
-                            width: 12
-                            height: 12
-                            name: "search"
-                            color: prevShelfArea.containsMouse ? "#0b0e12" : "#ffffff"
+                        Rectangle {
+                            width: 22
+                            height: 22
+                            radius: 11
+                            color: prevShelfArea.containsMouse ? Theme.accent : "#88101218"
+
+                            ReyIcon {
+                                anchors.centerIn: parent
+                                width: 12
+                                height: 12
+                                name: "search"
+                                color: prevShelfArea.containsMouse ? "#0b0e12" : "#ffffff"
+                            }
+                            MouseArea {
+                                id: prevShelfArea
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: shelfTab.app.openQuickPreview(shelfCell.modelData.path)
+                            }
                         }
-                        MouseArea {
-                            id: prevShelfArea
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: shelfTab.app.openQuickPreview(shelfCell.modelData.path)
+
+                        Rectangle {
+                            visible: !shelfCell.modelData.isDir
+                            width: 22
+                            height: 22
+                            radius: 11
+                            color: beamFileArea.containsMouse ? Theme.accent : "#88101218"
+
+                            ReyIcon {
+                                anchors.centerIn: parent
+                                width: 12
+                                height: 12
+                                name: "wifi"
+                                color: beamFileArea.containsMouse ? "#0b0e12" : Theme.accentCyan
+                            }
+                            MouseArea {
+                                id: beamFileArea
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: {
+                                    shelfTab.app.shareFileViaLanBeam(shelfCell.modelData.path, function(r) {
+                                        if (r && r.ok) {
+                                            shelfTab.sharedFileQr = r;
+                                            shelfTab.beamPanelOpen = true;
+                                        }
+                                    });
+                                }
+                            }
                         }
                     }
 

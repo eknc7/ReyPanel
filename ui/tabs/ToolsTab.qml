@@ -323,6 +323,83 @@ Item {
                     Item { Layout.fillHeight: true }
                 }
 
+                // Compact Island Micro-Utilities Strip (Eyedropper | Mirror | Prompter | KeyWipe | Eye Break)
+                RowLayout {
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 28
+                    spacing: 5
+
+                    Rectangle {
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        radius: 12
+                        color: eyeDropArea.containsMouse ? Theme.accentSoft : "#18ffffff"
+                        border.color: toolsTab.app.lastPickedColor.length > 0 ? toolsTab.app.lastPickedColor : "#24ffffff"
+                        border.width: 1
+                        RowLayout {
+                            anchors.centerIn: parent
+                            spacing: 4
+                            Rectangle {
+                                visible: toolsTab.app.lastPickedColor.length > 0
+                                Layout.preferredWidth: 8
+                                Layout.preferredHeight: 8
+                                radius: 4
+                                color: toolsTab.app.lastPickedColor.length > 0 ? toolsTab.app.lastPickedColor : "transparent"
+                            }
+                            Text {
+                                text: toolsTab.app.lastPickedColor.length > 0 ? toolsTab.app.lastPickedColor : qsTr("Color")
+                                color: "#ffffff"
+                                font.pixelSize: 9
+                                font.weight: Font.DemiBold
+                            }
+                        }
+                        MouseArea {
+                            id: eyeDropArea
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: toolsTab.app.pickScreenColor()
+                        }
+                    }
+
+                    Repeater {
+                        model: [
+                            { label: qsTr("Mirror"), icon: "camera", fn: "mirror" },
+                            { label: qsTr("Prompter"), icon: "notes", fn: "prompter" },
+                            { label: qsTr("KeyWipe"), icon: "lock", fn: "keywipe" },
+                            { label: qsTr("Eye 20s"), icon: "clock", fn: "eyebreak" }
+                        ]
+
+                        delegate: Rectangle {
+                            required property var modelData
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            radius: 12
+                            color: muArea.containsMouse ? Theme.accentSoft : "#16ffffff"
+                            border.color: muArea.containsMouse ? Theme.withAlpha(Theme.accent, 0.5) : "#20ffffff"
+                            border.width: 1
+                            RowLayout {
+                                anchors.centerIn: parent
+                                spacing: 4
+                                ReyIcon { Layout.preferredWidth: 11; Layout.preferredHeight: 11; name: modelData.icon; color: Theme.accentCyan }
+                                Text { text: modelData.label; color: "#ffffff"; font.pixelSize: 9; font.weight: Font.DemiBold }
+                            }
+                            MouseArea {
+                                id: muArea
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: {
+                                    if (modelData.fn === "mirror") toolsTab.app.openMirrorPrompter("mirror");
+                                    else if (modelData.fn === "prompter") toolsTab.app.openMirrorPrompter("prompter");
+                                    else if (modelData.fn === "keywipe") toolsTab.app.openKeyWipe();
+                                    else if (modelData.fn === "eyebreak") toolsTab.app.triggerEyeBreakNow();
+                                }
+                            }
+                        }
+                    }
+                }
+
                 // Compact Quick System Shortcuts Strip
                 RowLayout {
                     Layout.fillWidth: true

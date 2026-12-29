@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 import QtQuick
+import QtQuick.Window
 import ".."
 
 Item {
@@ -17,6 +18,10 @@ Item {
     property real ambientGlowOpacity: 0.0
     property real ambientCenterX: 0.25
 
+    function repaint() {
+        canvas.requestPaint();
+    }
+
     Behavior on surfaceColor { ColorAnimation { duration: 360; easing.type: Easing.OutCubic } }
     Behavior on surfaceAltColor { ColorAnimation { duration: 360; easing.type: Easing.OutCubic } }
     Behavior on accentRimColor { ColorAnimation { duration: 360; easing.type: Easing.OutCubic } }
@@ -25,6 +30,7 @@ Item {
 
     onWidthChanged: canvas.requestPaint()
     onHeightChanged: canvas.requestPaint()
+    onVisibleChanged: if (visible) canvas.requestPaint()
     onSurfaceOpacityChanged: canvas.requestPaint()
     onNativeBlurActiveChanged: canvas.requestPaint()
     onSurfaceColorChanged: canvas.requestPaint()
@@ -33,11 +39,22 @@ Item {
     onAmbientGlowColorChanged: canvas.requestPaint()
     onAmbientGlowOpacityChanged: canvas.requestPaint()
 
+    Connections {
+        target: notchBg.Window.window
+        function onVisibleChanged() {
+            if (notchBg.Window.window && notchBg.Window.window.visible && notchBg.visible)
+                canvas.requestPaint();
+        }
+    }
+
     Canvas {
         id: canvas
         anchors.fill: parent
         antialiasing: true
         renderStrategy: Canvas.Cooperative
+
+        onAvailableChanged: if (available) requestPaint()
+        onVisibleChanged: if (visible) requestPaint()
 
         onPaint: {
             const ctx = getContext("2d");

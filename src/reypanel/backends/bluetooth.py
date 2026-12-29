@@ -154,6 +154,8 @@ class BluetoothAndBatteryBackend:
                 connected = bool(dev.get("Connected", type("V", (), {"value": False})()).value)
                 paired = bool(dev.get("Paired", type("V", (), {"value": False})()).value)
                 icon = str(dev.get("Icon", type("V", (), {"value": ""})()).value).lower()
+                raw_uuids = dev.get("UUIDs", type("V", (), {"value": []})()).value or []
+                uuids_low = [str(u).lower() for u in raw_uuids]
                 if not addr or (not paired and not connected):
                     continue
 
@@ -170,7 +172,18 @@ class BluetoothAndBatteryBackend:
                             bat = up
                             break
 
-                kind = "headset" if ("audio" in icon or "head" in icon) else ("keyboard" if "keyboard" in icon else "mouse")
+                has_audio_uuid = any(u.startswith(("0000110b-", "00001108-", "0000111e-", "0000110d-")) for u in uuids_low)
+                is_audio = has_audio_uuid or ("audio" in icon) or ("head" in icon) or ("speaker" in icon)
+                if is_audio:
+                    kind = "headset"
+                elif "keyboard" in icon:
+                    kind = "keyboard"
+                elif "gaming" in icon:
+                    kind = "gamepad"
+                elif "mouse" in icon:
+                    kind = "mouse"
+                else:
+                    kind = "device"
                 devices.append(
                     {
                         "path": path,
@@ -179,6 +192,7 @@ class BluetoothAndBatteryBackend:
                         "connected": connected,
                         "battery": bat,
                         "kind": kind,
+                        "isAudio": is_audio,
                     }
                 )
                 if connected and bat is not None:

@@ -138,6 +138,12 @@ reypanel close            # Hide control center
 reypanel tab <name>       # Open directly to: controls, music, taskmgr, widgets, search, calendar, notes, ai, clipboard, shelf, tools, notifications
 reypanel pin              # Toggle pinned state
 reypanel status           # Print daemon status JSON
+reypanel mirror           # Open under-camera quick webcam mirror
+reypanel prompter         # Open under-camera mini teleprompter
+reypanel keywipe          # Start 30s KeyWipe keyboard cleaning lock
+reypanel eyedropper       # Pick any screen color via XDG Portal
+reypanel activity set <id> <title> [progress] [subtitle]  # Push custom Live Activity to the pill
+reypanel activity clear <id>                              # Clear custom Live Activity
 reypanel --diagnostics    # Print environment, Wayland, D-Bus, and privacy diagnostics JSON
 ```
 

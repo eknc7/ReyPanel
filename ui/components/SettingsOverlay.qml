@@ -401,6 +401,34 @@ Item {
                             checked: settingsOverlay.app.hideInFullscreen
                             onClicked: settingsOverlay.app.setSetting("general", "hide_in_fullscreen", !settingsOverlay.app.hideInFullscreen)
                         }
+
+                        ToggleRow {
+                            title: qsTr("Mic & Camera privacy monitor")
+                            subtitle: qsTr("Show active app privacy dots and compact call capsule in the pill")
+                            checked: settingsOverlay.app.privacyMonitorEnabled
+                            onClicked: settingsOverlay.app.setSetting("general", "privacy_monitor_enabled", !settingsOverlay.app.privacyMonitorEnabled)
+                        }
+
+                        ToggleRow {
+                            title: qsTr("USB-C & Bluetooth live popups")
+                            subtitle: qsTr("Show charging wattage and Bluetooth headset connect cards in the pill")
+                            checked: settingsOverlay.app.hwPopupsEnabled
+                            onClicked: settingsOverlay.app.setSetting("general", "hw_popups_enabled", !settingsOverlay.app.hwPopupsEnabled)
+                        }
+
+                        ToggleRow {
+                            title: qsTr("Live build & coding agent tracker")
+                            subtitle: qsTr("Track long builds (cmake/cargo/docker) and CLI agents in the pill")
+                            checked: settingsOverlay.app.buildMonitorEnabled
+                            onClicked: settingsOverlay.app.setSetting("general", "build_monitor_enabled", !settingsOverlay.app.buildMonitorEnabled)
+                        }
+
+                        ToggleRow {
+                            title: qsTr("20-20-20 Eye break ring")
+                            subtitle: qsTr("Gentle 20s break reminder every 20 min (paused during calls & fullscreen)")
+                            checked: settingsOverlay.app.eyeBreakEnabled
+                            onClicked: settingsOverlay.app.setSetting("general", "eye_break_enabled", !settingsOverlay.app.eyeBreakEnabled)
+                        }
                     }
 
                     // SECTION 2: APPEARANCE

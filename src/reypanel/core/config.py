@@ -23,6 +23,11 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "show_date_in_pill": True,
         "show_brightness_in_pill": True,
         "unload_tabs_after_sec": 20,
+        "privacy_monitor_enabled": True,
+        "hw_popups_enabled": True,
+        "build_monitor_enabled": True,
+        "eye_break_enabled": False,
+        "eye_break_interval_min": 20,
     },
     "appearance": {
         "opacity": 0.94,
@@ -43,6 +48,10 @@ DEFAULT_CONFIG: dict[str, Any] = {
         # Opt-in only: prevents hijacking org.freedesktop.Notifications from Dunst/Mako/SwayNC/KDE/GNOME.
         "act_as_daemon": False,
         "max_history": 25,
+    },
+    "lan_beam": {
+        # Opt-in zero-cloud local Wi-Fi file beam (binds local socket only when enabled)
+        "enabled": False,
     },
     "display": {
         "night_light_kelvin": 4000,

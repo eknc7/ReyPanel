@@ -62,9 +62,28 @@ int main(int argc, char *argv[])
             || first == QStringLiteral("close") || first == QStringLiteral("tab")
             || first == QStringLiteral("pin") || first == QStringLiteral("status")
             || first == QStringLiteral("settings") || first == QStringLiteral("preview")
-            || first == QStringLiteral("pill-mode") || first == QStringLiteral("quit")) {
+            || first == QStringLiteral("pill-mode") || first == QStringLiteral("mirror")
+            || first == QStringLiteral("prompter") || first == QStringLiteral("keywipe")
+            || first == QStringLiteral("eyedropper") || first == QStringLiteral("activity")
+            || first == QStringLiteral("quit")) {
             QCoreApplication cliApp(argc, argv);
-            const QString arg = argc >= 3 ? QString::fromLocal8Bit(argv[2]) : QString();
+            QString arg;
+            if (first == QStringLiteral("activity")) {
+                QJsonObject act;
+                const QString sub = argc >= 3 ? QString::fromLocal8Bit(argv[2]).toLower() : QStringLiteral("list");
+                act.insert(QStringLiteral("op"), sub);
+                if (sub == QStringLiteral("set")) {
+                    if (argc >= 4) act.insert(QStringLiteral("id"), QString::fromLocal8Bit(argv[3]));
+                    if (argc >= 5) act.insert(QStringLiteral("title"), QString::fromLocal8Bit(argv[4]));
+                    if (argc >= 6) act.insert(QStringLiteral("progress"), QString::fromLocal8Bit(argv[5]).toDouble());
+                    if (argc >= 7) act.insert(QStringLiteral("subtitle"), QString::fromLocal8Bit(argv[6]));
+                } else if (sub == QStringLiteral("clear") && argc >= 4) {
+                    act.insert(QStringLiteral("id"), QString::fromLocal8Bit(argv[3]));
+                }
+                arg = QString::fromUtf8(QJsonDocument(act).toJson(QJsonDocument::Compact));
+            } else {
+                arg = argc >= 3 ? QString::fromLocal8Bit(argv[2]) : QString();
+            }
             QJsonObject req{{QStringLiteral("action"), first}, {QStringLiteral("arg"), arg}};
             QJsonObject reply;
             if (IpcServer::sendCommand(req, &reply)) {
@@ -127,7 +146,7 @@ int main(int argc, char *argv[])
     parser.addOption(optDiagnostics);
     parser.addOption(optCheckStartup);
     parser.addOption(optLang);
-    parser.addPositionalArgument(QStringLiteral("command"), QStringLiteral("IPC command: toggle | open | close | tab <name> | settings | preview <file> | pill-mode <normal|thin|hidden> | pin | status | quit"), QStringLiteral("[command [arg]]"));
+    parser.addPositionalArgument(QStringLiteral("command"), QStringLiteral("IPC command: toggle | open | close | tab <name> | settings | preview <file> | mirror | prompter | keywipe | eyedropper | activity <set|clear> ... | pill-mode <normal|thin|hidden> | pin | status | quit"), QStringLiteral("[command [arg]]"));
 
     parser.process(app);
 

@@ -224,11 +224,13 @@ class DemoBackend:
 
     def get_audio_info(self) -> dict[str, Any]:
         codecs = [
-            {"id": "a2dp-sink-ldac", "label": "LDAC", "sub": "Hi-Res 990k", "active": self._active_codec == "a2dp-sink-ldac"},
-            {"id": "a2dp-sink-aac", "label": "AAC", "sub": "256k", "active": self._active_codec == "a2dp-sink-aac"},
-            {"id": "a2dp-sink-sbc_xq", "label": "SBC-XQ", "sub": "551k", "active": self._active_codec == "a2dp-sink-sbc_xq"},
+            {"id": "a2dp-sink", "codecKey": "sbc", "label": "SBC", "sub": "328k", "active": self._active_codec == "a2dp-sink"},
+            {"id": "a2dp-sink-sbc_xq", "codecKey": "sbc_xq", "label": "SBC-XQ", "sub": "551k", "active": self._active_codec == "a2dp-sink-sbc_xq"},
+            {"id": "a2dp-sink-aac", "codecKey": "aac", "label": "AAC", "sub": "", "active": self._active_codec == "a2dp-sink-aac"},
+            {"id": "a2dp-sink-ldac", "codecKey": "ldac", "label": "LDAC", "sub": "", "active": self._active_codec == "a2dp-sink-ldac"},
         ]
-        active_lbl = next((c["label"] for c in codecs if c["active"]), "LDAC")
+        active_item = next((c for c in codecs if c["active"]), codecs[-1])
+        ldac_q = getattr(self, "_ldac_quality", "auto")
         return {
             "sinkName": "bluez_output.demo",
             "sinkDesc": "Studio ANC Headphones",
@@ -238,14 +240,25 @@ class DemoBackend:
             "isBluetooth": True,
             "cardName": "bluez_card.demo",
             "activeProfile": self._active_codec,
-            "activeCodec": active_lbl,
+            "activeCodec": active_item["label"],
+            "activeCodecKey": active_item["codecKey"],
             "codecs": codecs,
+            "ldacActive": active_item["codecKey"] == "ldac",
+            "ldacSupported": True,
+            "ldacQuality": ldac_q,
             "actualRate": self._audio_rate,
             "forceRate": self._force_rate,
             "rates": [44100, 48000, 96000],
             "sampleFormat": "s24le",
             "headsetBattery": 74,
         }
+
+    def set_ldac_quality(self, quality: str) -> dict[str, Any]:
+        q = (quality or "auto").strip().lower()
+        self._ldac_quality = q if q in ("auto", "sq", "hq") else "auto"
+        info = self.get_audio_info()
+        info["ok"] = True
+        return info
 
     def set_volume(self, percent: int) -> dict[str, Any]:
         self._volume = max(0, min(100, int(percent)))
@@ -571,3 +584,41 @@ class DemoBackend:
             "textPreview": "# ReyPanel v0.1.0\n\n- Native Wayland Dynamic Island (LayerShellQt + blur)\n- Natural-language reminders (EN + TR)\n- Anti-overlap Thin-Line mode over maximized windows\n- Drag-to-Shelf & Quick Preview (Space)\n- Optional opt-in Glass Dock\n",
             "dirItems": [],
         }
+
+    def get_privacy_state(self) -> dict[str, Any]:
+        return {"micActive": False, "micApps": [], "camActive": False, "camApps": [], "inCall": False, "callApp": "", "callDurationSec": 0, "pulse": None}
+
+    def get_beam_state(self) -> dict[str, Any]:
+        running = bool(getattr(self, "_beam_running", False))
+        return {
+            "running": running,
+            "ip": "192.168.1.42",
+            "port": 53317,
+            "receiveUrl": "http://192.168.1.42:53317/beam/demo/" if running else "",
+            "qrSize": 0,
+            "qrMatrix": [],
+            "peers": [{"id": "demo-phone", "alias": "Phone (LocalSend)", "ip": "192.168.1.88", "port": 53317, "deviceType": "mobile"}] if running else [],
+            "transfers": [],
+        }
+
+    def set_beam_running(self, on: bool) -> dict[str, Any]:
+        self._beam_running = bool(on)
+        return self.get_beam_state()
+
+    def share_beam_file(self, path: str) -> dict[str, Any]:
+        from reypanel.core.qr import encode_qr_matrix
+        self._beam_running = True
+        url = "http://192.168.1.42:53317/dl/demo/sample.png"
+        mat = encode_qr_matrix(url)
+        fname = (path or "sample.png").split("/")[-1] or "sample.png"
+        return {
+            "ok": True,
+            "name": fname,
+            "url": url,
+            "qrSize": len(mat),
+            "qrMatrix": ["".join("1" if c else "0" for c in row) for row in mat],
+            "state": self.get_beam_state(),
+        }
+
+    def get_activities(self) -> list[dict[str, Any]]:
+        return []

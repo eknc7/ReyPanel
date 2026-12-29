@@ -35,6 +35,8 @@ Item {
     readonly property var ratesList: audio.rates || [48000]
     readonly property int forcedRate: Number(audio.forceRate) || 0
     readonly property int actualRate: Number(audio.actualRate) || 48000
+    readonly property bool ldacActive: !!audio.ldacActive || String(audio.activeCodec || "").toUpperCase().indexOf("LDAC") !== -1
+    readonly property string ldacQuality: String(audio.ldacQuality || "auto").toLowerCase()
 
     readonly property string currentLyricText: {
         if (app.lyricsLoading)
@@ -373,7 +375,9 @@ Item {
                                     Layout.preferredHeight: 6
                                     radius: 3
                                     color: musicTab.actualRate >= 96000
-                                        || (musicTab.audio.activeCodec || "").indexOf("LDAC") !== -1
+                                        || musicTab.ldacActive
+                                        || (musicTab.audio.activeCodec || "").indexOf("HD") !== -1
+                                        || (musicTab.audio.activeCodec || "").indexOf("Adap") !== -1
                                         || (musicTab.audio.activeCodec || "").indexOf("XQ") !== -1
                                         ? Theme.success : Theme.accent
                                 }
@@ -713,7 +717,7 @@ Item {
                 }
             }
 
-            // PipeWire Sample Rate & Bluetooth A2DP Codec Switcher
+            // PipeWire Sample Rate, Dynamic Bluetooth Codecs & LDAC Quality Switcher
             Rectangle {
                 Layout.fillWidth: true
                 Layout.fillHeight: false
@@ -725,13 +729,13 @@ Item {
 
                 RowLayout {
                     anchors.fill: parent
-                    anchors.leftMargin: 12
+                    anchors.leftMargin: 11
                     anchors.rightMargin: 10
-                    spacing: 10
+                    spacing: 8
 
                     RowLayout {
                         visible: musicTab.codecsList.length > 0
-                        spacing: 6
+                        spacing: 5
 
                         Text {
                             text: qsTr("CODEC")
@@ -747,16 +751,17 @@ Item {
                             delegate: Rectangle {
                                 id: codecPill
                                 required property var modelData
-                                readonly property bool isCur: !!modelData.active
+                                readonly property bool isCur: !!modelData.active || (!!musicTab.audio.activeCodecKey && modelData.codecKey === musicTab.audio.activeCodecKey)
+                                readonly property bool compactLabel: musicTab.codecsList.length > 3 && musicTab.ldacActive
                                 Layout.preferredHeight: 24
-                                Layout.preferredWidth: codecLbl.implicitWidth + 16
+                                Layout.preferredWidth: codecLbl.implicitWidth + (compactLabel ? 12 : 15)
                                 radius: 12
                                 color: isCur ? Theme.accent : (codecArea.containsMouse ? "#24ffffff" : "#14ffffff")
 
                                 Text {
                                     id: codecLbl
                                     anchors.centerIn: parent
-                                    text: codecPill.modelData.sub
+                                    text: (!codecPill.compactLabel && codecPill.modelData.sub)
                                         ? qsTr("%1 · %2").arg(codecPill.modelData.label).arg(codecPill.modelData.sub)
                                         : codecPill.modelData.label
                                     color: isCur ? "#0b0e12" : Theme.textSecondary
@@ -769,7 +774,57 @@ Item {
                                     anchors.fill: parent
                                     hoverEnabled: true
                                     cursorShape: Qt.PointingHandCursor
-                                    onClicked: musicTab.app.setAudioCodec(musicTab.audio.cardName, codecPill.modelData.id)
+                                    onClicked: musicTab.app.setAudioCodec(musicTab.audio.cardName, codecPill.modelData.id, codecPill.modelData.codecKey)
+                                }
+                            }
+                        }
+                    }
+
+                    // Compact LDAC Bitrate Quality Sub-Selector (shown whenever LDAC is active)
+                    Rectangle {
+                        visible: musicTab.ldacActive && musicTab.codecsList.length > 0
+                        Layout.preferredWidth: 1
+                        Layout.preferredHeight: 16
+                        color: "#24ffffff"
+                    }
+
+                    RowLayout {
+                        visible: musicTab.ldacActive && musicTab.codecsList.length > 0
+                        spacing: 4
+
+                        Repeater {
+                            model: [
+                                { key: "auto", label: qsTr("Auto") },
+                                { key: "sq", label: "660k" },
+                                { key: "hq", label: "990k" }
+                            ]
+
+                            delegate: Rectangle {
+                                id: ldacQPill
+                                required property var modelData
+                                readonly property bool isSel: musicTab.ldacQuality === modelData.key
+                                Layout.preferredHeight: 22
+                                Layout.preferredWidth: ldacQLbl.implicitWidth + 12
+                                radius: 11
+                                color: isSel ? Theme.warning : (ldacQArea.containsMouse ? "#24ffffff" : "#12ffffff")
+                                border.color: isSel ? "transparent" : "#22ffffff"
+                                border.width: 1
+
+                                Text {
+                                    id: ldacQLbl
+                                    anchors.centerIn: parent
+                                    text: ldacQPill.modelData.label
+                                    color: isSel ? "#0b0e12" : Theme.textSecondary
+                                    font.pixelSize: 10
+                                    font.weight: isSel ? Font.Bold : Font.Medium
+                                }
+
+                                MouseArea {
+                                    id: ldacQArea
+                                    anchors.fill: parent
+                                    hoverEnabled: true
+                                    cursorShape: Qt.PointingHandCursor
+                                    onClicked: musicTab.app.setLdacQuality(ldacQPill.modelData.key)
                                 }
                             }
                         }
