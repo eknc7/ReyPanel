@@ -9,8 +9,10 @@ on:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+    env:
+      GIT_DEFAULT_HASH: sha256
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install Qt6, Wayland, LayerShellQt, and Python dependencies
         run: |
@@ -18,12 +20,14 @@ jobs:
           sudo apt-get install -y \
             cmake g++ pkg-config wayland-scanner libwayland-dev wayland-protocols \
             libxkbcommon-dev \
-            qt6-base-dev qt6-base-private-dev qt6-declarative-dev \
-            qt6-wayland-dev qt6-wayland-private-dev qt6-tools-dev \
+            qt6-base-dev qt6-base-private-dev qt6-declarative-dev qt6-declarative-dev-tools \
+            qt6-wayland qt6-wayland-dev qt6-wayland-private-dev qt6-tools-dev qt6-l10n-tools \
+            qml6-module-qtquick qml6-module-qtquick-layouts qml6-module-qtquick-window \
+            qml6-module-qtquick-controls qml6-module-qtquick-templates \
             python3 python3-pip
-          # Install LayerShellQt dev headers when available in runner repositories
+          # Install LayerShellQt dev headers and Python D-Bus deps from apt when available
           sudo apt-get install -y liblayershellqtinterface-dev || true
-          python3 -m pip install --break-system-packages dbus-fast psutil
+          sudo apt-get install -y python3-dbus-fast python3-psutil || python3 -m pip install --break-system-packages dbus-fast psutil
 
       - name: License & Privacy Static Gates
         run: |
