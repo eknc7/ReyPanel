@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MIT
+# Wallust template for ReyPanel
+# Add to ~/.config/wallust/wallust.toml:
+#   [templates]
+#   reypanel = { template = "reypanel.toml", target = "~/.config/reypanel/colors.toml" }
+# ReyPanel hot-reloads colors.toml automatically on file change.
+
+[colors]
+surface = "{{background}}"
+surface_alt = "{{color0}}"
+card_bg = "#14ffffff"
+card_hover = "#22ffffff"
+card_border = "#1effffff"
+pill_bg = "{{background}}"
+text_primary = "{{foreground}}"
+text_secondary = "{{color7}}"
+text_muted = "{{color8}}"
+text_dim = "{{color8}}"
+accent = "{{color4}}"
+accent_soft = "#28{{color4 | strip}}"
+accent_cyan = "{{color6}}"
+warning = "{{color3}}"
+danger = "{{color1}}"
+success = "{{color2}}"
+purple = "{{color5}}"
+notes_accent = "{{color3}}"

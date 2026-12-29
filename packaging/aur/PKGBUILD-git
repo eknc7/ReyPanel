@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: MIT
+# Maintainer: ReyPanel Contributors <reypanel@users.noreply.github.com>
+pkgname=reypanel-git
+pkgver=0.1.0.r0.g0000000
+pkgrel=1
+pkgdesc="Standalone Wayland Control Center with one-click HDR/SDR toggle (git version)"
+arch=('x86_64' 'aarch64')
+url="https://github.com/reypanel/reypanel"
+license=('MIT')
+provides=('reypanel')
+conflicts=('reypanel')
+depends=(
+    'qt6-base'
+    'qt6-declarative'
+    'qt6-wayland'
+    'layer-shell-qt'
+    'wayland'
+    'python'
+    'python-dbus-fast'
+    'python-psutil'
+)
+makedepends=(
+    'git'
+    'cmake'
+    'pkgconf'
+    'qt6-tools'
+    'wayland-protocols'
+)
+optdepends=(
+    'ddcutil: external monitor hardware brightness control over DDC/CI'
+    'hyprsunset: Night Shift temperature control on Hyprland'
+    'wlsunset: Night Shift temperature control on Sway and Niri'
+    'wl-clipboard: Wayland clipboard history (>= 2.3.0 recommended)'
+    'grim: optional wlroots screenshot fallback'
+    'slurp: optional region selection for grim'
+    'matugen: dynamic wallpaper color theme generation'
+    'wallust: alternative dynamic wallpaper color theme generation'
+)
+source=("${pkgname}::git+${url}.git")
+sha256sums=('SKIP')
+
+pkgver() {
+    cd "${srcdir}/${pkgname}"
+    git describe --long --tags --abbrev=7 2>/dev/null | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g' || printf "0.1.0.r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+build() {
+    cmake -B "${srcdir}/${pkgname}/build" -S "${srcdir}/${pkgname}" \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr
+    cmake --build "${srcdir}/${pkgname}/build" -j"$(nproc)"
+}
+
+check() {
+    cd "${srcdir}/${pkgname}"
+    python3 -m unittest discover -s tests -v
+}
+
+package() {
+    DESTDIR="${pkgdir}" cmake --install "${srcdir}/${pkgname}/build"
+    install -Dm644 "${srcdir}/${pkgname}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}

@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "ReyPanel Contributors"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "Lightweight KDE Plasma 6 panel trigger for ReyPanel standalone Wayland Control Center.",
+        "Icon": "preferences-desktop-display-color",
+        "Id": "org.reypanel.trigger",
+        "License": "MIT",
+        "Name": "ReyPanel Trigger",
+        "Version": "0.1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

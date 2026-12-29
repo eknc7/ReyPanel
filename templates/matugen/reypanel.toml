@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: MIT
+# Matugen template for ReyPanel
+# Place in ~/.config/matugen/templates/reypanel.toml and add to ~/.config/matugen/config.toml:
+#   [templates.reypanel]
+#   input_path = "~/.config/matugen/templates/reypanel.toml"
+#   output_path = "~/.config/reypanel/colors.toml"
+# ReyPanel hot-reloads colors.toml automatically on file change.
+
+[colors]
+surface = "{{colors.surface_container_lowest.default.hex}}"
+surface_alt = "{{colors.surface_container_low.default.hex}}"
+card_bg = "#14ffffff"
+card_hover = "#22ffffff"
+card_border = "#1effffff"
+pill_bg = "{{colors.surface_container_lowest.default.hex}}"
+text_primary = "{{colors.on_surface.default.hex}}"
+text_secondary = "{{colors.on_surface_variant.default.hex}}"
+text_muted = "{{colors.outline.default.hex}}"
+text_dim = "{{colors.outline_variant.default.hex}}"
+accent = "{{colors.primary.default.hex}}"
+accent_soft = "#28{{colors.primary.default.hex_stripped}}"
+accent_cyan = "{{colors.tertiary.default.hex}}"
+warning = "{{colors.secondary.default.hex}}"
+danger = "{{colors.error.default.hex}}"
+success = "#30d158"
+purple = "{{colors.tertiary.default.hex}}"
+notes_accent = "#ffd60a"

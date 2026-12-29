@@ -1,0 +1,61 @@
+# SPDX-License-Identifier: MIT
+# Maintainer: ReyPanel Contributors <reypanel@users.noreply.github.com>
+pkgname=reypanel
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Standalone Wayland Control Center with one-click HDR/SDR toggle and multi-compositor adapters"
+arch=('x86_64' 'aarch64')
+url="https://github.com/reypanel/reypanel"
+license=('MIT')
+depends=(
+    'qt6-base'
+    'qt6-declarative'
+    'qt6-wayland'
+    'layer-shell-qt'
+    'wayland'
+    'python'
+    'python-dbus-fast'
+    'python-psutil'
+)
+makedepends=(
+    'cmake'
+    'pkgconf'
+    'qt6-tools'
+    'wayland-protocols'
+)
+optdepends=(
+    'ddcutil: external monitor hardware brightness control over DDC/CI'
+    'hyprsunset: Night Shift temperature control on Hyprland'
+    'wlsunset: Night Shift temperature control on Sway and Niri'
+    'gammastep: alternative Night Shift backend for wlroots compositors'
+    'wl-clipboard: Wayland clipboard history (>= 2.3.0 recommended for ext-data-control-v1)'
+    'grim: optional wlroots screenshot fallback'
+    'slurp: optional region selection for grim'
+    'pipewire-pulse: event-driven audio volume, sink, and codec controls'
+    'wireplumber: PipeWire session manager for wpctl fallback'
+    'networkmanager: Wi-Fi and Ethernet controls via D-Bus'
+    'iwd: optional minimal Wi-Fi D-Bus backend'
+    'bluez: Bluetooth device and battery management via D-Bus'
+    'upower: peripheral and laptop battery status + power profiles D-Bus'
+    'matugen: dynamic wallpaper color theme generation'
+    'wallust: alternative dynamic wallpaper color theme generation'
+)
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+    cmake -B "${pkgname}-${pkgver}/build" -S "${pkgname}-${pkgver}" \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr
+    cmake --build "${pkgname}-${pkgver}/build" -j"$(nproc)"
+}
+
+check() {
+    cd "${pkgname}-${pkgver}"
+    python3 -m unittest discover -s tests -v
+}
+
+package() {
+    DESTDIR="${pkgdir}" cmake --install "${pkgname}-${pkgver}/build"
+    install -Dm644 "${pkgname}-${pkgver}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}

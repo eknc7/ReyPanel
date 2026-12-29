@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: MIT
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Qt6, Wayland, LayerShellQt, and Python dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            cmake g++ pkg-config wayland-scanner libwayland-dev wayland-protocols \
+            libxkbcommon-dev \
+            qt6-base-dev qt6-base-private-dev qt6-declarative-dev \
+            qt6-wayland-dev qt6-wayland-private-dev qt6-tools-dev \
+            python3 python3-pip
+          # Install LayerShellQt dev headers when available in runner repositories
+          sudo apt-get install -y liblayershellqtinterface-dev || true
+          python3 -m pip install --break-system-packages dbus-fast psutil
+
+      - name: License & Privacy Static Gates
+        run: |
+          ! grep -rnE "import org\.kde\.plasma\.private|import org\.kde\.notificationmanager|import org\.kde\.plasma\.networkmanagement|PyQt6" src/ ui/ integrations/
+          ! grep -rniE "pixelperch|MSI MAG|MSI Monit|HDMI-A-1|41\.0082|28\.9784|Resimler|İndirilenler|Belgeler|TDV-OGRENC|HUAWEI|spectacle|konsole|dolphin|systemsettings|plasma-systemmonitor|ip-api\.com|translate\.googleapis|legion_hwmon" src/ ui/ integrations/
+
+      - name: Configure & Build Release
+        run: |
+          cmake -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j"$(nproc)"
+
+      - name: QML Lint
+        run: |
+          QMLLINT=$(command -v qmllint || echo /usr/lib/qt6/bin/qmllint)
+          "$QMLLINT" -I ui --unqualified disable --unused-imports disable ui/*.qml ui/components/*.qml ui/tabs/*.qml
+
+      - name: Python Unit & Security Tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Offline Zero-Network Startup & Diagnostics Smoke Test
+        run: |
+          QT_QPA_PLATFORM=offscreen ./build/reypanel --diagnostics
+          QT_QPA_PLATFORM=offscreen ./build/reypanel --check-startup --demo

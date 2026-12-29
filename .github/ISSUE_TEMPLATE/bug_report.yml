@@ -1,0 +1,48 @@
+name: Bug Report
+description: Report a crash, Wayland protocol issue, or backend bug in ReyPanel
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: distro
+    attributes:
+      label: Linux Distribution & Version
+      placeholder: "e.g., Arch Linux, Fedora 43, NixOS 25.11, Ubuntu 26.04"
+    validations:
+      required: true
+  - type: dropdown
+    id: compositor
+    attributes:
+      label: Wayland Compositor
+      options:
+        - Hyprland
+        - KDE Plasma 6 (KWin)
+        - Sway 1.12+
+        - Niri
+        - GNOME 48+ (Mutter)
+        - COSMIC
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: ReyPanel & Compositor Versions
+      placeholder: "e.g., reypanel 0.1.0, Hyprland 0.49"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug & steps to reproduce
+      placeholder: Clear steps to reproduce and expected vs actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics Output
+      description: Please run `reypanel --diagnostics` (it contains no passwords or private data) and paste the JSON output below.
+      render: json
+    validations:
+      required: true

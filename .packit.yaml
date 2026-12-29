@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: MIT
+specfile_path: packaging/fedora/reypanel.spec
+upstream_package_name: reypanel
+downstream_package_name: reypanel
+upstream_tag_template: v{version}
+
+jobs:
+  - job: copr_build
+    trigger: pull_request
+    targets:
+      - fedora-42-x86_64
+      - fedora-42-aarch64
+      - fedora-43-x86_64
+      - fedora-43-aarch64
+      - fedora-rawhide-x86_64
+      - fedora-rawhide-aarch64
+
+  - job: copr_build
+    trigger: release
+    owner: reypanel
+    project: reypanel
+    targets:
+      - fedora-42-x86_64
+      - fedora-42-aarch64
+      - fedora-43-x86_64
+      - fedora-43-aarch64
+      - fedora-rawhide-x86_64
+      - fedora-rawhide-aarch64

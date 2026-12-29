@@ -1,0 +1,43 @@
+# Build artifacts
+build/
+build-*/
+CMakeFiles/
+CMakeCache.txt
+*.o
+*.a
+*.so
+*.qm
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+dist/
+
+# Local user data, caches & secrets (never commit)
+state.json
+*_cache.json
+telemetry_prev.json
+track_durations.json
+.env
+.env.*
+*.secret
+*.key
+config.local.toml
+
+# Packaging build outputs
+packaging/aur/pkg/
+packaging/aur/src/
+packaging/aur/*.pkg.tar.*
+result
+result-*
+
+# Editors & OS
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
