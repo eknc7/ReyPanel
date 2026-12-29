@@ -87,6 +87,12 @@ Output: 3 HDMI-A-2
                 return FakeIface()
 
         class FakeBus:
+            def __init__(self, *_a, **_kw):
+                pass
+
+            async def connect(self):
+                return self
+
             async def introspect(self, *_a):
                 return None
 
@@ -96,10 +102,7 @@ Output: 3 HDMI-A-2
             def disconnect(self):
                 pass
 
-        async def fake_connect(self):
-            return FakeBus()
-
-        with mock.patch("dbus_fast.aio.MessageBus.connect", new=fake_connect):
+        with mock.patch("dbus_fast.aio.MessageBus", new=FakeBus):
             res = await portal._capture_via_portal(interactive=True)
 
         self.assertTrue(res["ok"])

@@ -14,8 +14,9 @@ ReyPanel targets modern Wayland protocols (`ext-background-effect-v1`, `ext-data
 ```bash
 sudo apt update
 sudo apt install -y \
-  cmake g++ pkg-config wayland-scanner libwayland-dev \
-  qt6-base-dev qt6-declarative-dev qt6-wayland-dev qt6-tools-dev \
+  cmake g++ pkg-config libwayland-bin libwayland-dev wayland-protocols \
+  qt6-base-dev qt6-base-private-dev qt6-declarative-dev qt6-wayland-dev qt6-tools-dev qt6-l10n-tools \
+  qml6-module-qtquick qml6-module-qtquick-layouts qml6-module-qtquick-window \
   liblayershellqtinterface-dev \
   python3 python3-dbus-fast python3-psutil
 
